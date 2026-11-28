@@ -1,0 +1,73 @@
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+   Compiling unicode-ident v1.0.24
+   Compiling winnow v1.0.1
+   Compiling hashbrown v0.17.0
+   Compiling equivalent v1.0.2
+   Compiling toml_datetime v1.1.1+spec-1.1.0
+   Compiling cfg_aliases v0.2.1
+   Compiling borsh v1.6.1
+   Compiling once_cell v1.21.4
+   Compiling indexmap v2.14.0
+   Compiling syn v2.0.117
+   Compiling five8_core v1.0.0
+   Compiling solana-define-syscall v4.0.1
+   Compiling solana-hash v4.3.0
+   Compiling sha2-const-stable v0.1.0
+   Compiling toml_parser v1.1.2+spec-1.1.0
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling five8 v1.0.0
+   Compiling five8_const v1.0.0
+   Compiling solana-program-error v3.0.1
+   Compiling solana-define-syscall v5.1.0
+   Compiling thiserror v2.0.18
+   Compiling payment_channels v0.1.0 (/home/vicgrace/src/payment-channels/program/payment_channels)
+   Compiling toml_edit v0.25.11+spec-1.1.0
+   Compiling keccak-const v0.2.0
+   Compiling const-crypto v0.3.0
+   Compiling proc-macro-crate v3.5.0
+   Compiling borsh-derive v1.6.1
+   Compiling thiserror-impl v2.0.18
+   Compiling solana-address v2.6.0
+   Compiling solana-account-view v2.0.0
+   Compiling solana-instruction-view v2.1.0
+   Compiling pinocchio v0.11.1
+   Compiling pinocchio-associated-token-account v0.4.0
+   Compiling pinocchio-token v0.6.0
+   Compiling pinocchio-token-2022 v0.3.1
+   Compiling pinocchio-system v0.6.0
+    Finished `release` profile [optimized] target(s) in 24.66s
++ wget https://github.com/Snaipe/Criterion/releases/download/v2.3.3/criterion-v2.3.3-linux-x86_64.tar.bz2 -O criterion-v2.3.3-linux-x86_64.tar.bz2 --progress=dot:giga --retry-connrefused --read-timeout=30
+--2026-11-27 16:27:23--  https://github.com/Snaipe/Criterion/releases/download/v2.3.3/criterion-v2.3.3-linux-x86_64.tar.bz2
+Resolving github.com (github.com)... 140.82.121.4
+Connecting to github.com (github.com)|140.82.121.4|:443... connected.
+HTTP request sent, awaiting response... 302 Found
+Location: https://release-assets.githubusercontent.com/github-production-release-asset/30111969/98b27400-e1f1-11e8-8f10-e43f4ef84b92?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-27T16%3A05%3A31Z&rscd=attachment%3B+filename%3Dcriterion-v2.3.3-linux-x86_64.tar.bz2&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-27T15%3A04%3A43Z&ske=2026-11-27T16%3A05%3A31Z&sks=b&skv=2018-11-09&sig=zxPNuajEbHrsWMMtDyMg8QX3mOf5hfIesK7ayDaKs9Y%3D&jwt=[REDACTED JWT]&response-content-disposition=attachment%3B%20filename%3Dcriterion-v2.3.3-linux-x86_64.tar.bz2&response-content-type=application%2Foctet-stream [following]
+--2026-11-27 16:27:24--  https://release-assets.githubusercontent.com/github-production-release-asset/30111969/98b27400-e1f1-11e8-8f10-e43f4ef84b92?sp=r&sv=2018-11-09&sr=b&spr=https&se=2026-11-27T16%3A05%3A31Z&rscd=attachment%3B+filename%3Dcriterion-v2.3.3-linux-x86_64.tar.bz2&rsct=application%2Foctet-stream&skoid=96c2d410-5711-43a1-aedd-ab1947aa7ab0&sktid=398a6654-997b-47e9-b12b-9515b896b4de&skt=2026-11-27T15%3A04%3A43Z&ske=2026-11-27T16%3A05%3A31Z&sks=b&skv=2018-11-09&sig=zxPNuajEbHrsWMMtDyMg8QX3mOf5hfIesK7ayDaKs9Y%3D&jwt=[REDACTED JWT]&response-content-disposition=attachment%3B%20filename%3Dcriterion-v2.3.3-linux-x86_64.tar.bz2&response-content-type=application%2Foctet-stream
+Resolving release-assets.githubusercontent.com (release-assets.githubusercontent.com)... 185.199.108.133, 185.199.109.133, 185.199.111.133, ...
+Connecting to release-assets.githubusercontent.com (release-assets.githubusercontent.com)|185.199.108.133|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 677858 (662K) [application/octet-stream]
+Saving to: ‘criterion-v2.3.3-linux-x86_64.tar.bz2’
+
+     0K                                    100% 1.37M=0.5s
+
+2026-11-27 16:27:25 (1.37 MB/s) - ‘criterion-v2.3.3-linux-x86_64.tar.bz2’ saved [677858/677858]
+
++ tar --strip-components 1 -jxf criterion-v2.3.3-linux-x86_64.tar.bz2
++ ./platform-tools/rust/bin/rustc --version
++ ./platform-tools/rust/bin/rustc --print sysroot
++ [[ 5 -lt 4 ]]
++ mapfile -t toolchains
+++ rustup toolchain list
++ set +e
++ for item in "${toolchains[@]}"
++ [[ stable-x86_64-unknown-linux-gnu (active, default) == *\s\o\l\a\n\a* ]]
++ for item in "${toolchains[@]}"
++ [[ 1.89.0-sbpf-solana-v1.52 == *\s\o\l\a\n\a* ]]
++ rustup toolchain uninstall 1.89.0-sbpf-solana-v1.52
+info: uninstalling toolchain 1.89.0-sbpf-solana-v1.52
+info: toolchain 1.89.0-sbpf-solana-v1.52 uninstalled
++ set -e
++ rustup toolchain link 1.89.0-sbpf-solana-v1.52 platform-tools/rust
++ exit 0

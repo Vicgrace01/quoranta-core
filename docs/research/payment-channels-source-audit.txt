@@ -1,0 +1,1403 @@
+# Payment Channels Source Audit
+
+Commit: 3ffa4d6728ad88e4a9667a76ad9ccd68a302c696
+Repository: https://github.com/solana-foundation/payment-channels
+
+================================================
+1. PROGRAM ENTRYPOINT
+================================================
+     1	//! Solana payment channels program.
+     2	//!
+     3	//! Unidirectional payment channels over SPL Token and Token-2022, built on
+     4	//! Pinocchio. Codama drives IDL + client generation.
+     5
+     6	#![no_std]
+     7
+     8	#[cfg(feature = "idl")]
+     9	extern crate alloc;
+    10
+    11	#[cfg(all(feature = "idl", target_os = "solana"))]
+    12	compile_error!("the `idl` feature is host-only; do not enable it for SBF builds");
+    13
+    14	use pinocchio::{AccountView, Address, ProgramResult, address::declare_id};
+    15
+    16	pinocchio::program_entrypoint!(process_instruction);
+    17	pinocchio::no_allocator!();
+    18	pinocchio::nostd_panic_handler!();
+    19
+    20	pub mod constants;
+    21	pub use constants::*;
+    22
+    23	pub mod errors;
+    24	pub use errors::*;
+    25
+    26	pub mod event_engine;
+    27	pub mod events;
+    28
+    29	pub mod instructions;
+    30	pub use instructions::helpers::ed25519;
+    31	pub use instructions::*;
+    32
+    33	pub mod state;
+    34	pub use state::*;
+    35
+    36	declare_id!("CHNLxYvVA28MJP9PrFuDXccuoGXAx7jBacfLEkahyGsX");
+    37
+    38	fn process_instruction(
+    39	    program_id: &Address,
+    40	    accounts: &mut [AccountView],
+    41	    instruction_data: &[u8],
+    42	) -> ProgramResult {
+    43	    match PaymentChannelsInstruction::from_bytes(instruction_data)? {
+    44	        PaymentChannelsInstruction::Open(args) => open::process(program_id, accounts, &args),
+    45	        PaymentChannelsInstruction::Settle => settle::process(program_id, accounts),
+    46	        PaymentChannelsInstruction::TopUp(args) => top_up::process(program_id, accounts, args),
+    47	        PaymentChannelsInstruction::SettleAndSeal(args) => {
+    48	            settle_and_seal::process(program_id, accounts, args)
+    49	        }
+    50	        PaymentChannelsInstruction::RequestClose => request_close::process(program_id, accounts),
+    51	        PaymentChannelsInstruction::Seal => seal::process(program_id, accounts),
+    52	        PaymentChannelsInstruction::Distribute(args) => {
+    53	            distribute::process(program_id, accounts, &args)
+    54	        }
+    55	        PaymentChannelsInstruction::WithdrawPayer => withdraw_payer::process(program_id, accounts),
+    56	        PaymentChannelsInstruction::Reclaim => reclaim::process(program_id, accounts),
+    57	        PaymentChannelsInstruction::EmitEvent => emit_event::process(program_id, accounts),
+    58	    }
+    59	}
+
+================================================
+2. INSTRUCTION DISPATCH AND DISCRIMINATORS
+================================================
+106-#[allow(dead_code)]
+107-#[derive(CodamaPda)]
+108-#[codama(seed(type = string(utf8), value = "event_authority"))]
+109-pub(crate) struct EventAuthority;
+110-
+111-/// Byte-0-dispatched instruction codomain. Each variant's discriminant
+112-/// matches the `DISCRIMINATOR` const in the corresponding sibling module;
+113-/// [`from_bytes`](Self::from_bytes) peels the first byte and routes to the
+114-/// matching `Args::load`.
+115-#[derive(Debug)]
+116-#[cfg_attr(feature = "idl", derive(CodamaInstructions))]
+117-#[repr(u8)]
+118:pub enum PaymentChannelsInstruction<'a> {
+119-    /// Payer-signed; creates the channel PDA, locks the deposit, and
+120-    /// commits the distribution hash. `NONEXISTENT → OPEN`.
+121-    #[cfg_attr(
+122-        feature = "idl",
+123-        codama(account(name = "payer", signer, writable)),
+124-        codama(account(name = "rent_payer", signer, writable)),
+125-        codama(account(name = "payee")),
+126-        codama(account(name = "mint")),
+127-        codama(account(name = "authorized_signer")),
+128-        codama(account(name = "channel", writable)),
+129-        codama(account(name = "payer_token_account", writable)),
+130-        codama(account(name = "channel_token_account", writable)),
+131-        codama(account(name = "token_program")),
+132-        codama(account(name = "system_program", default_value = program("system"))),
+133-        codama(account(name = "rent")),
+134-        codama(account(name = "associated_token_program")),
+135-        codama(account(name = "event_authority", default_value = pda("eventAuthority"))),
+136-        codama(account(name = "self_program"))
+137-    )]
+138-    Open(#[cfg_attr(feature = "idl", codama(name = "open_args"))] open::OpenArgs<'a>) = 1,
+139-
+140-    /// Permissionless crank: advances the on-chain
+141-    /// [`settled`](crate::Channel::settled) watermark against a voucher
+142-    /// signed by [`Channel::authorized_signer`](crate::Channel::authorized_signer).
+143-    /// `OPEN → OPEN`.
+144-    #[cfg_attr(
+145-        feature = "idl",
+146-        codama(account(name = "channel", writable)),
+147-        codama(account(name = "instructions_sysvar"))
+148-    )]
+149-    Settle = 2,
+150-
+151-    /// Extends [`deposit`](crate::Channel::deposit) while `OPEN` and
+152-    /// pre-`requestClose`. `OPEN → OPEN`.
+153-    #[cfg_attr(
+330-        let saf: settle_and_seal::SettleAndSealArgs = unsafe { core::mem::zeroed() };
+331-
+332-        let open_data = [0u8; 28 + 4];
+333-        let open = open::OpenArgs::load(&open_data).unwrap();
+334-        let distribute_data = 0u32.to_le_bytes();
+335-        let distribute = distribute::DistributeArgs::load(&distribute_data).unwrap();
+336-
+337-        assert_eq!(
+338:            tag(&PaymentChannelsInstruction::Open(open)),
+339-            open::DISCRIMINATOR,
+340-        );
+341-        assert_eq!(
+342:            tag(&PaymentChannelsInstruction::Settle),
+343-            settle::DISCRIMINATOR,
+344-        );
+345-        assert_eq!(
+346:            tag(&PaymentChannelsInstruction::TopUp(&top_up)),
+347-            top_up::DISCRIMINATOR,
+348-        );
+349-        assert_eq!(
+350:            tag(&PaymentChannelsInstruction::SettleAndSeal(&saf)),
+351-            settle_and_seal::DISCRIMINATOR,
+352-        );
+353-        assert_eq!(
+354:            tag(&PaymentChannelsInstruction::RequestClose),
+355-            request_close::DISCRIMINATOR,
+356-        );
+357:        assert_eq!(tag(&PaymentChannelsInstruction::Seal), seal::DISCRIMINATOR,);
+358-        assert_eq!(
+359:            tag(&PaymentChannelsInstruction::Distribute(distribute)),
+360-            distribute::DISCRIMINATOR,
+361-        );
+362-        assert_eq!(
+363:            tag(&PaymentChannelsInstruction::WithdrawPayer),
+364-            withdraw_payer::DISCRIMINATOR,
+365-        );
+366-        assert_eq!(
+367:            tag(&PaymentChannelsInstruction::Reclaim),
+368-            reclaim::DISCRIMINATOR,
+369-        );
+370-        assert_eq!(
+371:            tag(&PaymentChannelsInstruction::EmitEvent),
+372-            emit_event::DISCRIMINATOR,
+373-        );
+374-    }
+375-}
+
+================================================
+3. COMPLETE OPEN INSTRUCTION HANDLER
+================================================
+     1	#[cfg(feature = "idl")]
+     2	use alloc::vec::Vec;
+     3	#[cfg(feature = "idl")]
+     4	use codama::CodamaType;
+     5	use core::mem::size_of;
+     6	use pinocchio::{
+     7	    AccountView, Address, ProgramResult,
+     8	    cpi::Signer,
+     9	    error::ProgramError,
+    10	    sysvars::{Sysvar, clock::Clock, rent::Rent},
+    11	};
+    12	use pinocchio_associated_token_account::instructions::CreateIdempotent;
+    13	use pinocchio_system::instructions::{Allocate, Assign, Transfer as SystemTransfer};
+    14	use pinocchio_token_2022::instructions::TransferChecked;
+    15
+    16	use crate::constants::OPEN_SLOT_WINDOW;
+    17	use crate::errors::PaymentChannelsError;
+    18	use crate::helpers::accounts::view::ChannelAccountView;
+    19	use crate::helpers::accounts::view::ChannelContext;
+    20	use crate::helpers::accounts::view::ChannelTokenAccountView;
+    21	use crate::helpers::accounts::view::MintAccountView;
+    22	use crate::helpers::accounts::view::PayeeAccountView;
+    23	use crate::helpers::accounts::view::PayerAccountView;
+    24	use crate::helpers::accounts::view::PayerContext;
+    25	use crate::helpers::accounts::view::PayerTokenAccountView;
+    26	use crate::helpers::accounts::view::TokenContext;
+    27	use crate::helpers::accounts::view::TokenProgramAccountView;
+    28	use crate::state::{Channel, Transmutable, load};
+    29
+    30	use crate::event_engine::EventSerialize;
+    31	use crate::event_engine::emit_event;
+    32	use crate::events::Opened;
+    33	#[cfg(feature = "idl")]
+    34	use crate::instructions::helpers::DistributionEntry;
+    35	pub use crate::instructions::helpers::MAX_DISTRIBUTION_RECIPIENTS;
+    36	use crate::instructions::helpers::{DistributionPreimage, channel_signer_seeds};
+    37
+    38	/// Instruction discriminator byte for `open`.
+    39	pub const DISCRIMINATOR: u8 = 1;
+    40
+    41	/// Init payload. The distribution plan is hashed on-chain with `sha256` and
+    42	/// the digest stored in
+    43	/// [`Channel::distribution_hash`](crate::Channel::distribution_hash).
+    44	/// [`distribute`](crate::instructions::distribute) later verifies a matching
+    45	/// preimage before paying out splits.
+    46	///
+    47	/// Wire layout: `salt(8) | deposit(8) | grace_period(4) | open_slot(8) |
+    48	/// count(u32 LE) | entries(count × 34)`.
+    49	#[derive(Debug, Clone, Copy)]
+    50	pub struct OpenArgs<'a> {
+    51	    header: &'a OpenArgsHeader,
+    52	    pub recipients: DistributionPreimage<'a>,
+    53	}
+    54
+    55	#[repr(transparent)]
+    56	#[derive(Debug, Clone, Copy)]
+    57	struct LeU64([u8; size_of::<u64>()]);
+    58
+    59	impl LeU64 {
+    60	    #[inline(always)]
+    61	    fn get(&self) -> u64 {
+    62	        u64::from_le_bytes(self.0)
+    63	    }
+    64	}
+    65
+    66	#[repr(transparent)]
+    67	#[derive(Debug, Clone, Copy)]
+    68	struct LeU32([u8; size_of::<u32>()]);
+    69
+    70	impl LeU32 {
+    71	    #[inline(always)]
+    72	    fn get(&self) -> u32 {
+    73	        u32::from_le_bytes(self.0)
+    74	    }
+    75	}
+    76
+    77	#[repr(C)]
+    78	#[derive(Debug, Clone, Copy)]
+    79	struct OpenArgsHeader {
+    80	    /// PDA disambiguator stored in [`Channel::salt`](crate::Channel::salt).
+    81	    salt: LeU64,
+    82	    /// Initial escrow amount and ceiling for [`Channel::settled`](crate::Channel::settled).
+    83	    deposit: LeU64,
+    84	    /// Grace duration, in seconds.
+    85	    grace_period: LeU32,
+    86	    /// Client-supplied per-incarnation epoch. Validated on-chain against the
+    87	    /// Clock: `open_slot <= clock.slot && clock.slot - open_slot <= K`
+    88	    /// ([`OPEN_SLOT_WINDOW`]). Client-supplied (not Clock-derived) so the
+    89	    /// client knows the voucher-binding epoch at transaction-build time and
+    90	    /// can pre-sign vouchers while `open` is in flight; the paired window +
+    91	    /// close gate keep `(address, open_slot)` unique across incarnations.
+    92	    open_slot: LeU64,
+    93	}
+    94
+    95	unsafe impl Transmutable for OpenArgsHeader {
+    96	    const LEN: usize = size_of::<Self>();
+    97	}
+    98
+    99	const _: () = assert!(size_of::<LeU64>() == size_of::<u64>());
+   100	const _: () = assert!(core::mem::align_of::<LeU64>() == 1);
+   101	const _: () = assert!(size_of::<LeU32>() == size_of::<u32>());
+   102	const _: () = assert!(core::mem::align_of::<LeU32>() == 1);
+   103	const _: () = assert!(
+   104	    size_of::<OpenArgsHeader>()
+   105	        == size_of::<u64>() + size_of::<u64>() + size_of::<u32>() + size_of::<u64>()
+   106	);
+   107	const _: () = assert!(core::mem::align_of::<OpenArgsHeader>() == 1);
+   108
+   109	#[cfg(feature = "idl")]
+   110	#[allow(dead_code)]
+   111	#[derive(CodamaType)]
+   112	#[codama(name = "open_args")]
+   113	pub struct OpenArgsWire {
+   114	    pub salt: u64,
+   115	    pub deposit: u64,
+   116	    pub grace_period: u32,
+   117	    pub open_slot: u64,
+   118	    pub recipients: Vec<DistributionEntry>,
+   119	}
+   120
+   121	impl<'a> OpenArgs<'a> {
+   122	    #[inline(always)]
+   123	    pub fn salt(&self) -> u64 {
+   124	        self.header.salt.get()
+   125	    }
+   126
+   127	    #[inline(always)]
+   128	    pub fn deposit(&self) -> u64 {
+   129	        self.header.deposit.get()
+   130	    }
+   131
+   132	    #[inline(always)]
+   133	    pub fn grace_period(&self) -> u32 {
+   134	        self.header.grace_period.get()
+   135	    }
+   136
+   137	    #[inline(always)]
+   138	    pub fn open_slot(&self) -> u64 {
+   139	        self.header.open_slot.get()
+   140	    }
+   141
+   142	    pub fn load(data: &'a [u8]) -> Result<Self, ProgramError> {
+   143	        if data.len() < OpenArgsHeader::LEN {
+   144	            return Err(ProgramError::InvalidInstructionData);
+   145	        }
+   146	        let (header_bytes, recipients_bytes) = data.split_at(OpenArgsHeader::LEN);
+   147	        let header = unsafe { load::<OpenArgsHeader>(header_bytes) }
+   148	            .map_err(|_| ProgramError::InvalidInstructionData)?;
+   149	        let recipients = DistributionPreimage::load(recipients_bytes)?;
+   150	        Ok(Self { header, recipients })
+   151	    }
+   152	}
+   153
+   154	/// [`Self::payer`], [`Self::payee`], [`Self::mint`],
+   155	/// [`Self::authorized_signer`] are PDA seed inputs.
+   156	pub struct OpenAccounts<'a> {
+   157	    /// Funds the token deposit and signs the authorization.
+   158	    pub payer: PayerAccountView<'a>,
+   159	    /// Funds the PDA + escrow-ATA rent (the transaction submitter / operator).
+   160	    /// Stored as [`Channel::rent_payer`](crate::Channel::rent_payer) and
+   161	    /// refunded on SEALED cleanup. MAY equal [`Self::payer`].
+   162	    ///
+   163	    /// MUST be a signer: rent is pulled from here via a `SystemTransfer`, which
+   164	    /// debits the account and therefore requires its signature. A gas-less
+   165	    /// relayer must be passed as this signer account meta — merely being the
+   166	    /// transaction fee payer is not sufficient.
+   167	    pub rent_payer: &'a AccountView,
+   168	    /// Bound into [`Channel::payee`](crate::Channel::payee).
+   169	    pub payee: PayeeAccountView<'a>,
+   170	    /// Token mint for the channel's escrow.
+   171	    pub mint: MintAccountView<'a>,
+   172	    /// Bound as
+   173	    /// [`Channel::authorized_signer`](crate::Channel::authorized_signer)
+   174	    /// (voucher author).
+   175	    pub authorized_signer: &'a AccountView,
+   176	    /// Channel PDA. Must equal `Channel::find_pda(payer, payee, mint,
+   177	    /// authorized_signer, salt, open_slot)` — derive client-side and pass as
+   178	    /// writable.
+   179	    /// Verified on-chain against the derived address before allocation.
+   180	    pub channel: ChannelAccountView<'a>,
+   181	    pub payer_token_account: PayerTokenAccountView<'a>,
+   182	    /// Escrow ATA owned by the channel PDA. Must equal the associated token
+   183	    /// address for `(channel, token_program, mint)` — derive client-side
+   184	    /// and pass as writable. Verified on-chain before the ATA is created.
+   185	    pub channel_token_account: ChannelTokenAccountView<'a>,
+   186	    pub token_program: TokenProgramAccountView<'a>,
+   187	    pub system_program: &'a AccountView,
+   188	    pub rent: &'a AccountView,
+   189	    /// Associated Token Account program; required by the runtime for the
+   190	    /// `CreateAta` CPI.
+   191	    pub associated_token_program: &'a AccountView,
+   192	    /// Signer PDA for the self-CPI that emits [`crate::events::Opened`].
+   193	    pub event_authority: &'a AccountView,
+   194	    /// This program's ID; CPI target for the event emission.
+   195	    pub self_program: &'a AccountView,
+   196	}
+   197
+   198	impl<'a> TryFrom<&'a mut [AccountView]> for OpenAccounts<'a> {
+   199	    type Error = ProgramError;
+   200
+   201	    fn try_from(accounts: &'a mut [AccountView]) -> Result<Self, Self::Error> {
+   202	        let [
+   203	            payer,
+   204	            rent_payer,
+   205	            payee,
+   206	            mint,
+   207	            authorized_signer,
+   208	            channel,
+   209	            payer_token_account,
+   210	            channel_token_account,
+   211	            token_program,
+   212	            system_program,
+   213	            rent,
+   214	            associated_token_program,
+   215	            event_authority,
+   216	            self_program,
+   217	        ] = accounts
+   218	        else {
+   219	            return Err(ProgramError::NotEnoughAccountKeys);
+   220	        };
+   221	        Ok(Self {
+   222	            payer: payer.into(),
+   223	            rent_payer,
+   224	            payee: payee.into(),
+   225	            mint: mint.into(),
+   226	            authorized_signer,
+   227	            channel: channel.into(),
+   228	            payer_token_account: payer_token_account.into(),
+   229	            channel_token_account: channel_token_account.into(),
+   230	            token_program: token_program.into(),
+   231	            system_program,
+   232	            rent,
+   233	            associated_token_program,
+   234	            event_authority,
+   235	            self_program,
+   236	        })
+   237	    }
+   238	}
+   239
+   240	/// Payer-signed; creates the [`Channel`](crate::Channel) PDA, locks the
+   241	/// deposit, and commits the distribution hash.
+   242	pub fn process(
+   243	    program_id: &Address,
+   244	    accounts: &mut [AccountView],
+   245	    args: &OpenArgs<'_>,
+   246	) -> ProgramResult {
+   247	    let accs = OpenAccounts::try_from(accounts)?;
+   248
+   249	    if !accs.payer.is_signer() {
+   250	        return Err(PaymentChannelsError::MissingRequiredSignature.into());
+   251	    }
+   252
+   253	    // The rent payer funds the PDA + escrow-ATA rent via system CPI, so it must
+   254	    // sign. It MAY be the same account as `payer`.
+   255	    if !accs.rent_payer.is_signer() {
+   256	        return Err(PaymentChannelsError::MissingRequiredSignature.into());
+   257	    }
+   258
+   259	    if accs.payer.address() == accs.payee.address() {
+   260	        return Err(PaymentChannelsError::PayerPayeeMustDiffer.into());
+   261	    }
+   262
+   263	    let deposit = args.deposit();
+   264	    if deposit == 0 {
+   265	        return Err(PaymentChannelsError::DepositMustBeNonZero.into());
+   266	    }
+   267	    if args.grace_period() < 1 {
+   268	        return Err(PaymentChannelsError::GracePeriodMustBeNonZero.into());
+   269	    }
+   270
+   271	    if !accs.authorized_signer.address().is_on_curve() {
+   272	        return Err(PaymentChannelsError::InvalidAuthorizedSigner.into());
+   273	    }
+   274
+   275	    // Epoch window: the client-supplied `open_slot` must be current-or-past
+   276	    // (a future slot would let the payer stall the terminal close gate
+   277	    // forever) and at most `OPEN_SLOT_WINDOW` slots stale. Paired with
+   278	    // `distribute`'s `clock.slot > open_slot + OPEN_SLOT_WINDOW` close gate,
+   279	    // this makes `(address, open_slot)` strictly increasing across
+   280	    // incarnations — the voucher replay protection that lets the terminal
+   281	    // `distribute` fully deallocate the PDA. See `constants::OPEN_SLOT_WINDOW`.
+   282	    let open_slot = args.open_slot();
+   283	    let current_slot = Clock::get()?.slot;
+   284	    if open_slot > current_slot || current_slot - open_slot > OPEN_SLOT_WINDOW {
+   285	        return Err(PaymentChannelsError::OpenSlotOutOfWindow.into());
+   286	    }
+   287
+   288	    let (channel_address, bump) = Channel::find_pda(
+   289	        accs.payer.address(),
+   290	        accs.payee.address(),
+   291	        accs.mint.address(),
+   292	        accs.authorized_signer.address(),
+   293	        args.salt(),
+   294	        open_slot,
+   295	    );
+   296
+   297	    if args
+   298	        .recipients
+   299	        .entries
+   300	        .iter()
+   301	        .any(|entry| entry.recipient == channel_address)
+   302	    {
+   303	        return Err(PaymentChannelsError::InvalidSplitConfig.into());
+   304	    }
+   305
+   306	    let distribution_hash = args.recipients.preimage_hash();
+   307
+   308	    // Client-side derives these addresses; validate explicitly as defense in
+   309	    // depth before any mutation (CPI enforcement provides a second layer).
+   310	    if accs.channel.address() != &channel_address {
+   311	        return Err(PaymentChannelsError::ChannelAddressMismatch.into());
+   312	    }
+   313
+   314	    let token_ctx = TokenContext::new(accs.mint, accs.token_program)?;
+   315	    let mut channel_ctx =
+   316	        ChannelContext::new_uninit(accs.channel, accs.channel_token_account, token_ctx)?;
+   317	    let payer_ctx =
+   318	        PayerContext::new(accs.payer, accs.payer_token_account, &channel_ctx.token_ctx)?;
+   319
+   320	    let salt_bytes = args.salt().to_le_bytes();
+   321	    let open_slot_bytes = open_slot.to_le_bytes();
+   322	    let bump_byte = [bump];
+   323	    let seeds = channel_signer_seeds(
+   324	        payer_ctx.payer.address().as_ref(),
+   325	        accs.payee.address().as_ref(),
+   326	        channel_ctx.token_ctx.mint.address().as_ref(),
+   327	        accs.authorized_signer.address().as_ref(),
+   328	        &salt_bytes,
+   329	        &open_slot_bytes,
+   330	        &bump_byte,
+   331	    );
+   332	    let signers = [Signer::from(&seeds)];
+   333
+   334	    // Prefund-tolerant PDA creation: top up the rent shortfall, then signed
+   335	    // Allocate + Assign. Deliberately NOT `CreateAccount` (which requires
+   336	    // `lamports == 0`): after a channel at these seeds is fully closed,
+   337	    // a griefer donating lamports to the dead address must not block a
+   338	    // legitimate reopen. Surplus lamports refund to `rent_payer` at close.
+   339	    let min_rent = Rent::from_account_view(accs.rent)?.try_minimum_balance(Channel::LEN)?;
+   340	    let pending_balance = min_rent.saturating_sub(channel_ctx.channel.lamports());
+   341	    if pending_balance > 0 {
+   342	        SystemTransfer {
+   343	            from: accs.rent_payer,
+   344	            to: &channel_ctx.channel,
+   345	            lamports: pending_balance,
+   346	        }
+   347	        .invoke()?;
+   348	    }
+   349	    Allocate {
+   350	        account: &channel_ctx.channel,
+   351	        space: Channel::LEN as u64,
+   352	    }
+   353	    .invoke_signed(&signers)?;
+   354	    Assign {
+   355	        account: &channel_ctx.channel,
+   356	        owner: &crate::ID,
+   357	    }
+   358	    .invoke_signed(&signers)?;
+   359
+   360	    // Create the escrow ATA owned by the channel PDA. Idempotent: tolerates
+   361	    // a pre-existing canonical ATA so a griefer cannot block open by
+   362	    // front-running ATA creation.
+   363	    CreateIdempotent {
+   364	        funding_account: accs.rent_payer,
+   365	        account: &channel_ctx.channel_token_account,
+   366	        wallet: &channel_ctx.channel,
+   367	        mint: &channel_ctx.token_ctx.mint,
+   368	        system_program: accs.system_program,
+   369	        token_program: &channel_ctx.token_ctx.token_program,
+   370	    }
+   371	    .invoke()?;
+   372
+   373	    // Transfer the deposit from payer to escrow.
+   374	    TransferChecked {
+   375	        from: &payer_ctx.payer_token_account,
+   376	        mint: &channel_ctx.token_ctx.mint,
+   377	        to: &channel_ctx.channel_token_account,
+   378	        authority: &payer_ctx.payer,
+   379	        amount: deposit,
+   380	        decimals: channel_ctx.token_ctx.decimals,
+   381	        token_program: channel_ctx.token_ctx.token_program.address(),
+   382	    }
+   383	    .invoke()?;
+   384
+   385	    Channel::init_at(
+   386	        &mut channel_ctx.channel.try_borrow_mut()?,
+   387	        bump,
+   388	        args.salt(),
+   389	        deposit,
+   390	        args.grace_period(),
+   391	        distribution_hash,
+   392	        *payer_ctx.payer.address(),
+   393	        *accs.payee.address(),
+   394	        *accs.authorized_signer.address(),
+   395	        *channel_ctx.token_ctx.mint.address(),
+   396	        *accs.rent_payer.address(),
+   397	        open_slot,
+   398	    )?;
+   399
+   400	    let event = Opened {
+   401	        channel: *channel_ctx.channel.address(),
+   402	        open_slot,
+   403	    };
+   404	    let bytes = event.to_bytes_fixed::<{ Opened::WIRE_LEN }>();
+   405	    emit_event(
+   406	        program_id,
+   407	        accs.event_authority,
+   408	        accs.self_program,
+   409	        bytes.as_slice(),
+   410	    )?;
+   411
+   412	    Ok(())
+   413	}
+
+================================================
+4. OPEN INSTRUCTION HELPERS
+================================================
+     1	// Shared helpers for instruction handlers.
+     2
+     3	pub mod accounts;
+     4	pub mod distribution;
+     5	pub mod ed25519;
+     6	pub mod hash;
+     7	pub mod token;
+     8	pub mod transfer;
+     9	pub mod voucher;
+    10
+    11	pub use distribution::{DistributionEntry, DistributionPreimage, MAX_DISTRIBUTION_RECIPIENTS};
+    12	pub use transfer::Transfer;
+    13
+    14	use crate::errors::PaymentChannelsError;
+    15	use crate::state::channel::CHANNEL_SEED;
+    16	use pinocchio::{AccountView, ProgramResult, cpi::Seed};
+    17
+    18	/// Fully deallocates a channel PDA: drains EVERY lamport (rent plus any
+    19	/// prefund surplus) to `rent_payer`, then zeroes owner + lamports +
+    20	/// data_len so the runtime garbage-collects the account at instruction end.
+    21	/// Shared by `distribute`'s fast path and `reclaim`.
+    22	///
+    23	/// Draining to exactly 0 lamports is load-bearing: any residual balance
+    24	/// would leave a program-owned husk whose `Allocate` fails at the next
+    25	/// `open`, permanently bricking the address. Callers MUST have enforced the
+    26	/// reclaim gate (`clock.slot > open_slot + OPEN_SLOT_WINDOW`) first — it is
+    27	/// what keeps `(address, open_slot)` unique across incarnations.
+    28	pub fn deallocate_channel(
+    29	    channel: &mut AccountView,
+    30	    rent_payer: &mut AccountView,
+    31	) -> ProgramResult {
+    32	    // Direct lamport arithmetic is valid here: the channel is program-owned
+    33	    // (debitable by this program) and the instruction-wide lamport sum is
+    34	    // preserved.
+    35	    let drained = channel.lamports();
+    36	    let new_rent_payer_bal = rent_payer
+    37	        .lamports()
+    38	        .checked_add(drained)
+    39	        .ok_or(PaymentChannelsError::RentPayerBalanceOverflow)?;
+    40	    rent_payer.set_lamports(new_rent_payer_bal);
+    41	    channel.set_lamports(0);
+    42
+    43	    // Zero owner + data_len (lamports already 0); the runtime zeroes the
+    44	    // data bytes and reaps the account at instruction end. Within this
+    45	    // transaction any later instruction sees `data_len == 0`, so
+    46	    // `Channel::load` rejects the dead account on length before anything
+    47	    // else runs.
+    48	    channel.close()
+    49	}
+    50
+    51	/// Constructs the PDA signer seeds for a channel account.
+    52	///
+    53	/// The call site must keep `salt_bytes`, `open_slot_bytes`, and `bump_byte`
+    54	/// alive on the stack
+    55	/// for the duration of the `invoke_signed` call, since [`Seed`] borrows them.
+    56	pub fn channel_signer_seeds<'a>(
+    57	    payer: &'a [u8],
+    58	    payee: &'a [u8],
+    59	    mint: &'a [u8],
+    60	    authorized_signer: &'a [u8],
+    61	    salt_bytes: &'a [u8; 8],
+    62	    open_slot_bytes: &'a [u8; 8],
+    63	    bump_byte: &'a [u8; 1],
+    64	) -> [Seed<'a>; 8] {
+    65	    [
+    66	        Seed::from(CHANNEL_SEED),
+    67	        Seed::from(payer),
+    68	        Seed::from(payee),
+    69	        Seed::from(mint),
+    70	        Seed::from(authorized_signer),
+    71	        Seed::from(salt_bytes.as_ref()),
+    72	        Seed::from(open_slot_bytes.as_ref()),
+    73	        Seed::from(bump_byte.as_ref()),
+    74	    ]
+    75	}
+
+================================================
+5. SETTLEMENT IMPLEMENTATION
+================================================
+/home/vicgrace/src/payment-channels/program/payment_channels/src/instructions/settle_and_seal.rs
+/home/vicgrace/src/payment-channels/program/payment_channels/src/instructions/settle.rs
+
+--- /home/vicgrace/src/payment-channels/program/payment_channels/src/instructions/settle.rs ---
+     1	use pinocchio::{
+     2	    AccountView, Address, ProgramResult,
+     3	    error::ProgramError,
+     4	    sysvars::{Sysvar, clock::Clock},
+     5	};
+     6
+     7	use crate::errors::PaymentChannelsError;
+     8	use crate::instructions::helpers::voucher::verify_voucher;
+     9	use crate::state::channel::{Channel, ChannelStatus};
+    10
+    11	/// Instruction discriminator byte for `settle`.
+    12	pub const DISCRIMINATOR: u8 = 2;
+    13
+    14	pub struct SettleAccounts<'a> {
+    15	    /// [`settled`](crate::Channel::settled) is advanced in place.
+    16	    pub channel: &'a mut AccountView,
+    17	    /// Source for locating the bundled Ed25519 ix that covers the voucher.
+    18	    pub instructions_sysvar: &'a mut AccountView,
+    19	}
+    20
+    21	impl<'a> TryFrom<&'a mut [AccountView]> for SettleAccounts<'a> {
+    22	    type Error = ProgramError;
+    23
+    24	    fn try_from(accounts: &'a mut [AccountView]) -> Result<Self, Self::Error> {
+    25	        let [channel, instructions_sysvar] = accounts else {
+    26	            return Err(ProgramError::NotEnoughAccountKeys);
+    27	        };
+    28	        Ok(Self {
+    29	            channel,
+    30	            instructions_sysvar,
+    31	        })
+    32	    }
+    33	}
+    34
+    35	/// Permissionless crank: authority is the authorized-signer voucher, not the
+    36	/// transaction signer. Advances [`Channel::settled`](crate::Channel::settled)
+    37	/// in `OPEN` only — `settled` `< cumulative_amount ≤`
+    38	/// [`deposit`](crate::Channel::deposit), and the voucher must be fresh.
+    39	///
+    40	/// The voucher rides entirely in the bundled Ed25519 precompile ix at
+    41	/// `current - 1` (its signed message *is* the voucher payload), so this
+    42	/// instruction carries no data beyond its discriminator.
+    43	pub fn process(_program_id: &Address, accounts: &mut [AccountView]) -> ProgramResult {
+    44	    let accs = SettleAccounts::try_from(accounts)?;
+    45
+    46	    let channel_address = *accs.channel.address();
+    47	    let now = Clock::get()?.unix_timestamp;
+    48
+    49	    let mut ch = Channel::from_account_mut(accs.channel)?;
+    50
+    51	    if ch.status != ChannelStatus::Open as u8 {
+    52	        return Err(PaymentChannelsError::InvalidChannelStatus.into());
+    53	    }
+    54
+    55	    let new_watermark = verify_voucher(&channel_address, &ch, accs.instructions_sysvar, now)?;
+    56
+    57	    ch.set_settled(new_watermark);
+    58	    Ok(())
+    59	}
+
+--- /home/vicgrace/src/payment-channels/program/payment_channels/src/instructions/settle_and_seal.rs ---
+     1	#[cfg(feature = "idl")]
+     2	use codama::CodamaType;
+     3	use core::mem::size_of;
+     4	use pinocchio::{
+     5	    AccountView, Address, ProgramResult,
+     6	    error::ProgramError,
+     7	    sysvars::{Sysvar, clock::Clock},
+     8	};
+     9
+    10	use crate::errors::PaymentChannelsError;
+    11	use crate::instructions::helpers::voucher::verify_voucher;
+    12	use crate::state::channel::{Channel, ChannelStatus};
+    13	use crate::state::{Transmutable, load};
+    14
+    15	/// Instruction discriminator byte for `settleAndSeal`.
+    16	pub const DISCRIMINATOR: u8 = 4;
+    17
+    18	/// Cooperative-close payload: a single option-tag byte. When the voucher is
+    19	/// applied it is read from the bundled Ed25519 precompile ix — the same source
+    20	/// as `settle` — so it is never duplicated in this instruction's data.
+    21	#[repr(C)]
+    22	#[derive(Debug, Clone, Copy)]
+    23	#[cfg_attr(feature = "idl", derive(CodamaType))]
+    24	pub struct SettleAndSealArgs {
+    25	    /// Option tag: `0` skips the voucher (lock whatever is already in
+    26	    /// [`settled`](crate::Channel::settled)); any non-zero value applies the
+    27	    /// voucher carried by the preceding Ed25519 precompile ix first, under the
+    28	    /// same freshness and monotonicity rules as `settle`.
+    29	    pub has_voucher: u8,
+    30	}
+    31
+    32	impl SettleAndSealArgs {
+    33	    pub const LEN: usize = size_of::<Self>();
+    34
+    35	    pub fn load(data: &[u8]) -> Result<&Self, ProgramError> {
+    36	        unsafe { load::<Self>(data) }.map_err(|_| ProgramError::InvalidInstructionData)
+    37	    }
+    38	}
+    39
+    40	unsafe impl Transmutable for SettleAndSealArgs {
+    41	    const LEN: usize = size_of::<Self>();
+    42	}
+    43
+    44	pub struct SettleAndSealAccounts<'a> {
+    45	    pub payee: &'a AccountView,
+    46	    /// [`settled`](crate::Channel::settled),
+    47	    /// [`status`](crate::Channel::status), and
+    48	    /// [`closure_started_at`](crate::Channel::closure_started_at) all get
+    49	    /// written.
+    50	    pub channel: &'a mut AccountView,
+    51	    /// Consulted only when
+    52	    /// [`SettleAndSealArgs::has_voucher`] == 1.
+    53	    pub instructions_sysvar: &'a AccountView,
+    54	}
+    55
+    56	impl<'a> TryFrom<&'a mut [AccountView]> for SettleAndSealAccounts<'a> {
+    57	    type Error = ProgramError;
+    58
+    59	    fn try_from(accounts: &'a mut [AccountView]) -> Result<Self, Self::Error> {
+    60	        let [payee, channel, instructions_sysvar] = accounts else {
+    61	            return Err(PaymentChannelsError::NotEnoughAccountKeys.into());
+    62	        };
+    63	        Ok(Self {
+    64	            payee,
+    65	            channel,
+    66	            instructions_sysvar,
+    67	        })
+    68	    }
+    69	}
+    70
+    71	/// Payee-signed cooperative close: optionally commits a final
+    72	/// voucher, locks the watermark, and moves to `SEALED`. From `OPEN`,
+    73	/// [`closure_started_at`](crate::Channel::closure_started_at) stays 0.
+    74	/// From `CLOSING`, callable only mid-grace and resets
+    75	/// [`closure_started_at`](crate::Channel::closure_started_at) to 0.
+    76	pub fn process(
+    77	    _program_id: &Address,
+    78	    accounts: &mut [AccountView],
+    79	    args: &SettleAndSealArgs,
+    80	) -> ProgramResult {
+    81	    let accs = SettleAndSealAccounts::try_from(accounts)?;
+    82
+    83	    if !accs.payee.is_signer() {
+    84	        return Err(PaymentChannelsError::MissingRequiredSignature.into());
+    85	    }
+    86
+    87	    // Capture before mutable borrow of channel below.
+    88	    let channel_address = *accs.channel.address();
+    89	    let now = Clock::get()?.unix_timestamp;
+    90
+    91	    let mut ch = Channel::from_account_mut(accs.channel)?;
+    92
+    93	    match ChannelStatus::try_from(ch.status)? {
+    94	        ChannelStatus::Open => {}
+    95	        ChannelStatus::Closing => {
+    96	            let deadline = ch
+    97	                .closure_started_at()
+    98	                .checked_add(ch.grace_period() as i64)
+    99	                .ok_or(ProgramError::ArithmeticOverflow)?;
+   100	            if now >= deadline {
+   101	                return Err(PaymentChannelsError::InvalidChannelStatus.into());
+   102	            }
+   103	        }
+   104	        ChannelStatus::Sealed | ChannelStatus::Distributed => {
+   105	            return Err(PaymentChannelsError::InvalidChannelStatus.into());
+   106	        }
+   107	    }
+   108
+   109	    if accs.payee.address() != &ch.payee {
+   110	        return Err(PaymentChannelsError::InvalidChannelPayee.into());
+   111	    }
+   112
+   113	    if args.has_voucher != 0 {
+   114	        let new_watermark = verify_voucher(&channel_address, &ch, accs.instructions_sysvar, now)?;
+   115	        ch.set_settled(new_watermark);
+   116	    }
+   117
+   118	    ch.status = ChannelStatus::Sealed as u8;
+   119	    ch.set_closure_started_at(0);
+   120
+   121	    Ok(())
+   122	}
+
+================================================
+6. DISTRIBUTION AND CHANNEL CLOSURE
+================================================
+     1	#[cfg(feature = "idl")]
+     2	use alloc::vec::Vec;
+     3
+     4	#[cfg(feature = "idl")]
+     5	use codama::CodamaType;
+     6	use pinocchio::{
+     7	    AccountView, Address, ProgramResult,
+     8	    cpi::Signer,
+     9	    error::ProgramError,
+    10	    sysvars::{Sysvar, clock::Clock},
+    11	};
+    12	use pinocchio_token_2022::instructions::CloseAccount;
+    13
+    14	use crate::constants::OPEN_SLOT_WINDOW;
+    15	use crate::errors::PaymentChannelsError;
+    16	use crate::helpers::accounts::view::{
+    17	    ChannelAccountView, ChannelContext, ChannelTokenAccountView, MintAccountView,
+    18	    PayeeTokenAccountView, PayerAccountView, PayerTokenAccountView, PayoutBeneficiary,
+    19	    RecipientTokenAccountsView, TokenContext, TokenProgramAccountView, TreasuryTokenAccountView,
+    20	};
+    21	#[cfg(feature = "idl")]
+    22	use crate::instructions::helpers::DistributionEntry;
+    23	use crate::instructions::helpers::{
+    24	    DistributionPreimage, Transfer, channel_signer_seeds, deallocate_channel,
+    25	};
+    26	use crate::state::channel::{Channel, ChannelStatus};
+    27
+    28	/// Instruction discriminator byte for `distribute`.
+    29	pub const DISCRIMINATOR: u8 = 7;
+    30
+    31	#[derive(Debug, Clone, Copy)]
+    32	pub struct DistributeArgs<'a> {
+    33	    /// Reveal of the plan committed at `open`. Rehashed on-chain; digest must
+    34	    /// equal [`Channel::distribution_hash`](crate::Channel::distribution_hash).
+    35	    pub recipients: DistributionPreimage<'a>,
+    36	}
+    37
+    38	#[cfg(feature = "idl")]
+    39	#[allow(dead_code)]
+    40	#[derive(CodamaType)]
+    41	#[codama(name = "distribute_args")]
+    42	pub struct DistributeArgsWire {
+    43	    pub recipients: Vec<DistributionEntry>,
+    44	}
+    45
+    46	impl<'a> DistributeArgs<'a> {
+    47	    pub fn load(data: &'a [u8]) -> Result<Self, ProgramError> {
+    48	        Ok(Self {
+    49	            recipients: DistributionPreimage::load(data)?,
+    50	        })
+    51	    }
+    52	}
+    53
+    54	/// Fixed 10-slot head + dynamic recipient tail. Recipient ATAs sit in
+    55	/// `recipient_token_accounts` in the same order as the active entries in
+    56	/// `DistributeArgs::recipients`; clients append them as remaining accounts.
+    57	pub struct DistributeAccounts<'a> {
+    58	    /// Channel PDA whose accounting state is advanced and, on SEALED,
+    59	    /// closed after all token movement is complete: fully deallocated (all
+    60	    /// lamports to `rent_payer`, account reaped) when
+    61	    /// `clock.slot > open_slot + OPEN_SLOT_WINDOW` has already passed,
+    62	    /// otherwise marked [`ChannelStatus::Distributed`] and left for `reclaim`.
+    63	    /// Voucher replay against a reincarnation at the same seeds is blocked
+    64	    /// by the epoch binding, not address reservation.
+    65	    pub channel: ChannelAccountView<'a>,
+    66	    /// Original payer wallet. Receives the **token** refund (`deposit − settled`)
+    67	    /// on SEALED cleanup and must match [`Channel::payer`](crate::Channel::payer).
+    68	    pub payer: PayerAccountView<'a>,
+    69	    /// Receives the **SOL rent** (escrow-ATA close + freed PDA delta) on
+    70	    /// SEALED cleanup; must match
+    71	    /// [`Channel::rent_payer`](crate::Channel::rent_payer). Not a signer —
+    72	    /// receiving lamports needs no signature, so `distribute` stays
+    73	    /// permissionless. MAY equal [`Self::payer`].
+    74	    pub rent_payer: &'a mut AccountView,
+    75	    /// Escrow; source for all splits, the payee implicit remainder, and the
+    76	    /// SEALED payer refund.
+    77	    pub channel_token_account: ChannelTokenAccountView<'a>,
+    78	    /// Payer refund destination. Used **only** by the SEALED branch when
+    79	    /// [`payer_withdrawn_at`](crate::Channel::payer_withdrawn_at) `== 0` and
+    80	    /// `deposit > settled`.
+    81	    pub payer_token_account: PayerTokenAccountView<'a>,
+    82	    /// Implicit-remainder destination: receives the cumulative floor delta for
+    83	    /// `10_000 − Σ bps`. Always supplied because the accounts schema is fixed;
+    84	    /// a zero-delta payout still validates the canonical ATA and then no-ops
+    85	    /// in `Transfer`.
+    86	    pub payee_token_account: PayeeTokenAccountView<'a>,
+    87	    /// Treasury destination: receives the final irreducible residual when the
+    88	    /// channel is sealed and ready to close.
+    89	    pub treasury_token_account: TreasuryTokenAccountView<'a>,
+    90	    /// Mint bound into the channel and used for every token transfer.
+    91	    pub mint: MintAccountView<'a>,
+    92	    /// SPL Token or Token-2022 program used by the escrow and payout ATAs.
+    93	    pub token_program: TokenProgramAccountView<'a>,
+    94	    /// Signer PDA for the self-CPI that emits
+    95	    /// [`crate::events::PayoutRedirected`] when a poisoned beneficiary share is
+    96	    /// forfeited to treasury.
+    97	    pub event_authority: &'a AccountView,
+    98	    /// This program's ID; CPI target for the redirect-event emission.
+    99	    pub self_program: &'a AccountView,
+   100	    /// Dynamic recipient ATA tail, ordered exactly like the active entries in
+   101	    /// the revealed distribution plan.
+   102	    pub recipient_token_accounts: RecipientTokenAccountsView<'a>,
+   103	}
+   104
+   105	impl<'a> TryFrom<&'a mut [AccountView]> for DistributeAccounts<'a> {
+   106	    type Error = ProgramError;
+   107
+   108	    fn try_from(accounts: &'a mut [AccountView]) -> Result<Self, Self::Error> {
+   109	        let [
+   110	            channel,
+   111	            payer,
+   112	            rent_payer,
+   113	            channel_token_account,
+   114	            payer_token_account,
+   115	            payee_token_account,
+   116	            treasury_token_account,
+   117	            mint,
+   118	            token_program,
+   119	            event_authority,
+   120	            self_program,
+   121	            recipient_rest @ ..,
+   122	        ] = accounts
+   123	        else {
+   124	            return Err(ProgramError::NotEnoughAccountKeys);
+   125	        };
+   126	        Ok(Self {
+   127	            channel: channel.into(),
+   128	            payer: payer.into(),
+   129	            rent_payer,
+   130	            channel_token_account: channel_token_account.into(),
+   131	            payer_token_account: payer_token_account.into(),
+   132	            payee_token_account: payee_token_account.into(),
+   133	            treasury_token_account: treasury_token_account.into(),
+   134	            mint: mint.into(),
+   135	            token_program: token_program.into(),
+   136	            event_authority,
+   137	            self_program,
+   138	            recipient_token_accounts: recipient_rest.into(),
+   139	        })
+   140	    }
+   141	}
+   142
+   143	/// Permissionless crank: verifies the committed preimage and pays cumulative
+   144	/// floor deltas across recipients + payee's implicit remainder share:
+   145	/// `floor(settled * bps / 10_000) - floor(payout_watermark * bps / 10_000)`.
+   146	/// In `OPEN`, residual dust stays in escrow and is automatically carried into
+   147	/// later cumulative deltas; `payout_watermark` advances to `settled` as an
+   148	/// accounted watermark. From `SEALED`, any final irreducible floor residual
+   149	/// is swept to treasury before close. On `SEALED`, also refunds the payer the unspent
+   150	/// [`deposit`](Channel::deposit) `−` [`settled`](Channel::settled) headroom
+   151	/// (if not already withdrawn) and closes the escrow ATA — all immediately;
+   152	/// no token leg is ever slot-gated. The Channel PDA itself is then fully
+   153	/// deallocated in place when `clock.slot > open_slot + OPEN_SLOT_WINDOW`
+   154	/// has already passed, or marked [`ChannelStatus::Distributed`] otherwise,
+   155	/// leaving only the PDA rent for a later permissionless `reclaim`.
+   156	///
+   157	/// Operator note: in `OPEN`, if a recipient's or the payee's canonical ATA is
+   158	/// unusable (missing/uninitialized, frozen, closed/malformed, carrying an
+   159	/// unsupported Token-2022 extension, or with a reassigned authority), that
+   160	/// nonzero share is redirected to the treasury and `payout_watermark` still
+   161	/// advances — the beneficiary permanently forfeits it (a [`PayoutRedirected`]
+   162	/// event is emitted for off-chain observability). The same redirect applies to
+   163	/// the payer's refund ATA on `SEALED`: when a refund is due
+   164	/// ([`payer_withdrawn_at`](crate::Channel::payer_withdrawn_at) `== 0` and
+   165	/// `deposit > settled`) and that ATA is unusable, the unspent headroom is
+   166	/// forfeited to the treasury — and because the SEALED `distribute` is
+   167	/// one-shot (the channel is drained and closed in the same instruction),
+   168	/// there is no later crank to recover it. Ensure the
+   169	/// recipient, payee, and payer ATAs exist and are healthy (or withdraw the
+   170	/// payer headroom beforehand) before cranking `distribute`.
+   171	///
+   172	/// [`PayoutRedirected`]: crate::events::PayoutRedirected
+   173	pub fn process(
+   174	    program_id: &Address,
+   175	    accounts: &mut [AccountView],
+   176	    args: &DistributeArgs<'_>,
+   177	) -> ProgramResult {
+   178	    let accs = DistributeAccounts::try_from(accounts)?;
+   179
+   180	    // Owner / discriminator / version checks.
+   181	    let ch = Channel::from_account(&accs.channel)?;
+   182
+   183	    // Status gate. A `Distributed` channel is fully drained and rejects here;
+   184	    // only `reclaim` acts on it.
+   185	    let status = ChannelStatus::try_from(ch.status)?;
+   186	    if !matches!(status, ChannelStatus::Open | ChannelStatus::Sealed) {
+   187	        return Err(PaymentChannelsError::ChannelNotDistributable.into());
+   188	    }
+   189
+   190	    // Identity.
+   191	    if accs.payer.address() != &ch.payer {
+   192	        return Err(PaymentChannelsError::InvalidChannelPayer.into());
+   193	    }
+   194	    if accs.mint.address() != &ch.mint {
+   195	        return Err(PaymentChannelsError::InvalidChannelMint.into());
+   196	    }
+   197	    // Bind the rent recipient to the funder recorded at `open`, so a caller
+   198	    // cannot redirect the freed rent to an arbitrary account on cleanup.
+   199	    if accs.rent_payer.address() != &ch.rent_payer {
+   200	        return Err(PaymentChannelsError::InvalidChannelRentPayer.into());
+   201	    }
+   202
+   203	    // drop initial ch
+   204	    drop(ch);
+   205
+   206	    let token_ctx = TokenContext::new(accs.mint, accs.token_program)?;
+   207	    let mut channel_ctx = ChannelContext::new(accs.channel, accs.channel_token_account, token_ctx)?;
+   208
+   209	    let ch = Channel::from_account_mut(&mut channel_ctx.channel)?;
+   210
+   211	    let salt = ch.salt();
+   212
+   213	    // Treasury is needed in both OPEN (skip-and-redirect destination) and
+   214	    // SEALED (residual sweep + skip-and-redirect). Validate it eagerly;
+   215	    // the payee, recipient, and payer ATAs are validated lazily so a
+   216	    // poisoned beneficiary cannot brick the whole crank.
+   217	    let treasury_token_account = accs.treasury_token_account.check(&channel_ctx.token_ctx)?;
+   218
+   219	    let digest = args.recipients.preimage_hash();
+   220	    if digest != ch.distribution_hash {
+   221	        return Err(PaymentChannelsError::InvalidDistributionHash.into());
+   222	    }
+   223
+   224	    // Hash equality proves the revealed distribution matches the plan
+   225	    // committed by `open`.
+   226	    if accs.recipient_token_accounts.len() != args.recipients.entries.len() {
+   227	        return Err(PaymentChannelsError::RecipientAccountCountMismatch.into());
+   228	    }
+   229
+   230	    // SettlementWatermarks owns the invariant between the authorized settled
+   231	    // watermark and the already-accounted payout watermark. Recipient, payee,
+   232	    // and payer ATAs are validated lazily at each payout so a poisoned
+   233	    // beneficiary cannot brick the whole crank.
+   234	    let settlement = ch.settlement();
+   235	    if status == ChannelStatus::Open && settlement.is_fully_accounted()? {
+   236	        return Err(PaymentChannelsError::NothingToDistribute.into());
+   237	    }
+   238	    let settled = settlement.settled();
+   239
+   240	    // Copy PDA seed bytes before dropping `ch`; signer seeds borrow these
+   241	    // arrays and must stay alive for every CPI below.
+   242	    let payer_bytes: [u8; 32] = *ch.payer.as_array();
+   243	    let payee_bytes: [u8; 32] = *ch.payee.as_array();
+   244	    let mint_bytes: [u8; 32] = *ch.mint.as_array();
+   245	    let signer_bytes: [u8; 32] = *ch.authorized_signer.as_array();
+   246	    let salt_bytes: [u8; 8] = salt.to_le_bytes();
+   247	    let open_slot_bytes: [u8; 8] = ch.open_slot().to_le_bytes();
+   248	    let bump_byte: [u8; 1] = [ch.bump];
+   249
+   250	    // Snapshot accounting fields needed after token CPIs. SEALED relies on
+   251	    // this payer-withdrawal gate without writing back before closing.
+   252	    let deposit = ch.deposit();
+   253	    let payer_withdrawn_at = ch.payer_withdrawn_at();
+   254	    let open_slot = ch.open_slot();
+   255	    let is_sealed = status.is_sealed();
+   256
+   257	    // Release the data borrow before token CPIs and the later state update.
+   258	    drop(ch);
+   259
+   260	    let signer_seeds = channel_signer_seeds(
+   261	        &payer_bytes,
+   262	        &payee_bytes,
+   263	        &mint_bytes,
+   264	        &signer_bytes,
+   265	        &salt_bytes,
+   266	        &open_slot_bytes,
+   267	        &bump_byte,
+   268	    );
+   269	    let signers = [Signer::from(&signer_seeds)];
+   270
+   271	    // Collect payouts first; CPIs run in one shot at `flush` below.
+   272	    let mut transfer = Transfer::new(&channel_ctx, &signers);
+   273	    // Copied out so the redirect-event emission can reference it without
+   274	    // re-borrowing `channel_ctx` (held by `transfer`) below.
+   275	    let channel_address = *channel_ctx.channel.address();
+   276
+   277	    for (entry, recipient_account) in args
+   278	        .recipients
+   279	        .entries
+   280	        .iter()
+   281	        .zip(accs.recipient_token_accounts.iter())
+   282	    {
+   283	        let amount = settlement.delta_for_bps(entry.bps() as u32)?;
+   284	        let destination = channel_ctx.token_ctx.payout_destination(
+   285	            PayoutBeneficiary::Recipient,
+   286	            recipient_account,
+   287	            &entry.recipient,
+   288	            amount,
+   289	            &treasury_token_account,
+   290	            program_id,
+   291	            accs.event_authority,
+   292	            accs.self_program,
+   293	            &channel_address,
+   294	        )?;
+   295	        transfer.push(destination, amount)?;
+   296	    }
+   297
+   298	    let payee_share = settlement.delta_for_bps(args.recipients.payee_bps())?;
+   299	    let payee_destination = channel_ctx.token_ctx.payout_destination(
+   300	        PayoutBeneficiary::Payee,
+   301	        &accs.payee_token_account,
+   302	        &Address::new_from_array(payee_bytes),
+   303	        payee_share,
+   304	        &treasury_token_account,
+   305	        program_id,
+   306	        accs.event_authority,
+   307	        accs.self_program,
+   308	        &channel_address,
+   309	    )?;
+   310	    transfer.push(payee_destination, payee_share)?;
+   311
+   312	    if is_sealed {
+   313	        // Payer refund branch is one-shot and lazily validated. A payer who
+   314	        // poisons their canonical ATA cannot block OPEN or no-refund SEALED
+   315	        // distributions; if a refund is due, the unsupported-account payout is
+   316	        // redirected to treasury and the channel can still close.
+   317	        if payer_withdrawn_at == 0 && deposit > settled {
+   318	            let payer_refund = deposit - settled;
+   319	            let payer_destination = channel_ctx.token_ctx.payout_destination(
+   320	                PayoutBeneficiary::Payer,
+   321	                &accs.payer_token_account,
+   322	                &Address::new_from_array(payer_bytes),
+   323	                payer_refund,
+   324	                &treasury_token_account,
+   325	                program_id,
+   326	                accs.event_authority,
+   327	                accs.self_program,
+   328	                &channel_address,
+   329	            )?;
+   330	            transfer.push(payer_destination, payer_refund)?;
+   331	        }
+   332
+   333	        let escrow_at_entry = channel_ctx
+   334	            .token_ctx
+   335	            .token_program
+   336	            .amount(&channel_ctx.channel_token_account.as_any())?;
+   337
+   338	        // Invariant: escrow_at_entry == scheduled_outflow() + treasury_sweep.
+   339	        // Treasury captures bps flooring dust not assigned to recipients/payee.
+   340	        let treasury_sweep = escrow_at_entry
+   341	            .checked_sub(transfer.scheduled_outflow())
+   342	            .ok_or(PaymentChannelsError::DistributeBalanceCalculationOverflow)?;
+   343	        transfer.push(&treasury_token_account, treasury_sweep)?;
+   344	    }
+   345
+   346	    // Execute every queued transfer (direct CPI or batched SPL `Batch`).
+   347	    transfer.flush()?;
+   348
+   349	    if is_sealed {
+   350	        // Close the escrow SPL account; its rent flows to the rent payer.
+   351	        // Every token leg is settled at this point — the channel PDA's own
+   352	        // rent is the only value left at the address.
+   353	        CloseAccount {
+   354	            account: &channel_ctx.channel_token_account,
+   355	            destination: accs.rent_payer,
+   356	            authority: &channel_ctx.channel,
+   357	            token_program: channel_ctx.token_ctx.token_program.address(),
+   358	        }
+   359	        .invoke_signed(&signers)?;
+   360
+   361	        // The address may only be freed once no earlier-incarnation epoch
+   362	        // can re-enter the open window (see `constants::OPEN_SLOT_WINDOW`).
+   363	        // Fast path: if that gate has already passed, deallocate here and
+   364	        // save the `reclaim` crank. Otherwise mark the channel `Distributed` —
+   365	        // inert to everything except `reclaim`, which recovers the PDA rent
+   366	        // after the gate. Token movement is never delayed either way.
+   367	        let close_unlock = open_slot
+   368	            .checked_add(OPEN_SLOT_WINDOW)
+   369	            .ok_or(ProgramError::ArithmeticOverflow)?;
+   370	        if Clock::get()?.slot > close_unlock {
+   371	            deallocate_channel(&mut channel_ctx.channel, accs.rent_payer)?;
+   372	        } else {
+   373	            let mut ch = Channel::from_account_mut(&mut channel_ctx.channel)?;
+   374	            ch.status = ChannelStatus::Distributed as u8;
+   375	        }
+   376	    } else {
+   377	        // OPEN: advance the accounted watermark to the settled watermark so
+   378	        // future cumulative deltas only cover newly settled amounts.
+   379	        let mut ch = Channel::from_account_mut(&mut channel_ctx.channel)?;
+   380	        ch.settlement_mut().mark_as_settled();
+   381	    }
+   382
+   383	    Ok(())
+   384	}
+   385
+   386	#[cfg(test)]
+   387	mod tests {
+   388	    extern crate alloc;
+   389
+   390	    use alloc::{vec, vec::Vec};
+   391
+   392	    use super::*;
+   393	    use crate::state::channel::SettlementWatermarks;
+   394
+   395	    fn assert_cumulative_deltas_match_single_final_distribution(bps: &[u32], checkpoints: &[u64]) {
+   396	        let mut previous = 0;
+   397	        let mut total_paid = 0u64;
+   398	        let mut paid_by_share = vec![0u64; bps.len()];
+   399
+   400	        for &current in checkpoints {
+   401	            assert!(current >= previous, "checkpoints must be monotonic");
+   402	            let settlement = SettlementWatermarks::new(current, previous);
+   403
+   404	            for (index, &share_bps) in bps.iter().enumerate() {
+   405	                let delta = settlement.delta_for_bps(share_bps).unwrap();
+   406	                paid_by_share[index] = paid_by_share[index]
+   407	                    .checked_add(delta)
+   408	                    .expect("cumulative share payout must fit in u64");
+   409	                total_paid = total_paid
+   410	                    .checked_add(delta)
+
+================================================
+7. CPI AND SIGNER OPERATIONS
+================================================
+
+================================================
+8. UPSTREAM BUILD CONFIGURATION
+================================================
+--- Workspace Cargo.toml ---
+[workspace]
+members = [
+    "program/payment_channels",
+    "clients/rust",
+]
+resolver = "2"
+
+[workspace.dependencies]
+payment_channels_client = { path = "clients/rust" }
+
+[profile.release]
+overflow-checks = true
+opt-level       = 3
+lto             = true
+codegen-units   = 1
+
+--- Program Cargo.toml ---
+[package]
+name    = "payment_channels"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[lib]
+crate-type = ["lib", "cdylib"]
+
+[features]
+default = ["localnet"]
+# Treasury owner selection per cluster (see src/constants.rs). `localnet` keeps the
+# 0xBEEF placeholder with the release gate off; `devnet`/`testnet`/`mainnet-beta` turn
+# the gate on and require their real owner committed in constants.rs before the build
+# compiles.
+localnet     = []
+devnet       = []
+testnet      = []
+mainnet-beta = []
+# Enables codama derives + raw build.rs IDL emission. Host-only; must NOT
+# be enabled for `cargo build-sbf` (see `compile_error!` guard in
+# src/lib.rs). Use `just generate-idl` to apply Codama visitors and write
+# the committed IDL.
+idl = ["dep:codama"]
+
+[build-dependencies]
+codama = { version = "0.9.1", optional = true }
+
+[dependencies]
+pinocchio                          = { version = "0.11.1", features = ["cpi", "copy", "account-resize"] }
+solana-address                     = { version = "2", features = ["curve25519", "borsh"] }
+pinocchio-associated-token-account = "0.4.0"
+pinocchio-system                   = "0.6.0"
+pinocchio-token                    = "0.6.0"
+pinocchio-token-2022               = "0.3.1"
+codama                             = { version = "0.9.1", optional = true }
+const-crypto                       = "0.3"
+borsh                              = { version = "1", default-features = false, features = ["derive"] }
+thiserror                          = { version = "2", default-features = false }
+
+[dev-dependencies]
+litesvm                  = { version = "0.11", features = ["precompiles"] }
+litesvm-token            = { version = "0.11", features = ["token-2022"] }
+payment_channels_client  = { workspace = true }
+solana-account           = "^3"
+solana-clock             = "^3"
+solana-instruction       = "^3"
+solana-keypair           = "^3"
+solana-message           = "^3"
+solana-pubkey            = "^3"
+solana-rent              = "^3"
+solana-signer            = "^3"
+solana-system-interface  = "^3"
+solana-transaction       = "^3"
+solana-transaction-error = "^3"
+serde_json               = "1"
+rstest                   = "0.26"
+blake3                   = { version = "1", default-features = false }
+mollusk-svm              = "0.11.0"
+solana-instructions-sysvar = "^3"
+solana-program-error       = "^3"
+solana-program-pack        = "3.1.0"
+spl-token-2022-interface   = "2.1.0"
+tabled                     = "0.17"
+ctor                       = "0.2"
+solana-address-lookup-table-interface = { version = "^3", features = ["bincode"] }
+solana-compute-budget                 = { version = "^3", features = ["agave-unstable-api"] }
+solana-compute-budget-interface       = "^3"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
+
+--- Build script ---
+//! Codama IDL build script.
+
+#[cfg(feature = "idl")]
+use codama::Codama;
+#[cfg(feature = "idl")]
+use std::{env, fs, path::Path};
+
+type BuildResult<T> = Result<T, Box<dyn std::error::Error>>;
+
+fn main() -> BuildResult<()> {
+    println!("cargo:rerun-if-changed=src/");
+    println!("cargo:rerun-if-env-changed=GENERATE_IDL");
+    println!("cargo:rerun-if-env-changed=CARGO_FEATURE_IDL");
+
+    // Only generate the raw IDL when the `idl` feature is active. With it off,
+    // codama derives are cfg'd out of the source and Codama::load would see
+    // empty derive sites, producing degraded JSON.
+    #[cfg(feature = "idl")]
+    generate_idl()?;
+
+    Ok(())
+}
+
+#[cfg(feature = "idl")]
+fn generate_idl() -> BuildResult<()> {
+    let manifest_dir = env::var("CARGO_MANIFEST_DIR")?;
+    let crate_path = Path::new(&manifest_dir).join("src");
+    let codama = Codama::load(&crate_path)?;
+    let idl_json = codama.get_json_idl()?;
+
+    let idl_dir = Path::new(&manifest_dir).join("idl");
+    fs::create_dir_all(&idl_dir)?;
+    let idl_path = idl_dir.join("payment_channels.raw.json");
+    fs::write(&idl_path, idl_json)?;
+
+    println!("cargo:warning=Raw IDL written to: {}", idl_path.display());
+    Ok(())
+}

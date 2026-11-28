@@ -1,0 +1,80 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.99s
+warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+     Running unittests src/lib.rs (target/debug/build/payment_channels/b88ae1dec96ea69d/out/payment_channels-b88ae1dec96ea69d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 94 filtered out; finished in 0.00s
+
+     Running tests/codama_visitor_idl.rs (target/debug/build/payment_channels/283753ca54a98c5b/out/codama_visitor_idl-283753ca54a98c5b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+     Running tests/instructions.rs (target/debug/build/payment_channels/93d47ebe6dfd88de/out/instructions-93d47ebe6dfd88de)
+
+running 2 tests
+
+thread 'open::e2e::open_sets_channel_fields_token_2022' (17900) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/panicking.rs:676:5
+   1: core::panicking::panic_fmt
+             at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/panicking.rs:80:14
+   2: <litesvm::LiteSVM as instructions::common::ProgramLoader>::load_program_at::{closure#0}
+             at ./tests/common/mod.rs:242:33
+   3: <core::result::Result<(), litesvm::error::LiteSVMError>>::unwrap_or_else::<<litesvm::LiteSVM as instructions::common::ProgramLoader>::load_program_at::{closure#0}>
+             at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:1619:23
+   4: <litesvm::LiteSVM as instructions::common::ProgramLoader>::load_program_at
+             at ./tests/common/mod.rs:242:14
+   5: <litesvm::LiteSVM as instructions::common::ProgramLoader>::load_program
+             at ./tests/common/mod.rs:234:9
+   6: instructions::open::e2e::open_sets_channel_fields_token_2022
+             at ./tests/open/e2e.rs:165:19
+   7: instructions::open::e2e::open_sets_channel_fields_token_2022::{closure#0}
+             at ./tests/open/e2e.rs:164:41
+   8: <instructions::open::e2e::open_sets_channel_fields_token_2022::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/function.rs:250:5
+   9: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+
+thread 'open::e2e::open_sets_channel_fields' (17899) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/std/src/panicking.rs:676:5
+   1: core::panicking::panic_fmt
+             at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/panicking.rs:80:14
+   2: <litesvm::LiteSVM as instructions::common::ProgramLoader>::load_program_at::{closure#0}
+             at ./tests/common/mod.rs:242:33
+   3: <core::result::Result<(), litesvm::error::LiteSVMError>>::unwrap_or_else::<<litesvm::LiteSVM as instructions::common::ProgramLoader>::load_program_at::{closure#0}>
+             at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/result.rs:1619:23
+   4: <litesvm::LiteSVM as instructions::common::ProgramLoader>::load_program_at
+             at ./tests/common/mod.rs:242:14
+   5: <litesvm::LiteSVM as instructions::common::ProgramLoader>::load_program
+             at ./tests/common/mod.rs:234:9
+   6: instructions::open::e2e::open_sets_channel_fields
+             at ./tests/open/e2e.rs:37:19
+   7: instructions::open::e2e::open_sets_channel_fields::{closure#0}
+             at ./tests/open/e2e.rs:36:30
+   8: <instructions::open::e2e::open_sets_channel_fields::{closure#0} as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/function.rs:250:5
+   9: <fn() -> core::result::Result<(), alloc::string::String> as core::ops::function::FnOnce<()>>::call_once
+             at /rustc/0ef1bc386059596dada8fb65b50425aab2ea637a/library/core/src/ops/function.rs:250:5
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+test open::e2e::open_sets_channel_fields_token_2022 ... FAILED
+test open::e2e::open_sets_channel_fields ... FAILED
+
+failures:
+
+failures:
+    open::e2e::open_sets_channel_fields
+    open::e2e::open_sets_channel_fields_token_2022
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 208 filtered out; finished in 1.33s
+
+error: test failed, to rerun pass `--test instructions`

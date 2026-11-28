@@ -1,0 +1,49 @@
+{
+  "name": "quoranta-core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shared-collateral financial authority for autonomous agents on Solana",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @quoranta/console dev",
+    "dev:vendor": "pnpm --filter @quoranta/vendor-adapter dev",
+    "dev:indexer": "pnpm --filter @quoranta/event-indexer dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:e2e": "pnpm --filter @quoranta/console test:e2e",
+    "quoranta:typecheck": "tsc -p tsconfig.quoranta.json --noEmit",
+    "quoranta:demo": "tsx scripts/quoranta-agent-demo.ts",
+    "mobile:start": "pnpm --filter @quoranta/mobile start",
+    "mobile:expo-go": "pnpm --filter @quoranta/mobile start:expo-go",
+    "mobile:android": "pnpm --filter @quoranta/mobile android",
+    "mobile:ios": "pnpm --filter @quoranta/mobile ios",
+    "mobile:typecheck": "pnpm --filter @quoranta/mobile typecheck",
+    "mobile:export": "pnpm --filter @quoranta/mobile export:android",
+    "procurement:dev": "node --env-file-if-exists=$HOME/.quoranta-firecrawl.env --env-file-if-exists=$HOME/.quoranta-supabase.env --env-file-if-exists=$HOME/.quoranta-gemini.env --env-file-if-exists=$HOME/.quoranta-procurement.env tools/procurement-api/server.mjs",
+    "procurement:test": "node --test tools/procurement-api/server.test.mjs",
+    "quoranta:agent-sdk:test": "tsx --test scripts/quoranta-agent-runtime-sdk.test.ts",
+    "agent:test": "tsx --test services/agent-runtime/agent.test.mjs services/agent-runtime/tools.test.mjs services/agent-runtime/http.test.mjs",
+    "agent:dev": "node --env-file-if-exists=$HOME/.quoranta-agent.env --env-file-if-exists=$HOME/.quoranta-gemini.env --env-file-if-exists=$HOME/.quoranta-procurement.env --import=tsx services/agent-runtime/server.ts",
+    "agent:local-e2e": "node --env-file-if-exists=$HOME/.quoranta-agent.env --env-file-if-exists=$HOME/.quoranta-gemini.env --env-file-if-exists=$HOME/.quoranta-supabase.env --env-file-if-exists=$HOME/.quoranta-procurement.env --import=tsx scripts/quoranta-agent-local-e2e.ts",
+    "agent:gemini-smoke": "node --env-file-if-exists=$HOME/.quoranta-gemini.env scripts/quoranta-gemini-smoke.mjs"
+  },
+  "dependencies": {
+    "@anchor-lang/core": "1.1.2",
+    "@solana/spl-token": "0.4.14",
+    "@solana/web3.js": "1.99.0",
+    "@supabase/supabase-js": "^2.119.2",
+    "bn.js": "5.2.2",
+    "dotenv": "17.2.3"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.1.6",
+    "@types/node": "^24.0.0",
+    "supabase": "^3.4.0",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

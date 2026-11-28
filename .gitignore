@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js
+.next/
+out/
+.vercel/
+
+# Build output
+dist/
+build/
+target/
+coverage/
+
+# Rust / Solana
+.anchor/
+test-ledger/
+.localnet/
+*.so
+*.keypair
+id.json
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+!.env.test.example
+*.pem
+*.key
+secrets/
+
+# IDE / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Temporary
+.tmp/
+.temp/
+.cache//target/
+/.anchor/
+/node_modules/
+
+# Local AI/editor configuration and patch backups
+**/.claude/
+**/.vscode/settings.json
+**/*.bak-*

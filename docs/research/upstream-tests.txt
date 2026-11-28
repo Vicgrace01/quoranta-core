@@ -1,0 +1,1905 @@
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded aead v0.5.2
+  Downloaded ark-serialize-derive v0.5.0
+  Downloaded agave-reserved-account-keys v3.1.12
+  Downloaded ark-ff-macros v0.5.0
+  Downloaded ark-ff-macros v0.4.2
+  Downloaded arrayref v0.3.9
+  Downloaded ark-ff-asm v0.4.2
+  Downloaded solana-compute-budget-interface v3.0.0
+  Downloaded solana-ed25519-program v3.0.0
+  Downloaded ark-serialize v0.4.2
+  Downloaded ark-serialize v0.5.0
+  Downloaded ark-serialize-derive v0.4.2
+  Downloaded solana-big-mod-exp v3.0.0
+  Downloaded base16ct v0.2.0
+  Downloaded foreign-types v0.3.2
+  Downloaded solana-bincode v3.1.0
+  Downloaded crypto-common v0.2.1
+  Downloaded crypto-mac v0.8.0
+  Downloaded crunchy v0.2.4
+  Downloaded ctor v0.2.9
+  Downloaded cpufeatures v0.3.0
+  Downloaded block-buffer v0.9.0
+  Downloaded feature-probe v0.1.1
+  Downloaded enum-ordinalize-derive v4.3.2
+  Downloaded solana-atomic-u64 v3.0.1
+  Downloaded solana-clock v3.0.1
+  Downloaded solana-define-syscall v4.0.1
+  Downloaded solana-derivation-path v3.0.0
+  Downloaded solana-blake3-hasher v3.1.0
+  Downloaded solana-compute-budget-program v3.1.12
+  Downloaded cfg_eval v0.1.2
+  Downloaded solana-address-lookup-table-interface v3.1.0
+  Downloaded curve25519-dalek-derive v0.1.1
+  Downloaded solana-epoch-schedule v3.1.0
+  Downloaded derivation-path v0.2.0
+  Downloaded enum-iterator v1.5.0
+  Downloaded solana-address v1.1.0
+  Downloaded five8_core v1.0.0
+  Downloaded darling_macro v0.21.3
+  Downloaded digest v0.9.0
+  Downloaded env_filter v1.0.1
+  Downloaded solana-cpi v3.1.0
+  Downloaded solana-nullable v1.1.0
+  Downloaded darling_macro v0.23.0
+  Downloaded enum-iterator-derive v1.5.0
+  Downloaded enum-ordinalize v4.3.2
+  Downloaded errno v0.3.14
+  Downloaded eager v0.1.0
+  Downloaded five8_const v1.0.0
+  Downloaded fnv v1.0.7
+  Downloaded solana-bn254 v3.2.1
+  Downloaded solana-borsh v3.0.2
+  Downloaded solana-epoch-rewards v3.0.1
+  Downloaded solana-packet v3.0.0
+  Downloaded signature v2.2.0
+  Downloaded ark-ff-asm v0.5.0
+  Downloaded ark-bn254 v0.4.0
+  Downloaded ark-bn254 v0.5.0
+  Downloaded ansi_term v0.12.1
+  Downloaded ark-std v0.4.0
+  Downloaded solana-address v2.6.0
+  Downloaded solana-account v3.4.0
+  Downloaded arrayvec v0.7.6
+  Downloaded solana-program-option v3.1.0
+  Downloaded solana-seed-phrase v3.0.0
+  Downloaded cipher v0.4.4
+  Downloaded solana-instruction v3.4.0
+  Downloaded solana-keccak-hasher v3.1.0
+  Downloaded ctr v0.9.2
+  Downloaded byteorder v1.5.0
+  Downloaded solana-native-token v3.0.0
+  Downloaded solana-program-memory v3.1.0
+  Downloaded solana-short-vec v3.2.0
+  Downloaded block-buffer v0.12.0
+  Downloaded bytecount v0.6.9
+  Downloaded cmov v0.5.3
+  Downloaded ed25519-dalek v1.0.1
+  Downloaded base64ct v1.8.3
+  Downloaded solana-nonce v3.2.0
+  Downloaded solana-stable-layout v3.0.1
+  Downloaded bytemuck_derive v1.10.2
+  Downloaded constant_time_eq v0.4.2
+  Downloaded either v1.15.0
+  Downloaded solana-last-restart-slot v3.0.0
+  Downloaded env_logger v0.11.10
+  Downloaded bs58 v0.5.1
+  Downloaded ctutils v0.4.2
+  Downloaded ed25519 v2.2.3
+  Downloaded ecdsa v0.16.9
+  Downloaded const-crypto v0.3.0
+  Downloaded ed25519 v1.5.3
+  Downloaded digest v0.11.2
+  Downloaded five8 v1.0.0
+  Downloaded ark-std v0.5.0
+  Downloaded ascii v0.9.3
+  Downloaded proc-macro-error-attr2 v2.0.0
+  Downloaded agave-feature-set v3.1.12
+  Downloaded solana-feature-gate-interface v3.1.0
+  Downloaded solana-slot-hashes v3.0.1
+  Downloaded sec1 v0.7.3
+  Downloaded agave-precompiles v3.1.12
+  Downloaded futures-macro v0.3.32
+  Downloaded solana-hash v3.1.0
+  Downloaded solana-loader-v4-interface v3.1.0
+  Downloaded aes-gcm-siv v0.11.1
+  Downloaded ahash v0.8.12
+  Downloaded solana-instructions-sysvar v3.0.0
+  Downloaded solana-program-error v3.0.1
+  Downloaded ark-poly v0.4.2
+  Downloaded darling v0.21.3
+  Downloaded const-oid v0.9.6
+  Downloaded borsh-derive v1.6.1
+  Downloaded solana-pubkey v4.2.0
+  Downloaded solana-signer v3.0.0
+  Downloaded bincode v1.3.3
+  Downloaded solana-fee-structure v3.0.0
+  Downloaded solana-secp256r1-program v3.0.0
+  Downloaded solana-svm-feature-set v3.1.12
+  Downloaded solana-program-pack v3.1.0
+  Downloaded solana-pubkey v3.0.0
+  Downloaded derivative v2.2.0
+  Downloaded autocfg v1.5.0
+  Downloaded ff v0.13.1
+  Downloaded educe v0.6.0
+  Downloaded ark-ec v0.5.0
+  Downloaded spki v0.7.3
+  Downloaded spl-token-metadata-interface v0.8.0
+  Downloaded solana-keypair v3.1.2
+  Downloaded solana-rent v3.1.0
+  Downloaded hmac-drbg v0.3.0
+  Downloaded universal-hash v0.5.1
+  Downloaded ark-poly v0.5.0
+  Downloaded group v0.13.0
+  Downloaded solana-logger v3.0.0
+  Downloaded solana-sdk-ids v3.1.0
+  Downloaded solana-sdk-macro v3.0.1
+  Downloaded solana-slot-history v3.0.0
+  Downloaded bv v0.11.1
+  Downloaded bytemuck v1.25.0
+  Downloaded darling v0.23.0
+  Downloaded solana-serialize-utils v3.1.1
+  Downloaded solana-signature v3.4.0
+  Downloaded elliptic-curve v0.13.8
+  Downloaded serde-big-array v0.5.1
+  Downloaded solana-instruction-error v2.3.0
+  Downloaded solana-sanitize v3.0.1
+  Downloaded solana-zero-copy v1.0.1
+  Downloaded ark-ec v0.4.2
+  Downloaded mollusk-svm-error v0.11.0
+  Downloaded solana-hash v4.3.0
+  Downloaded solana-precompile-error v3.0.0
+  Downloaded agave-syscalls v3.1.12
+  Downloaded solana-loader-v3-interface v6.1.1
+  Downloaded num_enum v0.7.6
+  Downloaded paste v1.0.15
+  Downloaded qstring v0.7.2
+  Downloaded solana-account-info v3.1.1
+  Downloaded unreachable v1.0.0
+  Downloaded merlin v3.0.0
+  Downloaded ark-ff v0.4.2
+  Downloaded ark-ff v0.5.0
+  Downloaded allocator-api2 v0.2.21
+  Downloaded solana-nonce-account v3.0.0
+  Downloaded wincode-derive v0.4.4
+  Downloaded darling_core v0.23.0
+  Downloaded base64 v0.12.3
+  Downloaded darling_core v0.21.3
+  Downloaded pinocchio-token-2022 v0.3.1
+  Downloaded spl-pod v0.7.3
+  Downloaded spl-token-confidential-transfer-proof-generation v0.5.1
+  Downloaded solana-fee v3.1.12
+  Downloaded num-derive v0.4.2
+  Downloaded num-integer v0.1.46
+  Downloaded solana-fee-calculator v3.2.0
+  Downloaded solana-msg v3.1.0
+  Downloaded spl-discriminator-syn v0.2.1
+  Downloaded void v1.0.2
+  Downloaded rstest_macros v0.26.1
+  Downloaded solana-serde-varint v3.0.1
+  Downloaded hybrid-array v0.4.10
+  Downloaded uriparse v0.6.4
+  Downloaded rand_core v0.6.4
+  Downloaded keccak v0.1.6
+  Downloaded sha2 v0.9.9
+  Downloaded solana-transaction-error v3.2.0
+  Downloaded thiserror v1.0.69
+  Downloaded percentage v0.1.0
+  Downloaded solana-seed-derivable v3.0.0
+  Downloaded qualifier_attr v0.2.2
+  Downloaded pinocchio-associated-token-account v0.4.0
+  Downloaded pbkdf2 v0.11.0
+  Downloaded tabled_derive v0.9.0
+  Downloaded borsh v1.6.1
+  Downloaded solana-instruction-view v2.1.0
+  Downloaded relative-path v1.9.3
+  Downloaded pkcs8 v0.10.2
+  Downloaded solana-program-entrypoint v3.1.1
+  Downloaded proc-macro-crate v3.5.0
+  Downloaded num_enum_derive v0.7.6
+  Downloaded proc-macro-error2 v2.0.1
+  Downloaded libsecp256k1-gen-ecmult v0.2.1
+  Downloaded libsecp256k1-gen-genmult v0.2.1
+  Downloaded zeroize_derive v1.4.3
+  Downloaded rand v0.8.6
+  Downloaded aes v0.8.4
+  Downloaded solana-curve25519 v3.1.12
+  Downloaded mollusk-svm-result v0.11.0
+  Downloaded spl-type-length-value v0.9.1
+  Downloaded solana-account-view v2.0.0
+  Downloaded cc v1.2.60
+  Downloaded crypto-bigint v0.5.5
+  Downloaded ed25519-dalek v2.2.0
+  Downloaded rstest v0.26.1
+  Downloaded solana-compute-budget v3.1.12
+  Downloaded log v0.4.29
+  Downloaded pinocchio-system v0.6.0
+  Downloaded papergrid v0.13.0
+  Downloaded glob v0.3.3
+  Downloaded keccak-const v0.2.0
+  Downloaded rand_core v0.5.1
+  Downloaded rustc_version v0.4.1
+  Downloaded spl-token-group-interface v0.7.2
+  Downloaded lazy_static v1.5.0
+  Downloaded thiserror-impl v1.0.69
+  Downloaded combine v3.8.1
+  Downloaded der v0.7.10
+  Downloaded serde_with_macros v3.18.0
+  Downloaded rand v0.7.3
+  Downloaded solana-svm-transaction v3.1.12
+  Downloaded solana-svm-timings v3.1.12
+  Downloaded solana-svm-type-overrides v3.1.12
+  Downloaded ident_case v1.0.1
+  Downloaded signature v1.6.4
+  Downloaded inout v0.1.4
+  Downloaded openssl-sys v0.9.113
+  Downloaded num v0.2.1
+  Downloaded solana-svm-log-collector v3.1.12
+  Downloaded memchr v2.8.0
+  Downloaded solana-rent v4.2.0
+  Downloaded solana-svm-measure v3.1.12
+  Downloaded mollusk-svm v0.11.0
+  Downloaded hashbrown v0.13.2
+  Downloaded k256 v0.13.4
+  Downloaded solana-svm-callback v3.1.12
+  Downloaded aho-corasick v1.1.4
+  Downloaded itertools v0.10.5
+  Downloaded rand_chacha v0.2.2
+  Downloaded hashbrown v0.17.0
+  Downloaded num-bigint v0.4.6
+  Downloaded wincode v0.5.3
+  Downloaded hmac v0.8.1
+  Downloaded spl-token-2022-interface v2.1.0
+  Downloaded rfc6979 v0.4.0
+  Downloaded spl-associated-token-account-interface v2.0.0
+  Downloaded foreign-types-shared v0.1.1
+  Downloaded regex v1.12.3
+  Downloaded hashbrown v0.15.5
+  Downloaded solana-sysvar-id v3.1.0
+  Downloaded solana-poseidon v3.1.12
+  Downloaded solana-secp256k1-program v3.0.1
+  Downloaded solana-bpf-loader-program v3.1.12
+  Downloaded solana-system-interface v3.2.0
+  Downloaded itertools v0.12.1
+  Downloaded itertools v0.14.0
+  Downloaded winnow v1.0.1
+  Downloaded itertools v0.13.0
+  Downloaded vcpkg v0.2.15
+  Downloaded pastey v0.2.1
+  Downloaded blake3 v1.8.4
+  Downloaded spl-discriminator v0.5.2
+  Downloaded spl-discriminator-derive v0.2.0
+  Downloaded serde_with v3.18.0
+  Downloaded opaque-debug v0.3.1
+  Downloaded curve25519-dalek v4.1.3
+  Downloaded rand_chacha v0.3.1
+  Downloaded tabled v0.17.0
+  Downloaded serde_bytes v0.11.19
+  Downloaded unicode-width v0.2.2
+  Downloaded regex-syntax v0.8.10
+  Downloaded light-poseidon v0.2.0
+  Downloaded light-poseidon v0.4.0
+  Downloaded num-iter v0.1.45
+  Downloaded heck v0.4.1
+  Downloaded solana-system-interface v2.0.0
+  Downloaded solana-transaction v3.1.0
+  Downloaded curve25519-dalek v3.2.0
+  Downloaded solana-sha256-hasher v3.1.0
+  Downloaded solana-builtins v3.1.12
+  Downloaded solana-builtins-default-costs v3.1.12
+  Downloaded spl-token-confidential-transfer-proof-extraction v0.5.1
+  Downloaded solana-compute-budget-instruction v3.1.12
+  Downloaded regex-automata v0.4.14
+  Downloaded libsecp256k1 v0.6.0
+  Downloaded libsecp256k1-core v0.2.2
+  Downloaded solana-loader-v4-program v3.1.12
+  Downloaded solana-secp256k1-recover v3.1.1
+  Downloaded jiff v0.2.23
+  Downloaded openssl-macros v0.1.1
+  Downloaded signal-hook-registry v1.4.8
+  Downloaded solana-zk-elgamal-proof-program v3.1.12
+  Downloaded solana-system-program v3.1.12
+  Downloaded solana-transaction-context v3.1.12
+  Downloaded solana-message v3.1.0
+  Downloaded solana-stake-interface v2.0.2
+  Downloaded solana-vote-interface v4.0.4
+  Downloaded rustc-demangle v0.1.27
+  Downloaded solana-sysvar v3.1.1
+  Downloaded solana-zk-token-proof-program v3.1.12
+  Downloaded litesvm-token v0.11.0
+  Downloaded rustversion v1.0.22
+  Downloaded spl-token-interface v2.0.0
+  Downloaded toml_datetime v1.1.1+spec-1.1.0
+  Downloaded num-rational v0.2.4
+  Downloaded hash32 v0.3.1
+  Downloaded num-complex v0.2.4
+  Downloaded pinocchio-token v0.6.0
+  Downloaded pkg-config v0.3.33
+  Downloaded hmac v0.12.1
+  Downloaded futures-timer v3.0.3
+  Downloaded getrandom v0.1.16
+  Downloaded polyval v0.6.2
+  Downloaded solana-zk-token-sdk v3.1.12
+  Downloaded pinocchio v0.11.1
+  Downloaded signal-hook v0.3.18
+  Downloaded toml_edit v0.25.11+spec-1.1.0
+  Downloaded solana-program-runtime v3.1.12
+  Downloaded solana-vote-program v3.1.12
+  Downloaded num-bigint v0.2.6
+  Downloaded sha2-const-stable v0.1.0
+  Downloaded solana-sbpf v0.13.1
+  Downloaded serde_json v1.0.149
+  Downloaded syn v1.0.109
+  Downloaded openssl v0.10.77
+  Downloaded litesvm v0.11.0
+  Downloaded libc v0.2.185
+  Downloaded sha3 v0.10.9
+  Downloaded solana-zk-sdk v4.0.0
+  Downloaded openssl-src v300.6.0+3.6.2
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+   Compiling unicode-ident v1.0.24
+   Compiling version_check v0.9.5
+   Compiling cfg-if v1.0.4
+   Compiling libc v0.2.185
+   Compiling typenum v1.20.0
+   Compiling generic-array v0.14.7
+   Compiling subtle v2.6.1
+   Compiling const-oid v0.9.6
+   Compiling serde_core v1.0.228
+   Compiling once_cell v1.21.4
+   Compiling syn v2.0.117
+   Compiling serde v1.0.228
+   Compiling getrandom v0.2.17
+   Compiling cpufeatures v0.2.17
+   Compiling winnow v1.0.1
+   Compiling rand_core v0.6.4
+   Compiling autocfg v1.5.0
+   Compiling equivalent v1.0.2
+   Compiling hashbrown v0.17.0
+   Compiling indexmap v2.14.0
+   Compiling toml_parser v1.1.2+spec-1.1.0
+   Compiling toml_datetime v1.1.1+spec-1.1.0
+   Compiling semver v1.0.28
+   Compiling toml_edit v0.25.11+spec-1.1.0
+   Compiling cfg_aliases v0.2.1
+   Compiling borsh v1.6.1
+   Compiling rustc_version v0.4.1
+   Compiling five8_core v1.0.0
+   Compiling solana-sanitize v3.0.1
+   Compiling five8 v1.0.0
+   Compiling curve25519-dalek v4.1.3
+   Compiling solana-atomic-u64 v3.0.1
+   Compiling num-traits v0.2.19
+   Compiling sha2-const-stable v0.1.0
+   Compiling proc-macro-crate v3.5.0
+   Compiling five8_const v1.0.0
+   Compiling zerocopy v0.8.48
+   Compiling either v1.15.0
+   Compiling lazy_static v1.5.0
+   Compiling bs58 v0.5.1
+   Compiling num-integer v0.1.46
+   Compiling thiserror v2.0.18
+   Compiling getrandom v0.3.4
+   Compiling memchr v2.8.0
+   Compiling shlex v1.3.0
+   Compiling find-msvc-tools v0.1.9
+   Compiling solana-program-memory v3.1.0
+   Compiling cc v1.2.60
+   Compiling base64 v0.22.1
+   Compiling log v0.4.29
+   Compiling arrayvec v0.7.6
+   Compiling byteorder v1.5.0
+   Compiling zeroize_derive v1.4.3
+   Compiling serde_derive v1.0.228
+   Compiling bytemuck_derive v1.10.2
+   Compiling zeroize v1.8.2
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling digest v0.10.7
+   Compiling borsh-derive v1.6.1
+   Compiling bytemuck v1.25.0
+   Compiling sha2 v0.10.9
+   Compiling curve25519-dalek-derive v0.1.1
+   Compiling solana-nullable v1.1.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling solana-sdk-macro v3.0.1
+   Compiling rand_chacha v0.3.1
+   Compiling rand v0.8.6
+   Compiling signature v2.2.0
+   Compiling thiserror-impl v2.0.18
+   Compiling ed25519 v2.2.3
+   Compiling solana-program-error v3.0.1
+   Compiling solana-hash v4.3.0
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling solana-instruction-error v2.3.0
+   Compiling bincode v1.3.3
+   Compiling solana-transaction-error v3.2.0
+   Compiling serde-big-array v0.5.1
+   Compiling ahash v0.8.12
+   Compiling feature-probe v0.1.1
+   Compiling bv v0.11.1
+   Compiling hmac v0.12.1
+   Compiling solana-address v2.6.0
+   Compiling solana-pubkey v4.2.0
+   Compiling solana-sdk-ids v3.1.0
+   Compiling solana-instruction v3.4.0
+   Compiling solana-address v1.1.0
+   Compiling solana-pubkey v3.0.0
+   Compiling solana-sysvar-id v3.1.0
+   Compiling solana-account-info v3.1.1
+   Compiling ed25519-dalek v2.2.0
+   Compiling solana-epoch-schedule v3.1.0
+   Compiling solana-signature v3.4.0
+   Compiling solana-clock v3.0.1
+   Compiling solana-slot-hashes v3.0.1
+   Compiling solana-signer v3.0.0
+   Compiling solana-rent v3.1.0
+   Compiling solana-fee-calculator v3.2.0
+   Compiling hybrid-array v0.4.10
+   Compiling solana-define-syscall v4.0.1
+   Compiling arrayref v0.3.9
+   Compiling solana-program-entrypoint v3.1.1
+   Compiling solana-slot-history v3.0.0
+   Compiling solana-epoch-rewards v3.0.1
+   Compiling solana-last-restart-slot v3.0.0
+   Compiling serde_bytes v0.11.19
+   Compiling cmov v0.5.3
+   Compiling solana-sysvar v3.1.1
+   Compiling block-buffer v0.12.0
+   Compiling crypto-common v0.2.1
+   Compiling ctutils v0.4.2
+   Compiling blake3 v1.8.4
+   Compiling num-bigint v0.4.6
+   Compiling opaque-debug v0.3.1
+   Compiling bitflags v2.11.1
+   Compiling syn v1.0.109
+   Compiling solana-msg v3.1.0
+   Compiling digest v0.11.2
+   Compiling solana-hash v3.1.0
+   Compiling qualifier_attr v0.2.2
+   Compiling itertools v0.12.1
+   Compiling constant_time_eq v0.4.2
+   Compiling keccak v0.1.6
+   Compiling paste v1.0.15
+   Compiling cpufeatures v0.3.0
+   Compiling solana-account v3.4.0
+   Compiling solana-short-vec v3.2.0
+   Compiling thiserror v1.0.69
+   Compiling sha3 v0.10.9
+   Compiling solana-serialize-utils v3.1.1
+   Compiling thiserror-impl v1.0.69
+   Compiling num-bigint v0.2.6
+   Compiling solana-message v3.1.0
+   Compiling num-derive v0.4.2
+   Compiling num-complex v0.2.4
+   Compiling num-rational v0.2.4
+   Compiling solana-svm-feature-set v3.1.12
+   Compiling void v1.0.2
+   Compiling unreachable v1.0.0
+   Compiling solana-instructions-sysvar v3.0.0
+   Compiling solana-system-interface v2.0.0
+   Compiling ascii v0.9.3
+   Compiling crunchy v0.2.4
+   Compiling combine v3.8.1
+   Compiling solana-transaction v3.1.0
+   Compiling solana-cpi v3.1.0
+   Compiling der v0.7.10
+   Compiling hash32 v0.3.1
+   Compiling enum-ordinalize-derive v4.3.2
+   Compiling enum-iterator-derive v1.5.0
+   Compiling num-iter v0.1.45
+   Compiling solana-precompile-error v3.0.0
+   Compiling rustc-demangle v0.1.27
+   Compiling getrandom v0.1.16
+   Compiling num v0.2.1
+   Compiling enum-iterator v1.5.0
+   Compiling enum-ordinalize v4.3.2
+   Compiling solana-svm-transaction v3.1.12
+   Compiling ark-std v0.5.0
+   Compiling pbkdf2 v0.11.0
+   Compiling digest v0.9.0
+   Compiling ark-serialize-derive v0.5.0
+   Compiling solana-fee-structure v3.0.0
+   Compiling eager v0.1.0
+   Compiling fnv v1.0.7
+   Compiling solana-seed-phrase v3.0.0
+   Compiling educe v0.6.0
+   Compiling solana-sbpf v0.13.1
+   Compiling ark-serialize v0.5.0
+   Compiling ark-serialize-derive v0.4.2
+   Compiling solana-svm-timings v3.1.12
+   Compiling percentage v0.1.0
+   Compiling solana-svm-callback v3.1.12
+   Compiling spki v0.7.3
+   Compiling solana-stake-interface v2.0.2
+   Compiling ark-ff-macros v0.5.0
+   Compiling solana-loader-v3-interface v6.1.1
+   Compiling solana-stable-layout v3.0.1
+   Compiling ark-std v0.4.0
+   Compiling solana-svm-type-overrides v3.1.12
+   Compiling inout v0.1.4
+   Compiling ark-ff-asm v0.5.0
+   Compiling solana-svm-log-collector v3.1.12
+   Compiling itertools v0.13.0
+   Compiling ff v0.13.1
+   Compiling solana-svm-measure v3.1.12
+   Compiling base16ct v0.2.0
+   Compiling solana-transaction-context v3.1.12
+   Compiling allocator-api2 v0.2.21
+   Compiling hashbrown v0.15.5
+   Compiling solana-program-runtime v3.1.12
+   Compiling ark-ff v0.5.0
+   Compiling sec1 v0.7.3
+   Compiling libsecp256k1-core v0.2.2
+   Compiling group v0.13.0
+   Compiling cipher v0.4.4
+   Compiling ark-serialize v0.4.2
+   Compiling pkcs8 v0.10.2
+   Compiling rand_core v0.5.1
+   Compiling ark-ff-asm v0.4.2
+   Compiling ark-ff-macros v0.4.2
+   Compiling derivative v2.2.0
+   Compiling crypto-bigint v0.5.5
+   Compiling itertools v0.10.5
+   Compiling percent-encoding v2.3.2
+   Compiling zmij v1.0.21
+   Compiling elliptic-curve v0.13.8
+   Compiling ark-poly v0.5.0
+   Compiling qstring v0.7.2
+   Compiling ark-ff v0.4.2
+   Compiling uriparse v0.6.4
+   Compiling rfc6979 v0.4.0
+   Compiling hashbrown v0.13.2
+   Compiling universal-hash v0.5.1
+   Compiling serde_json v1.0.149
+   Compiling derivation-path v0.2.0
+   Compiling solana-derivation-path v3.0.0
+   Compiling polyval v0.6.2
+   Compiling ark-ec v0.5.0
+   Compiling ecdsa v0.16.9
+   Compiling rand_chacha v0.2.2
+   Compiling aes v0.8.4
+   Compiling ctr v0.9.2
+   Compiling libsecp256k1-gen-ecmult v0.2.1
+   Compiling libsecp256k1-gen-genmult v0.2.1
+   Compiling solana-curve25519 v3.1.12
+   Compiling aead v0.5.2
+   Compiling block-buffer v0.9.0
+   Compiling crypto-mac v0.8.0
+   Compiling itoa v1.0.18
+   Compiling hmac v0.8.1
+   Compiling sha2 v0.9.9
+   Compiling ark-bn254 v0.5.0
+   Compiling aes-gcm-siv v0.11.1
+   Compiling libsecp256k1 v0.6.0
+   Compiling rand v0.7.3
+   Compiling k256 v0.13.4
+   Compiling solana-seed-derivable v3.0.0
+   Compiling agave-feature-set v3.1.12
+   Compiling ark-poly v0.4.2
+   Compiling merlin v3.0.0
+   Compiling ident_case v1.0.1
+   Compiling strsim v0.11.1
+   Compiling darling_core v0.23.0
+   Compiling hmac-drbg v0.3.0
+   Compiling ark-ec v0.4.2
+   Compiling base64 v0.12.3
+   Compiling rustversion v1.0.22
+   Compiling light-poseidon v0.4.0
+   Compiling ark-bn254 v0.4.0
+   Compiling solana-packet v3.0.0
+   Compiling light-poseidon v0.2.0
+   Compiling solana-bincode v3.1.0
+   Compiling darling_macro v0.23.0
+   Compiling solana-zk-sdk v4.0.0
+   Compiling darling v0.23.0
+   Compiling solana-poseidon v3.1.12
+   Compiling solana-secp256k1-recover v3.1.1
+   Compiling solana-bn254 v3.2.1
+   Compiling solana-keccak-hasher v3.1.0
+   Compiling solana-blake3-hasher v3.1.0
+   Compiling solana-big-mod-exp v3.0.0
+   Compiling num_enum_derive v0.7.6
+   Compiling openssl-src v300.6.0+3.6.2
+   Compiling rand_core v0.9.5
+   Compiling vcpkg v0.2.15
+   Compiling pkg-config v0.3.33
+   Compiling num_enum v0.7.6
+   Compiling rand_chacha v0.9.0
+   Compiling openssl-sys v0.9.113
+   Compiling agave-syscalls v3.1.12
+   Compiling serde_with_macros v3.18.0
+   Compiling solana-loader-v4-interface v3.1.0
+   Compiling solana-nonce v3.2.0
+   Compiling solana-bpf-loader-program v3.1.12
+   Compiling solana-nonce-account v3.0.0
+   Compiling serde_with v3.18.0
+   Compiling spl-discriminator-syn v0.2.1
+   Compiling rand v0.9.4
+   Compiling solana-account-view v2.0.0
+   Compiling solana-serde-varint v3.0.1
+   Compiling solana-zero-copy v1.0.1
+   Compiling cfg_eval v0.1.2
+   Compiling solana-keypair v3.1.2
+   Compiling solana-vote-interface v4.0.4
+   Compiling solana-instruction-view v2.1.0
+   Compiling spl-discriminator-derive v0.2.0
+   Compiling solana-system-program v3.1.12
+   Compiling aho-corasick v1.1.4
+   Compiling solana-program-option v3.1.0
+   Compiling regex-syntax v0.8.10
+   Compiling openssl v0.10.77
+   Compiling foreign-types-shared v0.1.1
+   Compiling foreign-types v0.3.2
+   Compiling solana-vote-program v3.1.12
+   Compiling regex-automata v0.4.14
+   Compiling spl-discriminator v0.5.2
+   Compiling solana-loader-v4-program v3.1.12
+   Compiling solana-compute-budget-program v3.1.12
+   Compiling solana-borsh v3.0.2
+   Compiling openssl-macros v0.1.1
+   Compiling utf8parse v0.2.2
+   Compiling signature v1.6.4
+   Compiling ed25519 v1.5.3
+   Compiling anstyle-parse v1.0.0
+   Compiling spl-pod v0.7.3
+   Compiling solana-zk-token-sdk v3.1.12
+   Compiling regex v1.12.3
+   Compiling curve25519-dalek v3.2.0
+   Compiling solana-compute-budget v3.1.12
+   Compiling errno v0.3.14
+   Compiling anstyle-query v1.1.5
+   Compiling colorchoice v1.0.5
+   Compiling signal-hook v0.3.18
+   Compiling anstyle v1.0.14
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling anstream v1.0.0
+   Compiling ed25519-dalek v1.0.1
+   Compiling signal-hook-registry v1.4.8
+   Compiling solana-zk-token-proof-program v3.1.12
+   Compiling env_filter v1.0.1
+   Compiling solana-builtins-default-costs v3.1.12
+   Compiling spl-type-length-value v0.9.1
+   Compiling solana-zk-elgamal-proof-program v3.1.12
+   Compiling solana-secp256k1-program v3.0.1
+   Compiling solana-system-interface v3.2.0
+   Compiling solana-compute-budget-interface v3.0.0
+   Compiling solana-ed25519-program v3.0.0
+   Compiling solana-program-pack v3.1.0
+   Compiling solana-rent v4.2.0
+   Compiling rstest_macros v0.26.1
+   Compiling proc-macro-error-attr2 v2.0.0
+   Compiling jiff v0.2.23
+   Compiling proc-macro-error2 v2.0.1
+   Compiling solana-feature-gate-interface v3.1.0
+   Compiling solana-compute-budget-instruction v3.1.12
+   Compiling solana-builtins v3.1.12
+   Compiling spl-token-metadata-interface v0.8.0
+   Compiling spl-token-confidential-transfer-proof-extraction v0.5.1
+   Compiling spl-token-group-interface v0.7.2
+   Compiling pinocchio v0.11.1
+   Compiling spl-token-confidential-transfer-proof-generation v0.5.1
+   Compiling agave-reserved-account-keys v3.1.12
+   Compiling solana-fee v3.1.12
+   Compiling solana-address-lookup-table-interface v3.1.0
+   Compiling futures-macro v0.3.32
+   Compiling itertools v0.14.0
+   Compiling env_logger v0.11.10
+   Compiling ansi_term v0.12.1
+   Compiling bytecount v0.6.9
+   Compiling futures-core v0.3.32
+   Compiling slab v0.4.12
+   Compiling glob v0.3.3
+   Compiling payment_channels v0.1.0 (/home/vicgrace/src/payment-channels/program/payment_channels)
+   Compiling futures-task v0.3.32
+   Compiling pin-project-lite v0.2.17
+   Compiling relative-path v1.9.3
+   Compiling heck v0.4.1
+   Compiling keccak-const v0.2.0
+   Compiling unicode-width v0.2.2
+   Compiling solana-native-token v3.0.0
+   Compiling papergrid v0.13.0
+   Compiling const-crypto v0.3.0
+   Compiling tabled_derive v0.9.0
+   Compiling futures-util v0.3.32
+   Compiling solana-logger v3.0.0
+   Compiling pinocchio-system v0.6.0
+   Compiling spl-token-2022-interface v2.1.0
+   Compiling spl-token-interface v2.0.0
+   Compiling pinocchio-associated-token-account v0.4.0
+   Compiling pinocchio-token-2022 v0.3.1
+   Compiling pinocchio-token v0.6.0
+   Compiling mollusk-svm-error v0.11.0
+   Compiling mollusk-svm-result v0.11.0
+   Compiling spl-associated-token-account-interface v2.0.0
+   Compiling futures-timer v3.0.3
+   Compiling smallvec v1.15.1
+   Compiling mollusk-svm v0.11.0
+   Compiling rstest v0.26.1
+   Compiling tabled v0.17.0
+   Compiling payment_channels_client v0.1.0 (/home/vicgrace/src/payment-channels/clients/rust)
+   Compiling ctor v0.2.9
+   Compiling solana-secp256r1-program v3.0.0
+   Compiling agave-precompiles v3.1.12
+   Compiling litesvm v0.11.0
+   Compiling litesvm-token v0.11.0
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4m 24s
+warning: the following packages contain code that will be rejected by a future version of Rust: proc-macro-error2 v2.0.1
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+     Running unittests src/lib.rs (target/debug/build/payment_channels/b88ae1dec96ea69d/out/payment_channels-b88ae1dec96ea69d)
+
+running 94 tests
+test event_engine::tests::different_events_produce_different_wire_bytes ... ok
+test event_engine::tests::constants_are_consistent ... ok
+test event_engine::tests::discriminator_is_sha256_of_event_prefix ... ok
+test event_engine::tests::event_buf_write_and_push_compose ... ok
+test event_engine::tests::data_len_matches_borsh_object_length ... ok
+test event_engine::tests::anchor_event_parser_round_trip ... ok
+test event_engine::tests::event_buf_impls_borsh_io_write ... ok
+test events::payout_redirected::tests::data_len_matches_borsh_object_length ... ok
+test event_engine::tests::wire_format_golden_bytes_for_stub ... ok
+test instructions::distribute::tests::cumulative_deltas_handle_large_u64_settled_values ... ok
+test instructions::distribute::tests::one_bps_share_crosses_whole_token_boundary_at_ten_thousand ... ok
+test event_engine::tests::wire_len_is_tag_plus_disc_plus_data ... ok
+test instructions::distribute::tests::settlement_watermarks_reject_payout_watermark_above_settled ... ok
+test instructions::distribute::tests::settlement_watermarks_report_accounting_state ... ok
+test instructions::helpers::distribution::tests::load_accepts_distinct_recipients ... ok
+test instructions::helpers::distribution::tests::load_full_bps_sum_accepted ... ok
+test instructions::helpers::distribution::tests::load_max_count_accepted ... ok
+test instructions::helpers::distribution::tests::load_rejects_count_above_max ... ok
+test instructions::helpers::distribution::tests::load_rejects_empty_data ... ok
+test instructions::helpers::distribution::tests::load_rejects_duplicate_recipient ... ok
+test instructions::helpers::distribution::tests::load_rejects_over_10000_bps ... ok
+test instructions::helpers::distribution::tests::load_rejects_truncated_entries ... ok
+test instructions::helpers::distribution::tests::load_rejects_trailing_bytes ... ok
+test instructions::helpers::distribution::tests::load_rejects_zero_bps ... ok
+test instructions::helpers::distribution::tests::load_returns_active_entries_and_payee_bps ... ok
+test instructions::helpers::distribution::tests::load_zero_count_accepted ... ok
+test instructions::helpers::distribution::tests::preimage_hash_differs_by_count ... ok
+test instructions::helpers::distribution::tests::preimage_hash_is_deterministic ... ok
+test instructions::helpers::distribution::tests::preimage_prefix_is_count ... ok
+test instructions::helpers::distribution::tests::preimage_length_matches_count ... ok
+test instructions::helpers::token::tlv_tests::extension_tlv_iterator_yields_typed_kinds_and_advances_past_values ... ok
+test instructions::helpers::token::tlv_tests::extension_type_try_from_unknown_id_is_unsupported ... ok
+test instructions::helpers::token::tlv_tests::mint_policy_allows_metadata_and_group_extensions ... ok
+test instructions::helpers::token::tlv_tests::mint_policy_rejects_immutable_owner ... ok
+test instructions::helpers::token::tlv_tests::scan_accepts_chained_whitelisted_mint_extensions ... ok
+test instructions::helpers::token::tlv_tests::scan_accepts_empty_trailer ... ok
+test instructions::helpers::token::tlv_tests::scan_accepts_single_trailing_zero_byte ... ok
+test instructions::helpers::token::tlv_tests::scan_accepts_single_whitelisted_mint_extension ... ok
+test instructions::helpers::token::tlv_tests::scan_rejects_mint_only_id_on_token_account ... ok
+test instructions::helpers::token::tlv_tests::scan_accepts_value_len_reaching_buffer_end ... ok
+test instructions::helpers::token::tlv_tests::scan_rejects_non_whitelisted_type ... ok
+test instructions::helpers::token::tlv_tests::scan_rejects_single_trailing_nonzero_byte ... ok
+test instructions::helpers::token::tlv_tests::scan_rejects_two_trailing_bytes_as_forbidden_type ... ok
+test instructions::helpers::token::tlv_tests::scan_rejects_truncated_header ... ok
+test instructions::helpers::token::tlv_tests::scan_rejects_two_trailing_bytes_as_whitelisted_type ... ok
+test instructions::helpers::token::tlv_tests::scan_rejects_value_len_overflowing_remaining ... ok
+test instructions::helpers::token::tlv_tests::scan_terminates_on_uninitialized_header ... ok
+test instructions::helpers::token::tlv_tests::scan_terminates_on_uninitialized_sentinel_in_trailer ... ok
+test instructions::helpers::token::tlv_tests::token_account_policy_allows_only_immutable_owner ... ok
+test instructions::helpers::token::token_2022_extension_id_tests::mirrored_token_2022_extension_ids_match_upstream_wire_discriminants ... ok
+test instructions::helpers::transfer::tests::transfer_struct_fits_stack_budget ... ok
+test instructions::helpers::transfer::tests::max_pending_matches_distribute_worst_case ... ok
+test instructions::helpers::voucher::tests::cumulative_above_deposit ... ok
+test instructions::helpers::voucher::tests::cumulative_below_settled ... ok
+test instructions::helpers::voucher::tests::cumulative_equals_settled ... ok
+test instructions::helpers::voucher::tests::cumulative_zero_on_fresh_channel ... ok
+test instructions::helpers::voucher::tests::ix_data_shorter_than_canonical ... ok
+test instructions::helpers::voucher::tests::ix_data_longer_than_canonical ... ok
+test instructions::helpers::voucher::tests::message_data_size_above_canonical_50 ... ok
+test instructions::helpers::voucher::tests::message_data_offset_non_canonical ... ok
+test instructions::helpers::voucher::tests::message_data_size_below_canonical_50 ... ok
+test instructions::helpers::voucher::tests::message_instruction_index_not_u16_max ... ok
+test instructions::helpers::voucher::tests::negative_expires_at_fails_closed ... ok
+test instructions::helpers::voucher::tests::non_zero_padding_rejects ... ok
+test instructions::helpers::voucher::tests::now_equals_expires_at ... ok
+test instructions::helpers::voucher::tests::now_past_expires_at ... ok
+test instructions::helpers::voucher::tests::num_signatures_zero ... ok
+test instructions::helpers::voucher::tests::num_signatures_two ... ok
+test instructions::helpers::voucher::tests::ok_expiry_in_future ... ok
+test instructions::helpers::voucher::tests::ok_strict_monotonic_no_expiry ... ok
+test instructions::helpers::voucher::tests::precompile_pubkey_not_authorized_signer ... ok
+test instructions::helpers::voucher::tests::public_key_offset_non_canonical ... ok
+test instructions::helpers::voucher::tests::public_key_instruction_index_not_u16_max ... ok
+test instructions::helpers::voucher::tests::signature_instruction_index_not_u16_max ... ok
+test instructions::helpers::voucher::tests::signature_offset_non_canonical ... ok
+test instructions::helpers::voucher::tests::voucher_args_bytes_match_signed_payload_layout ... ok
+test instructions::helpers::voucher::tests::wrong_channel_id ... ok
+test instructions::helpers::voucher::tests::wrong_magic ... ok
+test instructions::helpers::voucher::tests::zeroed_magic ... ok
+test instructions::tests::discriminators_match_variants ... ok
+test state::channel::tests::init_at_writes_open_slot_tail ... ok
+test state::channel::tests::load_accepts_valid_header ... ok
+test state::channel::tests::load_rejects_missing_discriminator ... ok
+test state::channel::tests::load_rejects_unsupported_version ... ok
+test state::channel::tests::load_rejects_wrong_length ... ok
+test state::channel::tests::settlement_delta_rounds_bps_shares_down ... ok
+test state::channel::tests::size_is_256_bytes ... ok
+test state::transmutable::tests::as_bytes_round_trips_through_load ... ok
+test state::transmutable::tests::load_mut_writes_through_to_buffer ... ok
+test state::transmutable::tests::load_rejects_wrong_length ... ok
+test state::transmutable::tests::load_round_trips_aligned_fields ... ok
+test state::transmutable::tests::load_zero_size_buffer_works_for_zero_len_type ... ok
+test test_id ... ok
+test instructions::distribute::tests::cumulative_deltas_telescope_for_repeated_micro_checkpoints ... ok
+
+test result: ok. 94 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running tests/codama_visitor_idl.rs (target/debug/build/payment_channels/283753ca54a98c5b/out/codama_visitor_idl-283753ca54a98c5b)
+
+running 6 tests
+test distribute_keeps_dynamic_recipient_token_account_tail ... ok
+test dynamic_tail_handlers_match_idl_remaining_accounts ... ok
+test committed_idl_declares_all_emitted_events ... ok
+test idl_event_discriminators_match_program_constants ... ok
+test idl_event_types_remain_in_defined_types ... ok
+test open_self_program_defaults_to_declared_program_id ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/instructions.rs (target/debug/build/payment_channels/93d47ebe6dfd88de/out/instructions-93d47ebe6dfd88de)
+
+running 210 tests
+
+thread 'benchmark::scenarios::distribute_n01_spl_fin' (16606) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test benchmark::scenarios::distribute_n01_spl_fin ... FAILED
+
+thread 'benchmark::scenarios::distribute_n04_spl_open' (16608) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::distribute_n04_spl_open ... FAILED
+
+thread 'benchmark::scenarios::distribute_n16_spl_fin' (16609) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::distribute_n16_spl_fin ... FAILED
+
+thread 'benchmark::scenarios::distribute_n01_spl_open' (16607) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::distribute_n01_spl_open ... FAILED
+
+thread 'benchmark::scenarios::distribute_n16_spl_open' (16611) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::distribute_n16_spl_open ... FAILED
+
+thread 'benchmark::scenarios::distribute_n32_spl_open' (16614) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::distribute_n32_spl_open ... FAILED
+
+thread 'benchmark::scenarios::distribute_n16_t22_open' (16612) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::distribute_n16_t22_open ... FAILED
+
+thread 'benchmark::scenarios::distribute_n32_spl_fin' (16613) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::distribute_n32_spl_fin ... FAILED
+
+thread 'benchmark::scenarios::distribute_n32_t22_fin' (16615) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::distribute_n32_t22_fin ... FAILED
+
+thread 'benchmark::scenarios::open_n01_spl' (16617) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::open_n01_spl ... FAILED
+
+thread 'benchmark::scenarios::distribute_n32_t22_open' (16616) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+
+thread 'benchmark::scenarios::open_n01_t22' (16618) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::distribute_n32_t22_open ... FAILED
+test benchmark::scenarios::open_n01_t22 ... FAILED
+
+thread 'benchmark::scenarios::open_n04_spl' (16619) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::open_n04_spl ... FAILED
+
+thread 'benchmark::scenarios::open_n16_t22' (16621) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+
+thread 'benchmark::scenarios::open_n16_spl' (16620) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::open_n16_spl ... FAILED
+test benchmark::scenarios::open_n16_t22 ... FAILED
+
+thread 'benchmark::scenarios::open_n32_spl' (16622) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::open_n32_spl ... FAILED
+
+thread 'benchmark::scenarios::open_n32_t22' (16623) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::open_n32_t22 ... FAILED
+
+thread 'benchmark::scenarios::request_close' (16625) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::request_close ... FAILED
+
+thread 'benchmark::scenarios::reclaim' (16624) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::reclaim ... FAILED
+
+thread 'benchmark::scenarios::seal' (16626) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::seal ... FAILED
+
+thread 'benchmark::scenarios::settle_advance' (16627) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::settle_advance ... FAILED
+
+thread 'benchmark::scenarios::settle_and_seal_from_closing' (16628) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::settle_and_seal_from_closing ... FAILED
+
+thread 'benchmark::scenarios::settle_and_seal_from_closing_no_voucher' (16629) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+
+thread 'benchmark::scenarios::settle_and_seal_from_open' (16630) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::settle_and_seal_from_closing_no_voucher ... FAILED
+test benchmark::scenarios::settle_and_seal_from_open ... FAILED
+
+thread 'benchmark::scenarios::settle_and_seal_from_open_no_voucher' (16631) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::settle_and_seal_from_open_no_voucher ... FAILED
+
+thread 'benchmark::scenarios::settle_fresh' (16632) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::settle_fresh ... FAILED
+
+thread 'benchmark::scenarios::top_up_spl' (16633) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::top_up_spl ... FAILED
+
+thread 'benchmark::scenarios::top_up_t22' (16634) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::top_up_t22 ... FAILED
+
+thread 'benchmark::scenarios::withdraw_payer_spl' (16635) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::withdraw_payer_spl ... FAILED
+
+thread 'benchmark::scenarios::withdraw_payer_t22' (16636) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test benchmark::scenarios::withdraw_payer_t22 ... FAILED
+
+thread 'distribute::e2e::bad_preimage_hash' (16637) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::bad_preimage_hash ... FAILED
+
+thread 'distribute::e2e::bps_sum_equals_10000_no_payee_share' (16638) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::bps_sum_equals_10000_no_payee_share ... FAILED
+
+thread 'distribute::e2e::bps_sum_equals_10000_still_validates_payee_ata' (16639) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::bps_sum_equals_10000_still_validates_payee_ata ... FAILED
+
+thread 'distribute::e2e::closed_recipient_ata_redirects_share_to_treasury_in_open' (16640) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::closed_recipient_ata_redirects_share_to_treasury_in_open ... FAILED
+
+thread 'distribute::e2e::distribute_after_withdraw_payer_skips_payer_refund' (16641) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::distribute_after_withdraw_payer_skips_payer_refund ... FAILED
+
+thread 'distribute::e2e::frozen_recipient_ata_redirects_share_to_treasury_in_open' (16643) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::frozen_recipient_ata_redirects_share_to_treasury_in_open ... FAILED
+thread 'distribute::e2e::frozen_payer_ata_redirects_refund_to_treasury_in_sealed' (16642) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+
+test distribute::e2e::frozen_payer_ata_redirects_refund_to_treasury_in_sealed ... FAILED
+
+thread 'distribute::e2e::full_close_recovers_prefund_surplus_lamports' (16644) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::full_close_recovers_prefund_surplus_lamports ... FAILED
+
+thread 'distribute::e2e::happy_path_open_splits' (16645) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::happy_path_open_splits ... FAILED
+
+thread 'distribute::e2e::happy_path_open_splits_spl_token' (16646) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::happy_path_open_splits_spl_token ... FAILED
+
+thread 'distribute::e2e::happy_path_sealed_already_withdrawn' (16647) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::happy_path_sealed_already_withdrawn ... FAILED
+
+thread 'distribute::e2e::happy_path_sealed_close' (16648) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::happy_path_sealed_close ... FAILED
+
+thread 'distribute::e2e::happy_path_sealed_close_spl_token' (16649) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::happy_path_sealed_close_spl_token ... FAILED
+
+thread 'distribute::e2e::happy_path_spl_token_max_recipients_plus_payee' (16650) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::happy_path_spl_token_max_recipients_plus_payee ... FAILED
+
+thread 'distribute::e2e::happy_path_spl_token_sealed_max_recipients_plus_payee_refund_sweep' (16651) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::happy_path_spl_token_sealed_max_recipients_plus_payee_refund_sweep ... FAILED
+
+thread 'distribute::e2e::malformed_token_2022_account_extension_rejects_without_state_changes' (16652) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::malformed_token_2022_account_extension_rejects_without_state_changes ... FAILED
+
+thread 'distribute::e2e::many_distinct_recipients_accepted' (16653) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::many_distinct_recipients_accepted ... FAILED
+
+thread 'distribute::e2e::num_recipients_exceeds_max' (16654) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::num_recipients_exceeds_max ... FAILED
+
+thread 'distribute::e2e::num_recipients_zero_pays_full_pool_to_payee' (16655) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::num_recipients_zero_pays_full_pool_to_payee ... FAILED
+
+thread 'distribute::e2e::one_bps_share_releases_at_ten_thousand_settled' (16656) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::one_bps_share_releases_at_ten_thousand_settled ... FAILED
+
+thread 'distribute::e2e::open_flooring_residual_is_accounted_and_carried_forward' (16657) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::open_flooring_residual_is_accounted_and_carried_forward ... FAILED
+
+thread 'distribute::e2e::open_partial_flooring_residual_allows_zero_delta_share' (16658) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::open_partial_flooring_residual_allows_zero_delta_share ... FAILED
+
+thread 'distribute::e2e::open_pool_one_with_50_50_split_accounts_without_transfer' (16660) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::open_pool_one_with_50_50_split_accounts_without_transfer ... FAILED
+
+thread 'distribute::e2e::open_pool_one_then_resettle_to_two_releases_residual' (16659) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::open_pool_one_then_resettle_to_two_releases_residual ... FAILED
+
+thread 'distribute::e2e::poisoned_payee_redirects_remainder_to_treasury_in_open' (16661) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::poisoned_payee_redirects_remainder_to_treasury_in_open ... FAILED
+
+thread 'distribute::e2e::poisoned_payer_ata_does_not_affect_open_distribute' (16662) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::poisoned_payer_ata_does_not_affect_open_distribute ... FAILED
+
+thread 'distribute::e2e::poisoned_payer_ata_redirects_refund_to_treasury_in_sealed_with_refund' (16663) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::poisoned_payer_ata_redirects_refund_to_treasury_in_sealed_with_refund ... FAILED
+
+thread 'distribute::e2e::reassigned_payee_ata_owner_redirects_remainder_to_treasury_in_open' (16666) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::reassigned_payee_ata_owner_redirects_remainder_to_treasury_in_open ... FAILED
+
+thread 'distribute::e2e::poisoned_recipient_redirects_share_to_treasury_in_open' (16664) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::poisoned_recipient_redirects_share_to_treasury_in_open ... FAILED
+
+thread 'distribute::e2e::pool_zero_rejects' (16665) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::pool_zero_rejects ... FAILED
+
+thread 'distribute::e2e::reassigned_recipient_ata_owner_redirects_and_closes_in_sealed' (16668) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+
+thread 'distribute::e2e::reassigned_recipient_ata_owner_redirects_share_to_treasury_in_open' (16669) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::reassigned_recipient_ata_owner_redirects_and_closes_in_sealed ... FAILED
+
+thread 'distribute::e2e::reassigned_payer_ata_owner_redirects_refund_to_treasury_in_sealed' (16667) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::reassigned_recipient_ata_owner_redirects_share_to_treasury_in_open ... FAILED
+test distribute::e2e::reassigned_payer_ata_owner_redirects_refund_to_treasury_in_sealed ... FAILED
+
+thread 'distribute::e2e::recipient_tail_length_mismatch_rejects' (16670) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::recipient_tail_length_mismatch_rejects ... FAILED
+
+thread 'distribute::e2e::reopen_after_close_unaffected_by_lamports_donated_to_dead_address' (16671) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::reopen_after_close_unaffected_by_lamports_donated_to_dead_address ... FAILED
+
+thread 'distribute::e2e::repeated_open_micro_distributes_match_single_final_distribution' (16673) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::repeated_open_micro_distributes_match_single_final_distribution ... FAILED
+
+thread 'distribute::e2e::reopen_same_tuple_after_close_lands_at_new_address_and_old_voucher_dies' (16672) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::reopen_same_tuple_after_close_lands_at_new_address_and_old_voucher_dies ... FAILED
+
+thread 'distribute::e2e::sealed_after_open_zero_delta_distribution_refunds_and_sweeps_residual' (16674) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::sealed_after_open_zero_delta_distribution_refunds_and_sweeps_residual ... FAILED
+
+thread 'distribute::e2e::sealed_after_withdraw_payer_sweeps_open_zero_delta_residual_once' (16675) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::sealed_after_withdraw_payer_sweeps_open_zero_delta_residual_once ... FAILED
+
+thread 'distribute::e2e::sealed_sweeps_final_flooring_residual_to_treasury' (16677) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::sealed_sweeps_final_flooring_residual_to_treasury ... FAILED
+
+thread 'distribute::e2e::sealed_distribute_inside_window_takes_two_phase_path' (16676) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::sealed_distribute_inside_window_takes_two_phase_path ... FAILED
+
+thread 'distribute::e2e::sealed_zero_pool_still_refunds_and_closes' (16678) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::sealed_zero_pool_still_refunds_and_closes ... FAILED
+
+thread 'distribute::e2e::settle_on_closed_channel_rejects' (16679) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::settle_on_closed_channel_rejects ... FAILED
+
+thread 'distribute::e2e::spl_token_sealed_already_withdrawn' (16681) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::spl_token_sealed_already_withdrawn ... FAILED
+
+thread 'distribute::e2e::spl_token_legacy_tx_rejects_max_recipients' (16680) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::spl_token_legacy_tx_rejects_max_recipients ... FAILED
+
+thread 'distribute::e2e::spl_token_sealed_chunk_boundary' (16682) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::spl_token_sealed_chunk_boundary ... FAILED
+
+thread 'distribute::e2e::spl_token_sealed_zero_pool_still_refunds_and_closes' (16683) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::spl_token_sealed_zero_pool_still_refunds_and_closes ... FAILED
+
+thread 'distribute::e2e::status_closing_rejects' (16684) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::status_closing_rejects ... FAILED
+
+thread 'distribute::e2e::token_2022_allowed_mint_extensions_succeed' (16685) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::token_2022_allowed_mint_extensions_succeed ... FAILED
+
+thread 'distribute::e2e::token_2022_max_recipients_plus_payee_sealed' (16686) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::token_2022_max_recipients_plus_payee_sealed ... FAILED
+
+thread 'distribute::e2e::uneven_three_share_micro_distributes_preserve_cumulative_entitlements' (16687) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::uneven_three_share_micro_distributes_preserve_cumulative_entitlements ... FAILED
+
+thread 'distribute::e2e::unsupported_token_2022_mint_extensions_reject_without_state_changes' (16688) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::unsupported_token_2022_mint_extensions_reject_without_state_changes ... FAILED
+
+thread 'distribute::e2e::wrong_payee_ata' (16689) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::wrong_payee_ata ... FAILED
+
+thread 'distribute::e2e::wrong_recipient_ata' (16690) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::wrong_recipient_ata ... FAILED
+
+thread 'distribute::e2e::wrong_token_program' (16691) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::wrong_token_program ... FAILED
+
+thread 'distribute::integration::closing_status_rejects' (16695) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test distribute::integration::closing_status_rejects ... FAILED
+
+thread 'distribute::integration::legacy_tombstone_account_rejects' (16696) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test distribute::integration::legacy_tombstone_account_rejects ... FAILED
+
+thread 'distribute::integration::wrong_mint_rejects' (16697) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test distribute::integration::wrong_mint_rejects ... FAILED
+
+thread 'distribute::e2e::wrong_treasury_ata' (16692) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::wrong_treasury_ata ... FAILED
+
+thread 'event_engine::integration::rejects_bad_authority' (16699) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test event_engine::integration::rejects_bad_authority ... FAILED
+
+thread 'event_engine::integration::rejects_extra_accounts' (16700) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test event_engine::integration::rejects_extra_accounts ... FAILED
+
+thread 'event_engine::integration::rejects_non_signer_authority' (16701) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test event_engine::integration::rejects_non_signer_authority ... FAILED
+
+thread 'event_engine::integration::rejects_zero_accounts' (16702) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test event_engine::integration::rejects_zero_accounts ... FAILED
+
+thread 'distribute::e2e::zero_share_poisoned_payee_does_not_block_recipient_only_open_distribute' (16693) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::zero_share_poisoned_payee_does_not_block_recipient_only_open_distribute ... FAILED
+
+thread 'distribute::e2e::zero_share_poisoned_payee_does_not_block_recipient_only_sealed_distribute' (16694) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test distribute::e2e::zero_share_poisoned_payee_does_not_block_recipient_only_sealed_distribute ... FAILED
+
+thread 'event_engine::e2e::open_emits_opened_event_with_anchor_compatible_wire_format' (16698) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test event_engine::e2e::open_emits_opened_event_with_anchor_compatible_wire_format ... FAILED
+
+thread 'open::e2e::open_sets_channel_fields' (16703) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test open::e2e::open_sets_channel_fields ... FAILED
+
+thread 'open::e2e::open_sets_channel_fields_token_2022' (16704) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+
+thread 'open::e2e::open_slot_at_current_slot_accepted' (16705) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test open::e2e::open_sets_channel_fields_token_2022 ... FAILED
+test open::e2e::open_slot_at_current_slot_accepted ... FAILED
+
+thread 'open::e2e::open_slot_at_window_edge_accepted' (16706) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test open::e2e::open_slot_at_window_edge_accepted ... FAILED
+
+thread 'open::e2e::open_slot_one_past_window_rejected' (16707) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test open::e2e::open_slot_one_past_window_rejected ... FAILED
+
+thread 'open::e2e::open_slot_one_slot_in_future_rejected' (16708) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test open::e2e::open_slot_one_slot_in_future_rejected ... FAILED
+
+thread 'open::e2e::open_succeeds_with_precreated_escrow_ata' (16709) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test open::e2e::open_succeeds_with_precreated_escrow_ata ... FAILED
+
+thread 'open::e2e::open_succeeds_with_prefunded_channel_pda_lamports' (16710) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test open::e2e::open_succeeds_with_prefunded_channel_pda_lamports ... FAILED
+
+thread 'open::e2e::open_with_no_splits_succeeds' (16711) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test open::e2e::open_with_no_splits_succeeds ... FAILED
+
+thread 'open::integration::bps_sum_above_10000_rejected' (16715) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test open::integration::bps_sum_above_10000_rejected ... FAILED
+
+thread 'open::integration::bps_sum_equals_10000_passes_arg_validation' (16716) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test open::integration::bps_sum_equals_10000_passes_arg_validation ... FAILED
+
+thread 'open::integration::bps_zero_rejected' (16717) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test open::integration::bps_zero_rejected ... FAILED
+
+thread 'open::integration::channel_pda_recipient_rejected' (16718) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test open::integration::channel_pda_recipient_rejected ... FAILED
+
+thread 'open::integration::duplicate_recipient_rejected' (16719) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test open::integration::duplicate_recipient_rejected ... FAILED
+
+thread 'open::integration::extra_account_rejects' (16720) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test open::integration::extra_account_rejects ... FAILED
+
+thread 'open::integration::max_recipients_passes_arg_validation' (16721) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test open::integration::max_recipients_passes_arg_validation ... FAILED
+
+thread 'open::e2e::open_with_no_splits_succeeds_token_2022' (16712) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test open::e2e::open_with_no_splits_succeeds_token_2022 ... FAILED
+
+thread 'open::e2e::reopen_at_same_seeds_while_open_rejects' (16713) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test open::e2e::reopen_at_same_seeds_while_open_rejects ... FAILED
+
+thread 'open::integration::payer_equals_payee_rejected' (16724) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test open::integration::payer_equals_payee_rejected ... FAILED
+
+thread 'open::integration::single_recipient_passes_arg_validation' (16725) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test open::integration::single_recipient_passes_arg_validation ... FAILED
+
+thread 'open::e2e::wrong_channel_token_account_rejected' (16714) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test open::e2e::wrong_channel_token_account_rejected ... FAILED
+
+thread 'open::integration::too_many_recipients_rejected' (16727) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test open::integration::too_many_recipients_rejected ... FAILED
+
+thread 'open::integration::unsigned_payer_rejected' (16728) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test open::integration::unsigned_payer_rejected ... FAILED
+
+thread 'open::integration::non_ata_payer_token_account_rejected' (16722) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test open::integration::non_ata_payer_token_account_rejected ... FAILED
+
+thread 'open::integration::token_2022_allowed_mint_extensions_succeed' (16726) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+
+thread 'open::integration::off_curve_authorized_signer_rejected_before_mutation' (16723) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test open::integration::token_2022_allowed_mint_extensions_succeed ... FAILED
+test open::integration::off_curve_authorized_signer_rejected_before_mutation ... FAILED
+
+thread 'open::integration::zero_deposit_rejected' (16732) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test open::integration::zero_deposit_rejected ... FAILED
+
+thread 'open::integration::wrong_channel_pda_rejected' (16731) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test open::integration::wrong_channel_pda_rejected ...
+thread 'open::integration::zero_grace_period_rejected' (16733) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+FAILED
+test open::integration::zero_grace_period_rejected ...
+thread 'open::integration::zero_recipients_passes_arg_validation' (16734) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+FAILED
+test open::integration::zero_recipients_passes_arg_validation ... FAILED
+
+thread 'open::integration::unsupported_token_2022_mint_extensions_reject_before_channel_creation' (16729) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test open::integration::unsupported_token_2022_mint_extensions_reject_before_channel_creation ... FAILED
+
+thread 'open::integration::unsupported_token_2022_payer_account_extensions_reject_before_channel_creation' (16730) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test open::integration::unsupported_token_2022_payer_account_extensions_reject_before_channel_creation ... FAILED
+
+thread 'reclaim::e2e::closed_channel_rejects_every_lifecycle_instruction' (16736) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test reclaim::e2e::closed_channel_rejects_every_lifecycle_instruction ... FAILED
+
+thread 'reclaim::e2e::batched_reclaims_free_two_channels_in_one_transaction' (16735) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test reclaim::e2e::batched_reclaims_free_two_channels_in_one_transaction ... FAILED
+
+thread 'reclaim::e2e::reclaim_on_open_channel_rejects' (16738) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+
+thread 'reclaim::e2e::reclaim_gate_boundaries' (16737) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test reclaim::e2e::reclaim_on_open_channel_rejects ... FAILED
+test reclaim::e2e::reclaim_gate_boundaries ... FAILED
+
+thread 'reclaim::e2e::reclaim_on_sealed_channel_rejects' (16739) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test reclaim::e2e::reclaim_on_sealed_channel_rejects ... FAILED
+
+thread 'reclaim::integration::closing_status_rejects' (16743) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test reclaim::integration::closing_status_rejects ... FAILED
+
+thread 'reclaim::integration::gate_rejects_at_exact_window_boundary' (16744) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test reclaim::integration::gate_rejects_at_exact_window_boundary ... FAILED
+
+thread 'reclaim::integration::gate_rejects_at_genesis_slot' (16745) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test reclaim::integration::gate_rejects_at_genesis_slot ... FAILED
+
+thread 'reclaim::integration::open_status_rejects' (16746) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test reclaim::integration::open_status_rejects ... FAILED
+
+thread 'reclaim::integration::sealed_status_rejects' (16747) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test reclaim::integration::sealed_status_rejects ... FAILED
+
+thread 'reclaim::integration::success_drains_and_deallocates_past_gate' (16748) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test reclaim::integration::success_drains_and_deallocates_past_gate ... FAILED
+
+thread 'reclaim::integration::wrong_rent_payer_rejects' (16749) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test reclaim::integration::wrong_rent_payer_rejects ... FAILED
+
+thread 'reclaim::e2e::reclaim_wrong_rent_payer_rejects' (16740) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test reclaim::e2e::reclaim_wrong_rent_payer_rejects ... FAILED
+
+thread 'request_close::integration::closing_status_rejects' (16751) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test request_close::integration::closing_status_rejects ... FAILED
+
+thread 'request_close::integration::extra_account_rejects' (16752) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test request_close::integration::extra_account_rejects ... FAILED
+
+thread 'request_close::integration::sealed_status_rejects' (16753) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test request_close::integration::sealed_status_rejects ... FAILED
+
+thread 'request_close::integration::unsigned_payer_rejects' (16754) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test request_close::integration::unsigned_payer_rejects ... FAILED
+
+thread 'request_close::integration::wrong_payer_rejects' (16755) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test request_close::integration::wrong_payer_rejects ... FAILED
+
+thread 'reclaim::e2e::reincarnation_after_reclaim_lands_at_new_address_and_stale_vouchers_die' (16741) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test reclaim::e2e::reincarnation_after_reclaim_lands_at_new_address_and_stale_vouchers_die ... FAILED
+
+thread 'reclaim::e2e::two_phase_close_pays_immediately_then_reclaim_frees_rent' (16742) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test reclaim::e2e::two_phase_close_pays_immediately_then_reclaim_frees_rent ... FAILED
+
+thread 'seal::e2e::at_exact_deadline_succeeds' (16756) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test seal::e2e::at_exact_deadline_succeeds ... FAILED
+
+thread 'seal::integration::open_status_rejects' (16759) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test seal::integration::open_status_rejects ... FAILED
+
+thread 'seal::integration::sealed_status_rejects' (16760) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test seal::integration::sealed_status_rejects ... FAILED
+
+thread 'request_close::e2e::request_close_marks_closing_and_stamps_now' (16750) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test request_close::e2e::request_close_marks_closing_and_stamps_now ... FAILED
+
+thread 'seal::e2e::mid_grace_rejects' (16757) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test seal::e2e::mid_grace_rejects ... FAILED
+
+thread 'seal::e2e::post_grace_transitions_and_clears_timestamp' (16758) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test seal::e2e::post_grace_transitions_and_clears_timestamp ... FAILED
+
+thread 'settle::e2e::settle_advances_watermark_on_valid_voucher' (16761) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test settle::e2e::settle_advances_watermark_on_valid_voucher ... FAILED
+
+thread 'settle::e2e::settle_after_expiry_rejects' (16762) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test settle::e2e::settle_after_expiry_rejects ... FAILED
+
+thread 'settle::e2e::settle_batches_two_paired_ix_advance_watermark' (16763) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test settle::e2e::settle_batches_two_paired_ix_advance_watermark ... FAILED
+
+thread 'settle::e2e::settle_preceding_compute_budget_ix_rejects' (16765) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test settle::e2e::settle_preceding_compute_budget_ix_rejects ... FAILED
+
+thread 'settle::e2e::settle_voucher_bad_magic_rejects' (16766) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+
+thread 'settle::e2e::settle_malformed_ed25519_ix_rejects' (16764) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test settle::e2e::settle_voucher_bad_magic_rejects ... FAILED
+test settle::e2e::settle_malformed_ed25519_ix_rejects ... FAILED
+
+thread 'settle::e2e::settle_voucher_channel_mismatch_rejects' (16767) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test settle::e2e::settle_voucher_channel_mismatch_rejects ... FAILED
+
+thread 'settle::e2e::settle_voucher_not_monotonic_rejects' (16768) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test settle::e2e::settle_voucher_not_monotonic_rejects ... FAILED
+
+thread 'settle::e2e::settle_voucher_over_deposit_rejects' (16769) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test settle::e2e::settle_voucher_over_deposit_rejects ... FAILED
+
+thread 'settle::integration::closing_status_rejects' (16773) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test settle::integration::closing_status_rejects ... FAILED
+
+thread 'settle::integration::legacy_tombstone_account_rejects' (16774) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test settle::integration::legacy_tombstone_account_rejects ... FAILED
+
+thread 'settle::integration::sealed_status_rejects' (16775) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test settle::integration::sealed_status_rejects ... FAILED
+
+thread 'settle::e2e::settle_voucher_signer_mismatch_rejects' (16770) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test settle::e2e::settle_voucher_signer_mismatch_rejects ... FAILED
+
+thread 'settle::e2e::settle_with_invalid_signature_rejects_before_settle_runs' (16771) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test settle::e2e::settle_with_invalid_signature_rejects_before_settle_runs ... FAILED
+
+thread 'settle::e2e::settle_without_preceding_ed25519_ix_rejects' (16772) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test settle::e2e::settle_without_preceding_ed25519_ix_rejects ... FAILED
+
+thread 'settle_and_seal::integration::closing_mid_grace_resets_closure_started_at' (16779) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test settle_and_seal::integration::closing_mid_grace_resets_closure_started_at ... FAILED
+
+thread 'settle_and_seal::integration::closing_post_grace_rejects' (16780) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test settle_and_seal::integration::closing_post_grace_rejects ... FAILED
+
+thread 'settle_and_seal::integration::closing_to_sealed_mid_grace_without_voucher_succeeds' (16781) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test settle_and_seal::integration::closing_to_sealed_mid_grace_without_voucher_succeeds ... FAILED
+
+thread 'settle_and_seal::integration::closing_wrong_merchant_rejects' (16782) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test settle_and_seal::integration::closing_wrong_merchant_rejects ... FAILED
+
+thread 'settle_and_seal::integration::open_to_sealed_without_voucher_succeeds' (16783) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test settle_and_seal::integration::open_to_sealed_without_voucher_succeeds ... FAILED
+
+thread 'settle_and_seal::integration::open_to_sealed_writes_status' (16784) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test settle_and_seal::integration::open_to_sealed_writes_status ... FAILED
+
+thread 'settle_and_seal::integration::sealed_status_rejects' (16785) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test settle_and_seal::integration::sealed_status_rejects ... FAILED
+
+thread 'settle_and_seal::integration::unsigned_merchant_rejects' (16786) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test settle_and_seal::integration::unsigned_merchant_rejects ... FAILED
+
+thread 'settle_and_seal::integration::wrong_merchant_rejects' (16787) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test settle_and_seal::integration::wrong_merchant_rejects ... FAILED
+
+thread 'settle_and_seal::e2e::open_to_sealed_with_voucher' (16776) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test settle_and_seal::e2e::open_to_sealed_with_voucher ... FAILED
+
+thread 'settle_and_seal::e2e::with_voucher_expired_rejects' (16777) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test settle_and_seal::e2e::with_voucher_expired_rejects ... FAILED
+
+thread 'settle_and_seal::e2e::with_voucher_wrong_authorized_signer_rejects' (16778) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test settle_and_seal::e2e::with_voucher_wrong_authorized_signer_rejects ... FAILED
+
+thread 'top_up::e2e::top_up_increases_deposit' (16788) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test top_up::e2e::top_up_increases_deposit ... FAILED
+
+thread 'top_up::e2e::top_up_non_open_status_rejects' (16790) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test top_up::e2e::top_up_non_open_status_rejects ... FAILED
+
+thread 'top_up::e2e::top_up_increases_deposit_token_2022' (16789) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test top_up::e2e::top_up_increases_deposit_token_2022 ... FAILED
+
+thread 'top_up::e2e::top_up_token_2022_nonzero_decimals_succeeds' (16791) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test top_up::e2e::top_up_token_2022_nonzero_decimals_succeeds ... FAILED
+
+thread 'top_up::e2e::top_up_unsigned_payer_rejects' (16792) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test top_up::e2e::top_up_unsigned_payer_rejects ... FAILED
+
+thread 'top_up::e2e::top_up_unsupported_token_2022_mint_extension_rejects_without_state_changes' (16793) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test top_up::e2e::top_up_unsupported_token_2022_mint_extension_rejects_without_state_changes ... FAILED
+
+thread 'top_up::e2e::top_up_wrong_escrow_rejects' (16794) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test top_up::e2e::top_up_wrong_escrow_rejects ... FAILED
+
+thread 'top_up::e2e::top_up_wrong_escrow_rejects_token_2022' (16795) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test top_up::e2e::top_up_wrong_escrow_rejects_token_2022 ... FAILED
+
+thread 'top_up::integration::closing_status_rejects' (16799) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test top_up::integration::closing_status_rejects ... FAILED
+
+thread 'top_up::integration::legacy_tombstone_account_rejects' (16800) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test top_up::integration::legacy_tombstone_account_rejects ... FAILED
+
+thread 'top_up::integration::non_open_status_rejects' (16801) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test top_up::integration::non_open_status_rejects ... FAILED
+
+thread 'top_up::integration::unknown_token_program_rejects' (16802) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test top_up::integration::unknown_token_program_rejects ... FAILED
+
+thread 'top_up::integration::unsigned_payer_rejects' (16803) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test top_up::integration::unsigned_payer_rejects ... FAILED
+
+thread 'top_up::integration::wrong_mint_rejects' (16804) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test top_up::integration::wrong_mint_rejects ... FAILED
+
+thread 'top_up::integration::wrong_payer_rejects' (16805) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test top_up::integration::wrong_payer_rejects ... FAILED
+
+thread 'top_up::integration::zero_amount_rejects' (16806) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test top_up::integration::zero_amount_rejects ... FAILED
+
+thread 'top_up::e2e::top_up_wrong_mint_rejects' (16796) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test top_up::e2e::top_up_wrong_mint_rejects ... FAILED
+
+thread 'top_up::e2e::top_up_zero_amount_rejects' (16798) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test top_up::e2e::top_up_zero_amount_rejects ... FAILED
+
+thread 'withdraw_payer::integration::already_withdrawn_rejects' (16809) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test withdraw_payer::integration::already_withdrawn_rejects ... FAILED
+
+thread 'withdraw_payer::integration::closing_status_rejects' (16810) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test withdraw_payer::integration::closing_status_rejects ... FAILED
+
+thread 'withdraw_payer::integration::legacy_tombstone_account_rejects' (16811) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test withdraw_payer::integration::legacy_tombstone_account_rejects ... FAILED
+
+thread 'withdraw_payer::integration::open_status_rejects' (16812) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test withdraw_payer::integration::open_status_rejects ... FAILED
+
+thread 'withdraw_payer::integration::unknown_token_program_rejects' (16813) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test withdraw_payer::integration::unknown_token_program_rejects ... FAILED
+
+thread 'withdraw_payer::integration::unsigned_payer_rejects' (16814) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test withdraw_payer::integration::unsigned_payer_rejects ... FAILED
+
+thread 'withdraw_payer::integration::wrong_mint_rejects' (16815) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test withdraw_payer::integration::wrong_mint_rejects ... FAILED
+
+thread 'withdraw_payer::integration::wrong_payer_rejects' (16816) panicked at /home/vicgrace/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/mollusk-svm-error-0.11.0/src/error.rs:44:35:
+    [MOLLUSK]: Failed to open file: ../../target/deploy/payment_channels.so: No such file or directory (os error 2)
+test withdraw_payer::integration::wrong_payer_rejects ... FAILED
+
+thread 'top_up::e2e::top_up_wrong_payer_rejects' (16797) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test top_up::e2e::top_up_wrong_payer_rejects ... FAILED
+
+thread 'withdraw_payer::e2e::withdraw_transfers_correct_amount' (16807) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test withdraw_payer::e2e::withdraw_transfers_correct_amount ... FAILED
+
+thread 'withdraw_payer::e2e::withdraw_zero_refund_stamps_timestamp' (16808) panicked at program/payment_channels/tests/common/mod.rs:242:33:
+failed to load ../../target/deploy/payment_channels.so: InvalidPath(Os { code: 2, kind: NotFound, message: "No such file or directory" })
+test withdraw_payer::e2e::withdraw_zero_refund_stamps_timestamp ... FAILED
+
+failures:
+
+failures:
+    benchmark::scenarios::distribute_n01_spl_fin
+    benchmark::scenarios::distribute_n01_spl_open
+    benchmark::scenarios::distribute_n04_spl_open
+    benchmark::scenarios::distribute_n16_spl_fin
+    benchmark::scenarios::distribute_n16_spl_open
+    benchmark::scenarios::distribute_n16_t22_open
+    benchmark::scenarios::distribute_n32_spl_fin
+    benchmark::scenarios::distribute_n32_spl_open
+    benchmark::scenarios::distribute_n32_t22_fin
+    benchmark::scenarios::distribute_n32_t22_open
+    benchmark::scenarios::open_n01_spl
+    benchmark::scenarios::open_n01_t22
+    benchmark::scenarios::open_n04_spl
+    benchmark::scenarios::open_n16_spl
+    benchmark::scenarios::open_n16_t22
+    benchmark::scenarios::open_n32_spl
+    benchmark::scenarios::open_n32_t22
+    benchmark::scenarios::reclaim
+    benchmark::scenarios::request_close
+    benchmark::scenarios::seal
+    benchmark::scenarios::settle_advance
+    benchmark::scenarios::settle_and_seal_from_closing
+    benchmark::scenarios::settle_and_seal_from_closing_no_voucher
+    benchmark::scenarios::settle_and_seal_from_open
+    benchmark::scenarios::settle_and_seal_from_open_no_voucher
+    benchmark::scenarios::settle_fresh
+    benchmark::scenarios::top_up_spl
+    benchmark::scenarios::top_up_t22
+    benchmark::scenarios::withdraw_payer_spl
+    benchmark::scenarios::withdraw_payer_t22
+    distribute::e2e::bad_preimage_hash
+    distribute::e2e::bps_sum_equals_10000_no_payee_share
+    distribute::e2e::bps_sum_equals_10000_still_validates_payee_ata
+    distribute::e2e::closed_recipient_ata_redirects_share_to_treasury_in_open
+    distribute::e2e::distribute_after_withdraw_payer_skips_payer_refund
+    distribute::e2e::frozen_payer_ata_redirects_refund_to_treasury_in_sealed
+    distribute::e2e::frozen_recipient_ata_redirects_share_to_treasury_in_open
+    distribute::e2e::full_close_recovers_prefund_surplus_lamports
+    distribute::e2e::happy_path_open_splits
+    distribute::e2e::happy_path_open_splits_spl_token
+    distribute::e2e::happy_path_sealed_already_withdrawn
+    distribute::e2e::happy_path_sealed_close
+    distribute::e2e::happy_path_sealed_close_spl_token
+    distribute::e2e::happy_path_spl_token_max_recipients_plus_payee
+    distribute::e2e::happy_path_spl_token_sealed_max_recipients_plus_payee_refund_sweep
+    distribute::e2e::malformed_token_2022_account_extension_rejects_without_state_changes
+    distribute::e2e::many_distinct_recipients_accepted
+    distribute::e2e::num_recipients_exceeds_max
+    distribute::e2e::num_recipients_zero_pays_full_pool_to_payee
+    distribute::e2e::one_bps_share_releases_at_ten_thousand_settled
+    distribute::e2e::open_flooring_residual_is_accounted_and_carried_forward
+    distribute::e2e::open_partial_flooring_residual_allows_zero_delta_share
+    distribute::e2e::open_pool_one_then_resettle_to_two_releases_residual
+    distribute::e2e::open_pool_one_with_50_50_split_accounts_without_transfer
+    distribute::e2e::poisoned_payee_redirects_remainder_to_treasury_in_open
+    distribute::e2e::poisoned_payer_ata_does_not_affect_open_distribute
+    distribute::e2e::poisoned_payer_ata_redirects_refund_to_treasury_in_sealed_with_refund
+    distribute::e2e::poisoned_recipient_redirects_share_to_treasury_in_open
+    distribute::e2e::pool_zero_rejects
+    distribute::e2e::reassigned_payee_ata_owner_redirects_remainder_to_treasury_in_open
+    distribute::e2e::reassigned_payer_ata_owner_redirects_refund_to_treasury_in_sealed
+    distribute::e2e::reassigned_recipient_ata_owner_redirects_and_closes_in_sealed
+    distribute::e2e::reassigned_recipient_ata_owner_redirects_share_to_treasury_in_open
+    distribute::e2e::recipient_tail_length_mismatch_rejects
+    distribute::e2e::reopen_after_close_unaffected_by_lamports_donated_to_dead_address
+    distribute::e2e::reopen_same_tuple_after_close_lands_at_new_address_and_old_voucher_dies
+    distribute::e2e::repeated_open_micro_distributes_match_single_final_distribution
+    distribute::e2e::sealed_after_open_zero_delta_distribution_refunds_and_sweeps_residual
+    distribute::e2e::sealed_after_withdraw_payer_sweeps_open_zero_delta_residual_once
+    distribute::e2e::sealed_distribute_inside_window_takes_two_phase_path
+    distribute::e2e::sealed_sweeps_final_flooring_residual_to_treasury
+    distribute::e2e::sealed_zero_pool_still_refunds_and_closes
+    distribute::e2e::settle_on_closed_channel_rejects
+    distribute::e2e::spl_token_legacy_tx_rejects_max_recipients
+    distribute::e2e::spl_token_sealed_already_withdrawn
+    distribute::e2e::spl_token_sealed_chunk_boundary
+    distribute::e2e::spl_token_sealed_zero_pool_still_refunds_and_closes
+    distribute::e2e::status_closing_rejects
+    distribute::e2e::token_2022_allowed_mint_extensions_succeed
+    distribute::e2e::token_2022_max_recipients_plus_payee_sealed
+    distribute::e2e::uneven_three_share_micro_distributes_preserve_cumulative_entitlements
+    distribute::e2e::unsupported_token_2022_mint_extensions_reject_without_state_changes
+    distribute::e2e::wrong_payee_ata
+    distribute::e2e::wrong_recipient_ata
+    distribute::e2e::wrong_token_program
+    distribute::e2e::wrong_treasury_ata
+    distribute::e2e::zero_share_poisoned_payee_does_not_block_recipient_only_open_distribute
+    distribute::e2e::zero_share_poisoned_payee_does_not_block_recipient_only_sealed_distribute
+    distribute::integration::closing_status_rejects
+    distribute::integration::legacy_tombstone_account_rejects
+    distribute::integration::wrong_mint_rejects
+    event_engine::e2e::open_emits_opened_event_with_anchor_compatible_wire_format
+    event_engine::integration::rejects_bad_authority
+    event_engine::integration::rejects_extra_accounts
+    event_engine::integration::rejects_non_signer_authority
+    event_engine::integration::rejects_zero_accounts
+    open::e2e::open_sets_channel_fields
+    open::e2e::open_sets_channel_fields_token_2022
+    open::e2e::open_slot_at_current_slot_accepted
+    open::e2e::open_slot_at_window_edge_accepted
+    open::e2e::open_slot_one_past_window_rejected
+    open::e2e::open_slot_one_slot_in_future_rejected
+    open::e2e::open_succeeds_with_precreated_escrow_ata
+    open::e2e::open_succeeds_with_prefunded_channel_pda_lamports
+    open::e2e::open_with_no_splits_succeeds
+    open::e2e::open_with_no_splits_succeeds_token_2022
+    open::e2e::reopen_at_same_seeds_while_open_rejects
+    open::e2e::wrong_channel_token_account_rejected
+    open::integration::bps_sum_above_10000_rejected
+    open::integration::bps_sum_equals_10000_passes_arg_validation
+    open::integration::bps_zero_rejected
+    open::integration::channel_pda_recipient_rejected
+    open::integration::duplicate_recipient_rejected
+    open::integration::extra_account_rejects
+    open::integration::max_recipients_passes_arg_validation
+    open::integration::non_ata_payer_token_account_rejected
+    open::integration::off_curve_authorized_signer_rejected_before_mutation
+    open::integration::payer_equals_payee_rejected
+    open::integration::single_recipient_passes_arg_validation
+    open::integration::token_2022_allowed_mint_extensions_succeed
+    open::integration::too_many_recipients_rejected
+    open::integration::unsigned_payer_rejected
+    open::integration::unsupported_token_2022_mint_extensions_reject_before_channel_creation
+    open::integration::unsupported_token_2022_payer_account_extensions_reject_before_channel_creation
+    open::integration::wrong_channel_pda_rejected
+    open::integration::zero_deposit_rejected
+    open::integration::zero_grace_period_rejected
+    open::integration::zero_recipients_passes_arg_validation
+    reclaim::e2e::batched_reclaims_free_two_channels_in_one_transaction
+    reclaim::e2e::closed_channel_rejects_every_lifecycle_instruction
+    reclaim::e2e::reclaim_gate_boundaries
+    reclaim::e2e::reclaim_on_open_channel_rejects
+    reclaim::e2e::reclaim_on_sealed_channel_rejects
+    reclaim::e2e::reclaim_wrong_rent_payer_rejects
+    reclaim::e2e::reincarnation_after_reclaim_lands_at_new_address_and_stale_vouchers_die
+    reclaim::e2e::two_phase_close_pays_immediately_then_reclaim_frees_rent
+    reclaim::integration::closing_status_rejects
+    reclaim::integration::gate_rejects_at_exact_window_boundary
+    reclaim::integration::gate_rejects_at_genesis_slot
+    reclaim::integration::open_status_rejects
+    reclaim::integration::sealed_status_rejects
+    reclaim::integration::success_drains_and_deallocates_past_gate
+    reclaim::integration::wrong_rent_payer_rejects
+    request_close::e2e::request_close_marks_closing_and_stamps_now
+    request_close::integration::closing_status_rejects
+    request_close::integration::extra_account_rejects
+    request_close::integration::sealed_status_rejects
+    request_close::integration::unsigned_payer_rejects
+    request_close::integration::wrong_payer_rejects
+    seal::e2e::at_exact_deadline_succeeds
+    seal::e2e::mid_grace_rejects
+    seal::e2e::post_grace_transitions_and_clears_timestamp
+    seal::integration::open_status_rejects
+    seal::integration::sealed_status_rejects
+    settle::e2e::settle_advances_watermark_on_valid_voucher
+    settle::e2e::settle_after_expiry_rejects
+    settle::e2e::settle_batches_two_paired_ix_advance_watermark
+    settle::e2e::settle_malformed_ed25519_ix_rejects
+    settle::e2e::settle_preceding_compute_budget_ix_rejects
+    settle::e2e::settle_voucher_bad_magic_rejects
+    settle::e2e::settle_voucher_channel_mismatch_rejects
+    settle::e2e::settle_voucher_not_monotonic_rejects
+    settle::e2e::settle_voucher_over_deposit_rejects
+    settle::e2e::settle_voucher_signer_mismatch_rejects
+    settle::e2e::settle_with_invalid_signature_rejects_before_settle_runs
+    settle::e2e::settle_without_preceding_ed25519_ix_rejects
+    settle::integration::closing_status_rejects
+    settle::integration::legacy_tombstone_account_rejects
+    settle::integration::sealed_status_rejects
+    settle_and_seal::e2e::open_to_sealed_with_voucher
+    settle_and_seal::e2e::with_voucher_expired_rejects
+    settle_and_seal::e2e::with_voucher_wrong_authorized_signer_rejects
+    settle_and_seal::integration::closing_mid_grace_resets_closure_started_at
+    settle_and_seal::integration::closing_post_grace_rejects
+    settle_and_seal::integration::closing_to_sealed_mid_grace_without_voucher_succeeds
+    settle_and_seal::integration::closing_wrong_merchant_rejects
+    settle_and_seal::integration::open_to_sealed_without_voucher_succeeds
+    settle_and_seal::integration::open_to_sealed_writes_status
+    settle_and_seal::integration::sealed_status_rejects
+    settle_and_seal::integration::unsigned_merchant_rejects
+    settle_and_seal::integration::wrong_merchant_rejects
+    top_up::e2e::top_up_increases_deposit
+    top_up::e2e::top_up_increases_deposit_token_2022
+    top_up::e2e::top_up_non_open_status_rejects
+    top_up::e2e::top_up_token_2022_nonzero_decimals_succeeds
+    top_up::e2e::top_up_unsigned_payer_rejects
+    top_up::e2e::top_up_unsupported_token_2022_mint_extension_rejects_without_state_changes
+    top_up::e2e::top_up_wrong_escrow_rejects
+    top_up::e2e::top_up_wrong_escrow_rejects_token_2022
+    top_up::e2e::top_up_wrong_mint_rejects
+    top_up::e2e::top_up_wrong_payer_rejects
+    top_up::e2e::top_up_zero_amount_rejects
+    top_up::integration::closing_status_rejects
+    top_up::integration::legacy_tombstone_account_rejects
+    top_up::integration::non_open_status_rejects
+    top_up::integration::unknown_token_program_rejects
+    top_up::integration::unsigned_payer_rejects
+    top_up::integration::wrong_mint_rejects
+    top_up::integration::wrong_payer_rejects
+    top_up::integration::zero_amount_rejects
+    withdraw_payer::e2e::withdraw_transfers_correct_amount
+    withdraw_payer::e2e::withdraw_zero_refund_stamps_timestamp
+    withdraw_payer::integration::already_withdrawn_rejects
+    withdraw_payer::integration::closing_status_rejects
+    withdraw_payer::integration::legacy_tombstone_account_rejects
+    withdraw_payer::integration::open_status_rejects
+    withdraw_payer::integration::unknown_token_program_rejects
+    withdraw_payer::integration::unsigned_payer_rejects
+    withdraw_payer::integration::wrong_mint_rejects
+    withdraw_payer::integration::wrong_payer_rejects
+
+test result: FAILED. 0 passed; 210 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.17s
+
+error: test failed, to rerun pass `--test instructions`

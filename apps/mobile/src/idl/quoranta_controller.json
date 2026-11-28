@@ -1,0 +1,1113 @@
+{
+  "address": "FDzTkSUmjAkAnwxXJZ6kTfkE2mrDHdHZjPao9Q7aargK",
+  "metadata": {
+    "name": "quoranta_controller",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Created with Anchor"
+  },
+  "instructions": [
+    {
+      "name": "allow_vendor",
+      "discriminator": [
+        27,
+        21,
+        32,
+        188,
+        172,
+        169,
+        6,
+        5
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "treasury"
+          ]
+        },
+        {
+          "name": "treasury",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  101,
+                  97,
+                  115,
+                  117,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "treasury.treasury_id",
+                "account": "Treasury"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vendor"
+        },
+        {
+          "name": "vendor_policy",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  101,
+                  110,
+                  100,
+                  111,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "treasury"
+              },
+              {
+                "kind": "account",
+                "path": "vendor"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "initialize_treasury",
+      "discriminator": [
+        124,
+        186,
+        211,
+        195,
+        85,
+        165,
+        129,
+        166
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "treasury",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  101,
+                  97,
+                  115,
+                  117,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "arg",
+                "path": "treasury_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "treasury_id",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "open_agent_channel",
+      "discriminator": [
+        146,
+        229,
+        135,
+        49,
+        163,
+        102,
+        188,
+        133
+      ],
+      "accounts": [
+        {
+          "name": "agent",
+          "signer": true,
+          "relations": [
+            "agent_policy"
+          ]
+        },
+        {
+          "name": "treasury",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  101,
+                  97,
+                  115,
+                  117,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "treasury.owner",
+                "account": "Treasury"
+              },
+              {
+                "kind": "account",
+                "path": "treasury.treasury_id",
+                "account": "Treasury"
+              }
+            ]
+          },
+          "relations": [
+            "agent_policy",
+            "vendor_policy"
+          ]
+        },
+        {
+          "name": "agent_policy",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  103,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "treasury"
+              },
+              {
+                "kind": "account",
+                "path": "agent"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vendor",
+          "relations": [
+            "vendor_policy"
+          ]
+        },
+        {
+          "name": "vendor_policy",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  101,
+                  110,
+                  100,
+                  111,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "treasury"
+              },
+              {
+                "kind": "account",
+                "path": "vendor"
+              }
+            ]
+          }
+        },
+        {
+          "name": "rent_payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "request_receipt",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  113,
+                  117,
+                  101,
+                  115,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "treasury"
+              },
+              {
+                "kind": "account",
+                "path": "agent"
+              },
+              {
+                "kind": "arg",
+                "path": "request_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "treasury_token_account",
+          "writable": true
+        },
+        {
+          "name": "channel",
+          "writable": true
+        },
+        {
+          "name": "channel_token_account",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        },
+        {
+          "name": "associated_token_program"
+        },
+        {
+          "name": "event_authority"
+        },
+        {
+          "name": "payment_channels_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "request_id",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        },
+        {
+          "name": "deposit",
+          "type": "u64"
+        },
+        {
+          "name": "grace_period",
+          "type": "u32"
+        },
+        {
+          "name": "salt",
+          "type": "u64"
+        },
+        {
+          "name": "open_slot",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "register_agent",
+      "discriminator": [
+        135,
+        157,
+        66,
+        195,
+        2,
+        113,
+        175,
+        30
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "treasury"
+          ]
+        },
+        {
+          "name": "treasury",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  101,
+                  97,
+                  115,
+                  117,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "treasury.treasury_id",
+                "account": "Treasury"
+              }
+            ]
+          }
+        },
+        {
+          "name": "agent"
+        },
+        {
+          "name": "agent_policy",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  103,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "treasury"
+              },
+              {
+                "kind": "account",
+                "path": "agent"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "max_channel_deposit",
+          "type": "u64"
+        },
+        {
+          "name": "expires_at",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "request_channel_close",
+      "discriminator": [
+        27,
+        119,
+        39,
+        37,
+        161,
+        157,
+        155,
+        189
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "treasury"
+          ]
+        },
+        {
+          "name": "treasury",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  101,
+                  97,
+                  115,
+                  117,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "treasury.treasury_id",
+                "account": "Treasury"
+              }
+            ]
+          }
+        },
+        {
+          "name": "channel",
+          "writable": true
+        },
+        {
+          "name": "payment_channels_program"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "set_agent_policy",
+      "discriminator": [
+        138,
+        209,
+        250,
+        191,
+        75,
+        33,
+        132,
+        162
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "treasury"
+          ]
+        },
+        {
+          "name": "treasury",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  101,
+                  97,
+                  115,
+                  117,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "treasury.treasury_id",
+                "account": "Treasury"
+              }
+            ]
+          },
+          "relations": [
+            "agent_policy"
+          ]
+        },
+        {
+          "name": "agent",
+          "relations": [
+            "agent_policy"
+          ]
+        },
+        {
+          "name": "agent_policy",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  103,
+                  101,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "treasury"
+              },
+              {
+                "kind": "account",
+                "path": "agent"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "active",
+          "type": "bool"
+        },
+        {
+          "name": "max_channel_deposit",
+          "type": "u64"
+        },
+        {
+          "name": "expires_at",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "set_treasury_paused",
+      "discriminator": [
+        138,
+        127,
+        22,
+        198,
+        124,
+        218,
+        198,
+        100
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "treasury"
+          ]
+        },
+        {
+          "name": "treasury",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  101,
+                  97,
+                  115,
+                  117,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "treasury.treasury_id",
+                "account": "Treasury"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "paused",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "set_vendor_status",
+      "discriminator": [
+        55,
+        118,
+        175,
+        84,
+        125,
+        188,
+        193,
+        182
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "signer": true,
+          "relations": [
+            "treasury"
+          ]
+        },
+        {
+          "name": "treasury",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  101,
+                  97,
+                  115,
+                  117,
+                  114,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "account",
+                "path": "treasury.treasury_id",
+                "account": "Treasury"
+              }
+            ]
+          },
+          "relations": [
+            "vendor_policy"
+          ]
+        },
+        {
+          "name": "vendor",
+          "relations": [
+            "vendor_policy"
+          ]
+        },
+        {
+          "name": "vendor_policy",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  101,
+                  110,
+                  100,
+                  111,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "treasury"
+              },
+              {
+                "kind": "account",
+                "path": "vendor"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "active",
+          "type": "bool"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "AgentPolicy",
+      "discriminator": [
+        148,
+        193,
+        218,
+        129,
+        21,
+        96,
+        195,
+        77
+      ]
+    },
+    {
+      "name": "RequestReceipt",
+      "discriminator": [
+        134,
+        111,
+        198,
+        52,
+        115,
+        182,
+        153,
+        21
+      ]
+    },
+    {
+      "name": "Treasury",
+      "discriminator": [
+        238,
+        239,
+        123,
+        238,
+        89,
+        1,
+        168,
+        253
+      ]
+    },
+    {
+      "name": "VendorPolicy",
+      "discriminator": [
+        93,
+        121,
+        75,
+        66,
+        188,
+        175,
+        158,
+        191
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "InvalidTokenProgram",
+      "msg": "The selected token program is not supported"
+    },
+    {
+      "code": 6001,
+      "name": "MintOwnerMismatch",
+      "msg": "The mint account is not owned by the selected token program"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidMint",
+      "msg": "The mint account is invalid"
+    },
+    {
+      "code": 6003,
+      "name": "TreasuryPaused",
+      "msg": "The treasury is paused"
+    },
+    {
+      "code": 6004,
+      "name": "AgentInactive",
+      "msg": "The agent is inactive or revoked"
+    },
+    {
+      "code": 6005,
+      "name": "AgentExpired",
+      "msg": "The agent policy has expired"
+    },
+    {
+      "code": 6006,
+      "name": "AgentDepositCapExceeded",
+      "msg": "The requested deposit exceeds the agent's per-channel limit"
+    },
+    {
+      "code": 6007,
+      "name": "VendorNotAllowed",
+      "msg": "The vendor is not allowlisted"
+    },
+    {
+      "code": 6008,
+      "name": "InvalidDeposit",
+      "msg": "The deposit must be greater than zero"
+    },
+    {
+      "code": 6009,
+      "name": "InvalidGracePeriod",
+      "msg": "The grace period must be greater than zero"
+    },
+    {
+      "code": 6010,
+      "name": "InvalidRequestId",
+      "msg": "The request ID cannot be all zeroes"
+    },
+    {
+      "code": 6011,
+      "name": "InvalidVendor",
+      "msg": "The vendor address is invalid"
+    },
+    {
+      "code": 6012,
+      "name": "InvalidPolicyExpiry",
+      "msg": "The policy expiry must be in the future"
+    },
+    {
+      "code": 6013,
+      "name": "InvalidPaymentChannelsProgram",
+      "msg": "The Payment Channels program ID is incorrect"
+    },
+    {
+      "code": 6014,
+      "name": "PaymentChannelsProgramNotExecutable",
+      "msg": "The Payment Channels program account is not executable"
+    },
+    {
+      "code": 6015,
+      "name": "InvalidAssociatedTokenProgram",
+      "msg": "The associated token program ID is incorrect"
+    },
+    {
+      "code": 6016,
+      "name": "AssociatedTokenProgramNotExecutable",
+      "msg": "The associated token program account is not executable"
+    },
+    {
+      "code": 6017,
+      "name": "TokenProgramNotExecutable",
+      "msg": "The token program account is not executable"
+    },
+    {
+      "code": 6018,
+      "name": "InvalidOpenSlot",
+      "msg": "The supplied open slot is outside the permitted window"
+    },
+    {
+      "code": 6019,
+      "name": "InvalidChannelAddress",
+      "msg": "The channel PDA does not match the upstream derivation"
+    },
+    {
+      "code": 6020,
+      "name": "InvalidTreasuryTokenAddress",
+      "msg": "The treasury token account is not its canonical associated token account"
+    },
+    {
+      "code": 6021,
+      "name": "InvalidChannelTokenAddress",
+      "msg": "The channel escrow account is not its canonical associated token account"
+    },
+    {
+      "code": 6022,
+      "name": "InvalidEventAuthority",
+      "msg": "The event authority PDA is incorrect"
+    },
+    {
+      "code": 6023,
+      "name": "InvalidPaymentChannelAccount",
+      "msg": "The supplied account is not a valid Payment Channels channel"
+    },
+    {
+      "code": 6024,
+      "name": "InvalidChannelPayer",
+      "msg": "The channel payer does not match this treasury"
+    },
+    {
+      "code": 6025,
+      "name": "InvalidChannelMint",
+      "msg": "The channel mint does not match this treasury"
+    },
+    {
+      "code": 6026,
+      "name": "InvalidChannelStatus",
+      "msg": "The channel is not in the OPEN state"
+    }
+  ],
+  "types": [
+    {
+      "name": "AgentPolicy",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "agent",
+            "type": "pubkey"
+          },
+          {
+            "name": "max_channel_deposit",
+            "type": "u64"
+          },
+          {
+            "name": "expires_at",
+            "type": "i64"
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RequestReceipt",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "agent",
+            "type": "pubkey"
+          },
+          {
+            "name": "request_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "channel",
+            "type": "pubkey"
+          },
+          {
+            "name": "deposit",
+            "type": "u64"
+          },
+          {
+            "name": "open_slot",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Treasury",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "treasury_id",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "token_program",
+            "type": "pubkey"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "VendorPolicy",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "treasury",
+            "type": "pubkey"
+          },
+          {
+            "name": "vendor",
+            "type": "pubkey"
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
+}
