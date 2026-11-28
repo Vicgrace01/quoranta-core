@@ -1,279 +1,480 @@
  <div align="center">
 
+<img src="assets/brand/quoranta-social-preview.png" alt="Quoranta — Autonomous Financial Infrastructure" width="100%" />
+
 # QUORANTA
 
-### FINANCIAL AUTHORITY FOR AUTONOMOUS AGENTS
+### AUTONOMOUS FINANCIAL INFRASTRUCTURE
 
-**Research. Decide. Authorize. Settle.**
+**The financial control plane for autonomous agents.**
 
-Quoranta is an agentic procurement and financial-control infrastructure built around Solana. It connects AI-driven supplier discovery with verifiable evidence, owner-defined treasury policies, and bounded, usage-based settlement.
+Quoranta is building the infrastructure that allows autonomous agents to interact with financial systems under explicit, programmable authority.
 
-[Architecture](#architecture) · [How It Works](#how-it-works) · [Technology](#technology) · [Developer Setup](#developer-setup) · [Security](#security)
+It connects agent intelligence, procurement evidence, owner-defined financial policies, and verifiable settlement — with Solana as the on-chain authority layer.
+
+**Agents can make decisions. They should not receive unrestricted financial authority.**
+
+[Explore the Architecture](#architecture) · [Understand the Protocol](#the-quoranta-model) · [Developer Guide](#developer-quickstart) · [Security](#security--trust)
 
 </div>
 
 ---
 
-## The Problem
+## 01 — The next generation of software needs a financial control layer
 
-AI agents are becoming capable of researching suppliers, comparing services, negotiating tasks, and initiating workflows.
+Software is moving from systems that respond to instructions toward agents that independently perform tasks.
 
-But giving an agent the ability to act financially introduces a different problem:
+An autonomous agent may eventually be able to:
 
-**How do you let an autonomous agent spend money without giving it unrestricted control over the treasury?**
+- Identify a business need.
+- Research and compare service providers.
+- Evaluate available offers.
+- Select a supplier.
+- Request or prepare funding.
+- Execute a transaction.
+- Verify service delivery.
+- Reconcile the amount spent.
 
-Traditional payment infrastructure is built around human approval, fixed transactions, or broad wallet permissions. Autonomous procurement needs a more controlled model.
+But there is a fundamental infrastructure problem.
 
-Quoranta is being built to provide that missing financial authority layer.
+**What prevents an autonomous agent from spending more than its owner intended?**
 
-## What Quoranta Does
+Giving an agent a private key is not a financial policy. Giving it access to a wallet is not a spending-control architecture. Asking a language model to behave responsibly is not an enforceable authorization mechanism.
 
-Quoranta separates the intelligence that recommends an action from the authority that permits it.
+Autonomous financial activity needs boundaries that exist independently of the model making the recommendation.
 
-| Layer | Responsibility |
+That is the infrastructure problem Quoranta is designed to address.
+
+## 02 — Introducing Quoranta
+
+Quoranta is an autonomous financial infrastructure project focused on the relationship between agent intelligence and financial authority.
+
+Its architecture separates four responsibilities:
+
+| Infrastructure layer | Purpose |
 |---|---|
-| Procurement intelligence | Discovers suppliers and evaluates source-backed information |
-| Evidence infrastructure | Stores procurement artifacts and retrieves relevant historical evidence |
-| Agent runtime | Coordinates research, evaluation, policy inspection and payment preparation |
-| Financial authority | Enforces treasury ownership, agent permissions and vendor approval |
-| Settlement | Supports collateralized, usage-based payment workflows |
+| Intelligence | Understands tasks, researches options, and proposes actions |
+| Evidence | Preserves source-backed information used to support decisions |
+| Authority | Enforces owner-defined permissions and financial constraints |
+| Settlement | Provides a controlled path for funds to move according to agreed conditions |
 
-The agent can recommend and prepare an action. Financial authority remains governed by explicit policies and on-chain state.
+The central design principle is simple:
 
-## Architecture
+> **Intelligence proposes. Policy authorizes. Settlement executes. Evidence explains.**
+
+Quoranta's first application is autonomous procurement: allowing an agent to research suppliers and prepare bounded financial transactions without handing it unrestricted control of the treasury.
+
+The longer-term vision is a reusable financial authority layer for autonomous software.
+
+## 03 — The Quoranta model
+
+Quoranta is not intended to be another AI chatbot, supplier directory, or wallet interface.
+
+It is designed around a separation of concerns.
+
+### Agent intelligence is not financial authority
+
+An AI model can recommend a supplier, estimate a budget, or prepare a transaction. Those recommendations do not automatically authorize expenditure.
+
+### Evidence is not financial truth
+
+Supplier information and procurement artifacts support decisions. They are stored and retrieved independently of the on-chain financial authority.
+
+### A wallet is not a complete control system
+
+A treasury requires explicit ownership, agent permissions, vendor controls, and enforceable spending boundaries.
+
+### Payment should reflect authorized usage
+
+The settlement model explores collateralized, usage-based payments instead of assuming that every task should be funded as an unrestricted upfront transfer.
+
+## 04 — Architecture
+
+Quoranta combines off-chain intelligence and evidence services with on-chain financial controls.
 
 ```mermaid
 flowchart TB
-    A["Autonomous Procurement Agent"]
-    B["Supplier Discovery"]
-    C["Evidence & Semantic Memory"]
-    D["Authority Inspection"]
-    E["Solana Treasury Controller"]
-    F["Payment Channels"]
-    G["Vendor Voucher"]
-    H["Settlement & Refund"]
+    subgraph INTELLIGENCE["INTELLIGENCE PLANE"]
+        A["Autonomous Agent"]
+        B["Task Interpretation"]
+        C["Supplier Discovery"]
+        D["Provider Evaluation"]
+        A --> B --> C --> D
+    end
 
-    A --> B
-    B --> C
-    C --> A
-    A --> D
-    D --> E
-    E --> F
-    F --> G
-    G --> H
+    subgraph EVIDENCE["EVIDENCE PLANE"]
+        E["Source Collection"]
+        F["Structured Evidence"]
+        G["Private Artifact Storage"]
+        H["Semantic Retrieval"]
+        E --> F --> G
+        F --> H
+    end
 
-    style A fill:#111827,color:#ffffff,stroke:#64748b
-    style E fill:#111827,color:#ffffff,stroke:#14b8a6
-    style H fill:#0f766e,color:#ffffff,stroke:#14b8a6
+    subgraph AUTHORITY["FINANCIAL AUTHORITY — SOLANA"]
+        I["Treasury Owner"]
+        J["Quoranta Controller"]
+        K["Agent Spending Policy"]
+        L["Vendor Authorization"]
+        I --> J
+        J --> K
+        J --> L
+    end
+
+    subgraph SETTLEMENT["SETTLEMENT PLANE"]
+        M["Payment Channel"]
+        N["Usage Voucher"]
+        O["Distribution"]
+        P["Unused Collateral Refund"]
+        M --> N --> O
+        N --> P
+    end
+
+    D <--> H
+    D --> J
+    K --> M
+    L --> M
+
+    style AUTHORITY fill:#102B32,stroke:#14B8A6,color:#FFFFFF
+    style SETTLEMENT fill:#172638,stroke:#14B8A6,color:#FFFFFF
 ```
 
-*Conceptual system flow. The full production settlement path remains under development and is not represented as a completed mainnet deployment.*
+*Architecture target. Some settlement integration and end-to-end paths remain under development.*
 
-## How It Works
+### Off-chain infrastructure
 
-### 01 — Discover
+The off-chain layer handles work that benefits from flexible computation:
 
-The procurement layer searches for potential suppliers and retrieves publicly available information using Firecrawl.
+- Agent orchestration and tool execution.
+- Supplier discovery and information extraction.
+- Evidence normalization and content hashing.
+- Private artifact storage.
+- Embedding generation and semantic retrieval.
+- Authenticated service communication.
 
-### 02 — Establish evidence
+### On-chain infrastructure
 
-Supplier information is converted into structured procurement evidence. Source artifacts are stored in private Supabase Storage, with content hashes and semantic retrieval supporting evidence reuse.
+The Solana controller is intended to enforce financial authority through program-controlled state and instruction validation.
 
-### 03 — Evaluate
+The on-chain layer is the authority for financial policy and settlement state, not the AI model or an off-chain database.
 
-The agent evaluates potential providers against task requirements and available evidence.
+### System boundaries
 
-### 04 — Inspect authority
+| Component | Authority |
+|---|---|
+| Gemini | Model reasoning and tool selection |
+| Firecrawl | External supplier research |
+| Supabase | Evidence storage, retrieval and application data |
+| Agent runtime | Orchestration and execution safeguards |
+| Solana controller | On-chain treasury and policy enforcement |
+| Payment Channels | Intended collateralized settlement mechanism |
 
-Before payment preparation, the runtime checks the relevant treasury, approved vendor status, and agent spending policy.
+## 05 — The procurement lifecycle
 
-### 05 — Prepare funding
+Procurement is the first practical use case through which Quoranta explores autonomous financial authority.
 
-A bounded payment is prepared against the configured financial authority and task budget.
+**01. Understand the task**
 
-### 06 — Settle usage
+An agent receives a procurement requirement, constraints, and a spending objective.
 
-The intended Payment Channels workflow uses collateral and vendor-signed cumulative usage vouchers to determine the amount payable and any unused amount refundable.
+**02. Discover providers**
 
-The system is designed to make financial authorization explicit rather than treating an AI-generated recommendation as permission to spend.
+The procurement intelligence layer searches for suppliers and collects relevant information.
 
-## On-chain Financial Model
+**03. Establish evidence**
 
-Quoranta's Solana controller is designed to enforce the relationship between treasury owners, authorized agents, approved vendors, and payment channels.
+Retrieved source material is structured, hashed, stored privately, and made available for future retrieval.
 
-Current controller capabilities include:
+**04. Evaluate the offer**
+
+The agent assesses provider information against the task requirements.
+
+**05. Inspect authority**
+
+The runtime checks the relevant treasury policy, agent permissions, and vendor approval status.
+
+**06. Prepare funding**
+
+A transaction is prepared within the permitted financial boundaries.
+
+**07. Settle authorized usage**
+
+The intended settlement flow uses a payment channel and vendor-signed cumulative usage voucher to determine payable usage and any unused collateral refund.
+
+The architecture aims to make the complete financial lifecycle inspectable rather than relying on an opaque model decision.
+
+## 06 — The protocol foundation
+
+The Quoranta controller is an Anchor-based Solana program.
+
+Its current instruction foundation includes:
 
 - Treasury initialization.
-- Agent registration and spending-policy configuration.
-- Vendor approval and status management.
+- Agent registration.
+- Agent spending-policy configuration.
+- Vendor authorization and status management.
 - Treasury pause controls.
-- Agent channel opening through a Payment Channels CPI integration.
+- Agent payment-channel opening through CPI.
 - Owner-requested channel closure for recovery.
 
-**Program ID**
+**Controller program address**
 
 ```text
 FDzTkSUmjAkAnwxXJZ6kTfkE2mrDHdHZjPao9Q7aargK
 ```
 
-The program and settlement workflow are under active development. The presence of an instruction or integration in the codebase should not be interpreted as proof of a completed security audit or production deployment.
+The program is part of the development prototype. Its address alone does not imply mainnet deployment, audit status, or production readiness.
 
-## Verified Local Demonstration
+## 07 — Evidence and procurement memory
 
-The project has exercised a synthetic payment lifecycle in a local Surfpool environment using an isolated Token-2022 mint.
+Autonomous financial decisions need more than model-generated explanations.
 
-| Demonstration event | Amount |
+Quoranta's procurement infrastructure is designed to preserve the underlying source material that supports supplier evaluation.
+
+The evidence pipeline combines:
+
+- Firecrawl-based supplier discovery and extraction.
+- Structured procurement records.
+- Content-addressed source artifacts.
+- Private Supabase Storage.
+- SHA-256 integrity checks.
+- Gemini Embedding 2.
+- PostgreSQL and pgvector semantic retrieval.
+- Authenticated procurement API access.
+
+The intended result is an evidence layer that can support repeatable procurement decisions and preserve the relationship between extracted information and its original source.
+
+Supabase is an evidence and application-data layer. It is not the source of truth for on-chain treasury balances or financial authorization.
+
+## 08 — Implementation maturity
+
+Quoranta is an actively developed working prototype. The following table distinguishes existing foundations from intended capabilities.
+
+| Capability | Current maturity |
+|---|---|
+| Agent runtime and tool orchestration | Implemented foundation |
+| Supplier discovery and extraction | Implemented foundation |
+| Private procurement evidence storage | Implemented foundation |
+| Semantic procurement memory | Implemented foundation |
+| Authenticated procurement API | Implemented foundation |
+| Solana treasury controller | Implemented foundation |
+| Owner, agent and vendor policy controls | Implemented foundation |
+| Local synthetic payment lifecycle | Demonstrated |
+| Full Payment Channels CPI validation | Incomplete |
+| Reproducible full-system deployment | In progress |
+| Production security audit | Not completed |
+| Production mainnet operation | Not established |
+
+### Local settlement demonstration
+
+A synthetic local Surfpool execution exercised the following accounting lifecycle:
+
+| Event | Amount |
 |---|---:|
-| Initial treasury balance | 100 tokens |
+| Initial treasury | 100 tokens |
 | Agent spending cap | 80 tokens |
 | Task budget | 20 tokens |
 | Collateral deposited | 10 tokens |
-| Vendor-signed usage voucher | 6 tokens |
-| Vendor settlement | 6 tokens |
-| Unused collateral refunded | 4 tokens |
-| Final treasury balance | 94 tokens |
+| Signed vendor usage | 6 tokens |
+| Vendor distribution | 6 tokens |
+| Unused collateral refund | 4 tokens |
+| Final treasury | 94 tokens |
 
-This demonstrates the tested local accounting flow. It is **not** a real-world purchase, mainnet transaction, or independent security assessment.
+This is a local synthetic demonstration using an isolated Token-2022 mint. It is not a real commercial transaction or a mainnet deployment.
 
-## Technology
+## 09 — Technology stack
 
-| Domain | Technologies |
+| Technology | Role |
 |---|---|
-| Blockchain | Solana, Anchor, Rust |
-| Settlement | Payment Channels integration |
-| Agent intelligence | Gemini API, TypeScript, Node.js |
-| Procurement research | Firecrawl |
-| Evidence and memory | Supabase, PostgreSQL, pgvector |
-| Mobile application | Expo, React Native |
-| Local blockchain development | Surfpool |
-| Testing | Node.js test runner, TypeScript tests, Rust tests |
+| Solana | On-chain financial infrastructure |
+| Anchor | Solana program framework |
+| Rust | Controller implementation |
+| TypeScript | Agent and application logic |
+| Node.js | Service runtime |
+| Gemini | Agent reasoning and embeddings |
+| Firecrawl | Supplier discovery and extraction |
+| Supabase | Evidence storage and database |
+| PostgreSQL | Structured data and persistence |
+| pgvector | Semantic retrieval |
+| Expo / React Native | Mobile application |
+| Surfpool | Local Solana development environment |
 
-## Repository Structure
+Each technology has a defined responsibility. The architecture is not intended to make every component a blockchain transaction.
+
+## 10 — Repository map
 
 ```text
 quoranta-core/
+│
 ├── apps/
-│   └── mobile/                 # Expo mobile application
-├── docs/
-│   ├── adr/                    # Architecture decision records
-│   ├── handover/               # Engineering handover material
-│   └── research/               # Upstream technical research
+│   └── mobile/                 # Mobile application
+│
+├── programs/
+│   └── quoranta-controller/    # Solana financial authority program
+│
+├── services/
+│   └── agent-runtime/          # Agent orchestration and execution
+│
+├── tools/
+│   └── procurement-api/        # Procurement and evidence services
+│
 ├── packages/
 │   └── quoranta-sdk/           # SDK source
-├── programs/
-│   └── quoranta-controller/    # Solana Anchor program
-├── services/
-│   └── agent-runtime/          # Autonomous agent runtime
-├── tools/
-│   └── procurement-api/        # Procurement and evidence API
+│
 ├── supabase/
-│   └── migrations/             # Database migrations
-├── scripts/                   # Development and demonstration scripts
-└── tests/                     # Additional test assets
+│   └── migrations/             # Database schema and migrations
+│
+├── docs/
+│   ├── adr/                    # Architecture decision records
+│   ├── handover/               # Engineering handover
+│   └── research/               # Technical research
+│
+├── scripts/                    # Demonstration and development scripts
+├── tests/                      # Test assets
+│
+├── Anchor.toml
+├── Cargo.toml
+├── pnpm-workspace.yaml
+└── package.json
 ```
 
-## Developer Setup
+## 11 — Developer quickstart
 
-### Prerequisites
+### Requirements
 
-- Node.js 24 or later
-- pnpm 12
+- Node.js 24+
+- pnpm 12+
 - Rust toolchain
-- Solana CLI and Anchor
-- A reachable Solana RPC endpoint
-- Supabase and Gemini credentials for the relevant integrations
+- Solana CLI
+- Anchor
+- Access to the required service credentials for the component being used
 
-### Clone the repository
+### Clone
 
 ```bash
 git clone https://github.com/Vicgrace01/quoranta-core.git
 cd quoranta-core
 ```
 
-### Install dependencies
+### Install
 
 ```bash
 pnpm install
 ```
 
-### Configure your environment
+### Configure
 
-Start from the supplied environment template:
+Use `.env.example` as a reference for the required environment variables. Configure secrets through local environment files or your deployment secret manager.
+
+Never commit:
+
+- Private keys or wallet JSON files.
+- Gemini API keys.
+- Supabase service-role credentials.
+- Procurement API bearer tokens.
+- Production environment files.
+
+### Targeted verification
 
 ```bash
-cp .env.example .env
+pnpm procurement:test
+pnpm agent:test
+pnpm quoranta:agent-sdk:test
+node --test tools/procurement-api/semantic-memory.test.mjs
+cargo test -p quoranta-controller --lib
 ```
 
-Configure the credentials and service endpoints required by the component you intend to run. Never commit actual API keys, wallet secrets, service-role keys, or private environment files.
+These commands target specific test suites. They do not imply that the full system can currently be built and deployed with one command.
 
-For local mobile development, see [`apps/mobile/README.md`](apps/mobile/README.md).
+## 12 — Security and trust
 
-## Engineering Verification
+Financial authority must not depend on the good intentions of an AI model.
 
-The recorded test results include:
+Quoranta's design principles include:
 
-| Test suite | Recorded result |
-|---|---:|
-| Procurement API | 24 passed |
-| Semantic memory | 6 passed |
-| Agent runtime | 28 passed |
-| Agent SDK | 7 passed |
-| Rust controller library tests | 2 passed |
+**Explicit ownership**
 
-**Recorded total: 65 Node.js tests and 2 Rust library tests.**
+Treasury ownership remains separate from agent execution.
 
-These are recorded suite results, not a claim that every test was rerun against every future commit. Full Payment Channels CPI integration testing still requires the upstream `PAYMENT_CHANNELS_SO` artifact.
+**Bounded authorization**
 
-## Security Model
+Agents operate within configured spending policies.
 
-Quoranta is being designed around explicit financial authority boundaries:
+**Vendor controls**
 
-- Treasury ownership is separate from agent execution.
-- Agents operate within configured spending policies.
-- Vendor approval is not delegated to an unrestricted AI decision.
-- Procurement evidence is stored separately from on-chain financial authority.
-- Sensitive service credentials must remain server-side.
-- Payment amounts are handled in integer base units.
+An AI-generated recommendation does not automatically approve a supplier.
 
-Quoranta is an experimental financial infrastructure project. It has not been independently audited and should not be used to custody production funds.
+**Evidence integrity**
 
-For vulnerability reporting, see [`SECURITY.md`](SECURITY.md).
+Procurement artifacts are preserved and checked independently of the model's reasoning.
 
-## Project Status
+**On-chain authority**
 
-**Development stage: Working prototype**
+Financial policy and treasury state are designed to be enforced by the Solana controller.
 
-Implemented components include the procurement evidence pipeline, agent runtime, Solana controller foundation, mobile application foundation, and local synthetic settlement demonstration.
+**Credential isolation**
 
-Remaining work includes completing and validating the full Payment Channels integration, reproducible end-to-end deployment, broader protocol assurance, production operational controls, and security review.
+Sensitive service credentials belong in server-side environments, never in public client bundles.
 
-We distinguish implemented functionality from planned capabilities. A working local demonstration is not equivalent to production readiness.
+Quoranta is experimental software. It has not completed an independent security audit and must not be treated as production-ready financial custody infrastructure.
 
-## Documentation
+## 13 — Product roadmap
+
+The roadmap is organised around increasing the trustworthiness and usability of autonomous financial execution.
+
+| Track | Objective |
+|---|---|
+| Protocol assurance | Complete and validate controller and Payment Channels integration |
+| Agent reliability | Strengthen policy checks and execution safeguards |
+| Procurement intelligence | Improve evidence quality, provenance and retrieval |
+| Developer infrastructure | Deliver stable SDKs, APIs and reproducible setup |
+| Application experience | Develop owner, agent and vendor workflows |
+| Operational readiness | Build deployment, monitoring, incident response and security controls |
+
+The priority is not simply to add more agent capabilities. It is to make every financial action increasingly constrained, explainable, and verifiable.
+
+## 14 — Documentation
 
 - [Technical Report](docs/reports/Quoranta_Technical_Report_and_Product_Documentation.docx)
-- [Architecture Decision 0001 — Product Boundary](docs/adr/0001-product-boundary.md)
-- [Architecture Decision 0002 — Source of Financial Truth](docs/adr/0002-source-of-financial-truth.md)
+- [Product Boundary — ADR 0001](docs/adr/0001-product-boundary.md)
+- [Source of Financial Truth — ADR 0002](docs/adr/0002-source-of-financial-truth.md)
 - [Engineering Handover](docs/handover/README.md)
 - [Mobile Application Guide](apps/mobile/README.md)
 
-## Contributing
+Additional protocol, API, deployment, and security documentation will be maintained as those interfaces mature.
 
-We welcome technical discussion, issue reports, and contributions that improve the security, reliability, and usability of autonomous financial infrastructure.
+## 15 — Contributing
 
-Please open an issue before proposing major architectural changes.
+Quoranta is an evolving infrastructure project.
 
-## License
+Contributions should prioritise:
 
-License terms are to be established for the complete repository. Until a root-level license is added, do not assume the repository is available for unrestricted reuse.
+- Financial correctness.
+- Security and authorization boundaries.
+- Reproducible tests.
+- Clear architectural responsibilities.
+- Source-backed procurement evidence.
+- Reliable developer experience.
+
+For significant architectural changes, open an issue or discussion before implementation.
+
+## 16 — Project disclaimer
+
+Quoranta is under active development. Some components are implemented foundations, some have been demonstrated in local environments, and others remain architectural objectives.
+
+No claim of independent audit, production deployment, commercial adoption, or mainnet settlement is made by this repository.
+
+The project is not currently a recommendation to deploy real funds.
 
 ---
 
 <div align="center">
 
-**QUORANTA**
+### QUORANTA
 
-*Autonomous intelligence. Explicit financial authority.*
+**Autonomous intelligence. Explicit financial authority.**
+
+Financial infrastructure for the agentic economy.
 
 Built on Solana.
 
