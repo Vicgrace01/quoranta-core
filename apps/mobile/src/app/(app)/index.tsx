@@ -1664,7 +1664,7 @@ export default function QuorantaHome() {
         >
           <View style={[styles.walletDot, { backgroundColor: owner ? COLORS.green : COLORS.dim }]} />
           <Text style={styles.walletText}>
-            {owner ? fmtAddress(ownerAddress, 4, 3) : "CONNECT"}
+            {owner ? "LOG OUT" : "CONNECT"}
           </Text>
           <Ionicons name={owner ? "log-out-outline" : "wallet-outline"} size={15} color={COLORS.text} />
         </Pressable>

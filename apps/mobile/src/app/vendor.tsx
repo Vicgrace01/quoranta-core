@@ -489,6 +489,7 @@ export default function VendorWorkspace() {
   const {
     account,
     connect,
+    disconnect,
     connection,
     signTransaction
   } = useQuorantaWallet();
@@ -978,14 +979,34 @@ export default function VendorWorkspace() {
             </View>
           </View>
 
-          <Pressable
-            onPress={() => router.back()}
-            style={styles.backButton}
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
-          >
-            <Ionicons name="arrow-back" size={20} color={Q_COLORS.white} />
-          </Pressable>
+          <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+            <Pressable
+              onPress={() => router.back()}
+              style={styles.backButton}
+              accessibilityRole="button"
+              accessibilityLabel="Go back"
+            >
+              <Ionicons name="arrow-back" size={20} color={Q_COLORS.white} />
+            </Pressable>
+            <Pressable
+              onPress={() => {
+                void disconnect().catch(err =>
+                  setError(err instanceof Error ? err.message : String(err))
+                );
+              }}
+              style={[
+                styles.backButton,
+                { width: "auto", paddingHorizontal: 10, flexDirection: "row", gap: 6 }
+              ]}
+              accessibilityRole="button"
+              accessibilityLabel="Log out of vendor wallet"
+            >
+              <Ionicons name="log-out-outline" size={16} color={Q_COLORS.white} />
+              <Text style={{ color: Q_COLORS.white, fontSize: 10, fontWeight: "800" }}>
+                LOG OUT
+              </Text>
+            </Pressable>
+          </View>
         </View>
 
         <View style={styles.hero}>

@@ -42,7 +42,7 @@ import {
 import ProcurementIntelligence from "../components/ProcurementIntelligence";
 
 const PROGRAM_ID = new PublicKey(
-  "FDzTkSUmjAkAnwxXJZ6kTfkE2mrDHdHZjPao9Q7aarg"
+  "FDzTkSUmjAkAnwxXJZ6kTfkE2mrDHdHZjPao9Q7aargK"
 );
 
 const PAYMENT_CHANNELS_PROGRAM_ID = new PublicKey(
@@ -211,6 +211,7 @@ export default function AgentWorkspace() {
   const {
     account,
     connect,
+    disconnect,
     connection,
     signTransaction,
     signTransactions,
@@ -804,15 +805,37 @@ export default function AgentWorkspace() {
           </View>
         </View>
 
-        <Pressable
-          onPress={() => void loadPolicies()}
-          style={styles.refreshButton}
-          disabled={loading || opening}
-        >
-          {loading
-            ? <ActivityIndicator size="small" color={Q_COLORS.green} />
-            : <Ionicons name="refresh" size={18} color={Q_COLORS.green} />}
-        </Pressable>
+        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+          <Pressable
+            onPress={() => void loadPolicies()}
+            style={styles.refreshButton}
+            disabled={loading || opening}
+            accessibilityRole="button"
+            accessibilityLabel="Refresh treasury mandates"
+          >
+            {loading
+              ? <ActivityIndicator size="small" color={Q_COLORS.green} />
+              : <Ionicons name="refresh" size={18} color={Q_COLORS.green} />}
+          </Pressable>
+          <Pressable
+            onPress={() => {
+              void disconnect().catch(err =>
+                setError(err instanceof Error ? err.message : String(err))
+              );
+            }}
+            style={[
+              styles.refreshButton,
+              { width: "auto", paddingHorizontal: 10, flexDirection: "row", gap: 6 }
+            ]}
+            accessibilityRole="button"
+            accessibilityLabel="Log out of agent wallet"
+          >
+            <Ionicons name="log-out-outline" size={16} color={Q_COLORS.white} />
+            <Text style={{ color: Q_COLORS.white, fontSize: 10, fontWeight: "800" }}>
+              LOG OUT
+            </Text>
+          </Pressable>
+        </View>
       </View>
 
       <View style={styles.networkBar}>

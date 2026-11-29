@@ -14,7 +14,7 @@ It connects agent intelligence, procurement evidence, owner-defined financial po
 
 **Agents can make decisions. They should not receive unrestricted financial authority.**
 
-[Explore the Architecture](#architecture) · [Understand the Protocol](#the-quoranta-model) · [Developer Guide](#developer-quickstart) · [Security](#security--trust)
+[Architecture](docs/ARCHITECTURE.md) · [Development](docs/DEVELOPMENT.md) · [Testing](docs/TESTING.md) · [Implementation Status](docs/STATUS.md) · [Demo Video Guide](docs/DEMO_VIDEO.md)
 
 </div>
 
@@ -139,7 +139,7 @@ flowchart TB
     style SETTLEMENT fill:#172638,stroke:#14B8A6,color:#FFFFFF
 ```
 
-*Architecture target. Some settlement integration and end-to-end paths remain under development.*
+*The controller is deployed on Devnet. Full external CPI and public end-to-end settlement validation remain separate release gates.*
 
 ### Off-chain infrastructure
 
@@ -223,7 +223,9 @@ Its current instruction foundation includes:
 FDzTkSUmjAkAnwxXJZ6kTfkE2mrDHdHZjPao9Q7aargK
 ```
 
-The program is part of the development prototype. Its address alone does not imply mainnet deployment, audit status, or production readiness.
+The controller was deployed and verified as executable on Solana Devnet on 29 November 2026. This is a Devnet deployment, not a mainnet release or an independent security audit. Full end-to-end Payment Channels CPI validation remains a separate release gate.
+
+Deployment transaction: `whR8PpGPZk1EcLNFcBHAP6LZcxmQZPR3DXG7kTBtS5YWs87gwghjZLSD83NVZqM9q4oviUvQvkZCefnHpNnQEko`.
 
 ## 07 — Evidence and procurement memory
 

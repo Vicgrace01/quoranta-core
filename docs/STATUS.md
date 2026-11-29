@@ -1,7 +1,20 @@
 # Implementation status
 
-**Snapshot:** 28 November 2026
-**Maturity:** working prototype; not a production or mainnet release.
+**Snapshot:** 29 November 2026
+**Maturity:** working prototype with a verified Solana Devnet controller deployment; not a production or mainnet release.
+
+## Public Devnet deployment
+
+| Field | Verified value |
+| --- | --- |
+| Cluster | Solana Devnet |
+| Controller | `FDzTkSUmjAkAnwxXJZ6kTfkE2mrDHdHZjPao9Q7aargK` |
+| Executable account | Yes |
+| Program binary | 311,240 bytes |
+| Upgrade authority | `5GUr9uTwi5SWsxq8EDHX5nJgexdPna3omuo8jHXm3oV4` |
+| Deployment signature | `whR8PpGPZk1EcLNFcBHAP6LZcxmQZPR3DXG7kTBtS5YWs87gwghjZLSD83NVZqM9q4oviUvQvkZCefnHpNnQEko` |
+
+The executable account and upgrade authority were checked with `solana program show`. This confirms controller deployment, not a successful public-cluster procurement-to-vendor settlement. Full Payment Channels CPI and external end-to-end validation remain release gates.
 
 This page distinguishes code that exists from checks that have actually been run. A feature being present in the repository does not imply that its full external integration has passed.
 
