@@ -1,7 +1,8 @@
 import React, { useEffect } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { useRouter } from "expo-router";
-import { useMobileWallet } from "@wallet-ui/react-native-web3js";
+import { supabase } from "../lib/supabase";
+import { useQuorantaWallet } from "../wallet/wallet-context";
 import Animated, {
   FadeIn,
   FadeInDown,
@@ -19,7 +20,7 @@ import {
 
 export default function SplashScreen() {
   const router = useRouter();
-  const { account } = useMobileWallet();
+  const { account } = useQuorantaWallet();
 
   const progress = useSharedValue(0);
   const line = useSharedValue(0);
@@ -32,7 +33,18 @@ export default function SplashScreen() {
     line.value = withTiming(1, { duration: 2000 });
 
     const timer = setTimeout(() => {
-      router.replace(account ? "/(app)" as any : "/welcome" as any);
+      void (async () => {
+        let emailSession = false;
+        try {
+          if (supabase) {
+            const { data } = await supabase.auth.getSession();
+            emailSession = Boolean(data.session);
+          }
+        } catch {
+          // Wallet access remains available if the email identity service is unreachable.
+        }
+        router.replace(account || emailSession ? "/(app)" as any : "/welcome" as any);
+      })();
     }, 2500);
 
     return () => clearTimeout(timer);

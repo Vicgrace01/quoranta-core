@@ -161,6 +161,9 @@ importers:
       '@solana/web3.js':
         specifier: 1.99.0
         version: 1.99.0(bufferutil@4.2.0)(typescript@6.0.3)(utf-8-validate@6.1.0)
+      '@supabase/supabase-js':
+        specifier: ^2.119.2
+        version: 2.119.2
       '@wallet-ui/react-native-web3js':
         specifier: 4.4.1
         version: 4.4.1(@solana/kit@8.6.0(bufferutil@4.2.0)(fastestsmallesttextencoderdecoder@1.0.22)(typescript@6.0.3)(utf-8-validate@6.1.0))(bufferutil@4.2.0)(fastestsmallesttextencoderdecoder@1.0.22)(react-dom@19.3.0(react@19.3.0))(react-native@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.13(supports-color@8.1.1))(bufferutil@4.2.0)(supports-color@8.1.1)(utf-8-validate@6.1.0))(@types/react@19.3.3)(bufferutil@4.2.0)(react@19.3.0)(supports-color@8.1.1)(utf-8-validate@6.1.0))(react@19.3.0)(typescript@6.0.3)(utf-8-validate@6.1.0)

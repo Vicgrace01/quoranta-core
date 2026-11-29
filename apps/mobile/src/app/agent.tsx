@@ -14,7 +14,7 @@ import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
 import * as Haptics from "expo-haptics";
-import { useMobileWallet } from "@wallet-ui/react-native-web3js";
+import { useQuorantaWallet } from "../wallet/wallet-context";
 import { AnchorProvider, Program } from "@anchor-lang/core";
 import BN from "bn.js";
 import { Buffer } from "buffer";
@@ -215,7 +215,7 @@ export default function AgentWorkspace() {
     signTransaction,
     signTransactions,
     signMessages
-  } = useMobileWallet();
+  } = useQuorantaWallet();
 
   const agent = account?.publicKey ?? null;
 

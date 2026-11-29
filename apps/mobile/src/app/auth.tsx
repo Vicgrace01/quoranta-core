@@ -7,7 +7,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useMobileWallet } from "@wallet-ui/react-native-web3js";
+import { useQuorantaWallet } from "../wallet/wallet-context";
 
 import Animated, { FadeIn, FadeInDown } from "react-native-reanimated";
 import * as Haptics from "expo-haptics";
@@ -21,7 +21,7 @@ import {
 export default function WalletAuthScreen() {
   const router = useRouter();
   const params = useLocalSearchParams<{ intent?: string }>();
-  const { account, connect } = useMobileWallet();
+  const { account, connect } = useQuorantaWallet();
 
   const [busy, setBusy] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -34,9 +34,9 @@ export default function WalletAuthScreen() {
   const connectWallet = async () => {
     setErrorMessage("");
 
-    if (Platform.OS !== "android") {
+    if (Platform.OS === "ios") {
       setErrorMessage(
-        "Native wallet connection is currently enabled through Android Mobile Wallet Adapter. An iOS-compatible wallet connector has not yet been integrated."
+        "Native wallet connection for iOS is not enabled in this build. Use Android or desktop Chrome with the Phantom or Solflare extension."
       );
       await Haptics.notificationAsync(
         Haptics.NotificationFeedbackType.Warning
@@ -156,7 +156,9 @@ export default function WalletAuthScreen() {
           <Text style={styles.helper}>
             {Platform.OS === "android"
               ? "Your wallet app opens to approve the connection."
-              : "Wallet connection for iOS is not enabled yet."}
+              : Platform.OS === "web"
+              ? "Approve the connection request in your Phantom or Solflare browser extension."
+              : "Native wallet connection for iOS is not enabled yet."}
           </Text>
 
           {errorMessage ? (
@@ -168,12 +170,14 @@ export default function WalletAuthScreen() {
                 <Text style={styles.errorTitle}>
                   {Platform.OS === "android"
                     ? "Connection unsuccessful"
+                    : Platform.OS === "web"
+                    ? "Browser wallet connection unavailable"
                     : "iOS connection unavailable"}
                 </Text>
                 <Text style={styles.errorSymbol}>!</Text>
               </View>
               <Text style={styles.errorMessage}>{errorMessage}</Text>
-              {Platform.OS === "android" ? (
+              {Platform.OS !== "ios" ? (
                 <Pressable
                   onPress={() => void connectWallet()}
                   style={({ pressed }) => [

@@ -18,6 +18,10 @@ services:
         value: solana:devnet
       - key: EXPO_PUBLIC_NETWORK_LABEL
         value: DEVNET
+      - key: EXPO_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: EXPO_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
       - key: PROCUREMENT_API_URL
         fromService:
           name: quoranta-procurement-api

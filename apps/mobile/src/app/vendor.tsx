@@ -12,7 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useRouter } from "expo-router";
 import { Ionicons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
-import { useMobileWallet } from "@wallet-ui/react-native-web3js";
+import { useQuorantaWallet } from "../wallet/wallet-context";
 import { Buffer } from "buffer";
 
 import {
@@ -491,7 +491,7 @@ export default function VendorWorkspace() {
     connect,
     connection,
     signTransaction
-  } = useMobileWallet();
+  } = useQuorantaWallet();
 
   const vendor = account?.publicKey ?? null;
 

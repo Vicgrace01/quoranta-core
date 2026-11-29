@@ -2,7 +2,7 @@ import React from "react";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { MobileWalletProvider } from "@wallet-ui/react-native-web3js";
+import QuorantaWalletProvider from "../wallet/QuorantaWalletProvider";
 
 const endpoint =
   process.env.EXPO_PUBLIC_SOLANA_RPC_URL ??
@@ -15,24 +15,17 @@ const chain = (
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
-      <MobileWalletProvider
-        chain={chain}
-        endpoint={endpoint}
-        identity={{
-          name: "Quoranta",
-          uri: "https://github.com/Vicgrace01"
-        }}
-      >
+      <QuorantaWalletProvider chain={chain} endpoint={endpoint}>
         <StatusBar style="light" />
         <Stack
           screenOptions={{
             headerShown: false,
             contentStyle: { backgroundColor: "#070710" },
             animation: "fade_from_bottom",
-            gestureEnabled: true
+            gestureEnabled: true,
           }}
         />
-      </MobileWalletProvider>
+      </QuorantaWalletProvider>
     </SafeAreaProvider>
   );
 }

@@ -13,7 +13,7 @@ import {
   QuorantaMark,
   Q_COLORS
 } from "../../components/QuorantaVisuals";
-import { useMobileWallet } from "@wallet-ui/react-native-web3js";
+import { useQuorantaWallet } from "../../wallet/wallet-context";
 import * as SecureStore from "expo-secure-store";
 import { AnchorProvider, Program } from "@anchor-lang/core";
 import BN from "bn.js";
@@ -582,8 +582,9 @@ function ConfirmationModal({
 export default function QuorantaHome() {
   const router = useRouter();
   const {
-    account, connect, disconnect, connection, signTransaction
-  } = useMobileWallet();
+    account, connect, disconnect, connection,
+    signTransaction, signTransactions
+  } = useQuorantaWallet();
 
   const insets = useSafeAreaInsets();
   const owner = account?.publicKey ?? null;
@@ -618,7 +619,7 @@ export default function QuorantaHome() {
       publicKey: owner,
       signTransaction,
       signAllTransactions: async (transactions: any[]) =>
-        await signTransaction(transactions as any) as any[]
+        await signTransactions(transactions)
     };
 
     const provider = new AnchorProvider(
@@ -1150,10 +1151,9 @@ export default function QuorantaHome() {
   const connectWallet = async () => {
     if (busy) return;
 
-    if (Platform.OS !== "android") {
+    if (Platform.OS === "ios") {
       setErrorText(
-        "Native wallet connection is not yet integrated on iOS. " +
-        "Use the Android wallet adapter in this build."
+        "Native wallet connection for iOS is not enabled in this build. Use Android or desktop Chrome with Phantom or Solflare."
       );
       await Haptics.notificationAsync(
         Haptics.NotificationFeedbackType.Warning
