@@ -4,7 +4,7 @@ services:
     runtime: node
     plan: free
     region: oregon
-    buildCommand: corepack enable && corepack prepare pnpm@12.3.4 --activate && pnpm install --frozen-lockfile && pnpm --filter @quoranta/mobile exec expo export --platform web
+    buildCommand: npm install --global pnpm@12.3.4 && pnpm install --frozen-lockfile && pnpm --filter @quoranta/mobile exec expo export --platform web
     startCommand: node apps/mobile/server.mjs
     healthCheckPath: /healthz
     autoDeployTrigger: commit
@@ -29,7 +29,7 @@ services:
     runtime: node
     plan: free
     region: oregon
-    buildCommand: corepack enable && corepack prepare pnpm@12.3.4 --activate && pnpm install --frozen-lockfile
+    buildCommand: npm install --global pnpm@12.3.4 && pnpm install --frozen-lockfile
     startCommand: node tools/procurement-api/server.mjs
     healthCheckPath: /healthz
     autoDeployTrigger: commit
@@ -57,7 +57,7 @@ services:
     runtime: node
     plan: free
     region: oregon
-    buildCommand: corepack enable && corepack prepare pnpm@12.3.4 --activate && pnpm install --frozen-lockfile
+    buildCommand: npm install --global pnpm@12.3.4 && pnpm install --frozen-lockfile
     startCommand: pnpm exec tsx services/agent-runtime/server.ts
     healthCheckPath: /healthz
     autoDeployTrigger: commit
