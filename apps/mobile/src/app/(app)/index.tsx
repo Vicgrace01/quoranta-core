@@ -14,7 +14,7 @@ import {
   Q_COLORS
 } from "../../components/QuorantaVisuals";
 import { useQuorantaWallet } from "../../wallet/wallet-context";
-import * as SecureStore from "expo-secure-store";
+import * as SecureStore from "../../wallet/treasury-storage";
 import { AnchorProvider, Program } from "@anchor-lang/core";
 import BN from "bn.js";
 import { Buffer } from "buffer";
