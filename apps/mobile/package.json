@@ -23,6 +23,7 @@
     "expo-linking": "~58.0.17",
     "expo-router": "~58.0.33",
     "expo-secure-store": "~58.0.3",
+    "expo-server": "58.1.0",
     "expo-splash-screen": "~58.0.15",
     "expo-status-bar": "~58.0.5",
     "expo-symbols": "~58.0.5",
@@ -59,7 +60,8 @@
     "lint": "expo lint",
     "start:expo-go": "expo start",
     "typecheck": "tsc --noEmit --pretty false",
-    "export:android": "expo export --platform android"
+    "export:android": "expo export --platform android",
+    "export:web": "expo export --platform web"
   },
   "private": true
 }

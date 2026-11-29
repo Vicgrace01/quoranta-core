@@ -1,0 +1,88 @@
+services:
+  - type: web
+    name: quoranta-web
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: corepack enable && corepack prepare pnpm@12.3.4 --activate && pnpm install --frozen-lockfile && pnpm --filter @quoranta/mobile exec expo export --platform web
+    startCommand: node apps/mobile/server.mjs
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - fromGroup: quoranta-shared
+      - key: EXPO_PUBLIC_SOLANA_RPC_URL
+        value: https://api.devnet.solana.com
+      - key: EXPO_PUBLIC_SOLANA_CHAIN
+        value: solana:devnet
+      - key: EXPO_PUBLIC_NETWORK_LABEL
+        value: DEVNET
+      - key: PROCUREMENT_API_URL
+        fromService:
+          type: web
+          name: quoranta-procurement-api
+          property: hostport
+
+  - type: web
+    name: quoranta-procurement-api
+    runtime: node
+    plan: starter
+    region: oregon
+    buildCommand: corepack enable && corepack prepare pnpm@12.3.4 --activate && pnpm install --frozen-lockfile
+    startCommand: node tools/procurement-api/server.mjs
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - fromGroup: quoranta-shared
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: FIRECRAWL_API_KEY
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SECRET_KEY
+        sync: false
+      - key: PROCUREMENT_RATE_LIMIT_MAX
+        value: "60"
+      - key: PROCUREMENT_CACHE_TTL_MS
+        value: "900000"
+      - key: PROCUREMENT_MEMORY_TTL_MS
+        value: "604800000"
+
+  - type: web
+    name: quoranta-agent-runtime
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: corepack enable && corepack prepare pnpm@12.3.4 --activate && pnpm install --frozen-lockfile
+    startCommand: pnpm exec tsx services/agent-runtime/server.ts
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: AGENT_RUNTIME_ENABLED
+        value: "false"
+      - key: AGENT_API_BEARER_TOKEN
+        generateValue: true
+      - key: AGENT_PORT
+        value: "10000"
+      - key: AGENT_AUDIT_PATH
+        value: /tmp/quoranta-agent-audit.jsonl
+      - fromGroup: quoranta-shared
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: PROCUREMENT_API_URL
+        fromService:
+          type: web
+          name: quoranta-procurement-api
+          property: hostport
+
+envVarGroups:
+  - name: quoranta-shared
+    envVars:
+      - key: PROCUREMENT_API_BEARER_TOKEN
+        generateValue: true

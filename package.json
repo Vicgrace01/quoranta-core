@@ -7,14 +7,11 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "pnpm --filter @quoranta/console dev",
-    "dev:vendor": "pnpm --filter @quoranta/vendor-adapter dev",
-    "dev:indexer": "pnpm --filter @quoranta/event-indexer dev",
-    "build": "pnpm -r build",
-    "lint": "pnpm -r lint",
-    "typecheck": "pnpm -r typecheck",
-    "test": "pnpm -r test",
-    "test:e2e": "pnpm --filter @quoranta/console test:e2e",
+    "dev": "pnpm mobile:start",
+    "build": "pnpm mobile:export",
+    "lint": "pnpm --filter @quoranta/mobile lint",
+    "typecheck": "pnpm mobile:typecheck && pnpm quoranta:typecheck",
+    "test": "pnpm procurement:test && node --test tools/procurement-api/semantic-memory.test.mjs && pnpm agent:test && pnpm quoranta:agent-sdk:test && cargo test -p quoranta-controller --lib",
     "quoranta:typecheck": "tsc -p tsconfig.quoranta.json --noEmit",
     "quoranta:demo": "tsx scripts/quoranta-agent-demo.ts",
     "mobile:start": "pnpm --filter @quoranta/mobile start",
@@ -45,5 +42,6 @@
     "supabase": "^3.4.0",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"
-  }
+  },
+  "packageManager": "pnpm@12.3.4"
 }

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import {
   ActivityIndicator,
   Linking,
+  Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -85,9 +86,10 @@ function formatCacheStatus(cacheHit: boolean, ageMs: number): string {
   return `CACHED · ${Math.floor(minutes / 60)}h ago`;
 }
 
-const API_URL = (
-  process.env.EXPO_PUBLIC_QUORANTA_API_URL ?? ""
-).trim().replace(/\/+$/, "");
+const API_BASE_URL = Platform.OS === "web"
+  ? ""
+  : (process.env.EXPO_PUBLIC_QUORANTA_WEB_URL ?? "").trim().replace(/\/+$/, "");
+const PROCUREMENT_API_BASE = `${API_BASE_URL}/api/procurement`;
 
 export default function ProcurementIntelligence() {
   const [query, setQuery] = useState("");
@@ -107,9 +109,9 @@ export default function ProcurementIntelligence() {
       return;
     }
 
-    if (!API_URL) {
+    if (Platform.OS !== "web" && !API_BASE_URL) {
       setError(
-        "Procurement API URL is not configured. Set EXPO_PUBLIC_QUORANTA_API_URL and restart Expo."
+        "Set EXPO_PUBLIC_QUORANTA_WEB_URL to the deployed Quoranta web URL and rebuild the native app."
       );
       return;
     }
@@ -122,7 +124,7 @@ export default function ProcurementIntelligence() {
     setSelectedForCompare([]);
 
     try {
-      const result = await fetch(`${API_URL}/v1/procurement/search`, {
+      const result = await fetch(`${PROCUREMENT_API_BASE}/search`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -157,7 +159,7 @@ export default function ProcurementIntelligence() {
 
       setError(
         message.includes("Network request failed")
-          ? `Cannot reach the procurement API at ${API_URL}. Check that the service is running and reachable from this device.`
+          ? `Cannot reach the Quoranta procurement gateway. Check the web service deployment and connectivity.`
           : message
       );
     } finally {
@@ -166,8 +168,8 @@ export default function ProcurementIntelligence() {
   };
 
   const evaluateProvider = async (item: ProcurementResult) => {
-    if (!API_URL) {
-      setError("Procurement API URL is not configured.");
+    if (Platform.OS !== "web" && !API_BASE_URL) {
+      setError("Set EXPO_PUBLIC_QUORANTA_WEB_URL to the deployed Quoranta web URL.");
       return;
     }
 
@@ -175,7 +177,7 @@ export default function ProcurementIntelligence() {
     setError("");
 
     try {
-      const result = await fetch(`${API_URL}/v1/procurement/evaluate`, {
+      const result = await fetch(`${PROCUREMENT_API_BASE}/evaluate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -1,3 +1,4 @@
+import { createServer } from "node:http";
 import { appendFile, chmod, mkdir, readFile, stat } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { homedir } from "node:os";
@@ -78,6 +79,52 @@ async function appendAudit(path: string, event: unknown) {
 }
 
 async function main() {
+  if (process.env.AGENT_RUNTIME_ENABLED !== "true") {
+    const port = Number(process.env.PORT || process.env.AGENT_PORT || 10000);
+    if (!Number.isInteger(port) || port < 1 || port > 65535) {
+      throw new Error("PORT must be a valid TCP port.");
+    }
+
+    const readinessServer = createServer((req, res) => {
+      res.setHeader("Content-Type", "application/json; charset=utf-8");
+      res.setHeader("Cache-Control", "no-store");
+      res.setHeader("X-Content-Type-Options", "nosniff");
+
+      if (req.method === "GET" && req.url?.split("?")[0] === "/healthz") {
+        const body = JSON.stringify({
+          status: "ok",
+          service: "quoranta-agent-runtime",
+          executionEnabled: false,
+          reason: "Waiting for verified public Solana deployment and signing configuration.",
+        });
+        res.writeHead(200, { "Content-Length": Buffer.byteLength(body) });
+        res.end(body);
+        return;
+      }
+
+      if (req.method === "POST" && req.url?.split("?")[0] === "/v1/agent/run") {
+        const body = JSON.stringify({
+          error: "Agent execution is disabled until the public Solana program, treasury, mint and delegated signers are verified.",
+        });
+        res.writeHead(503, { "Content-Length": Buffer.byteLength(body) });
+        res.end(body);
+        return;
+      }
+
+      const body = JSON.stringify({ error: "Route not found." });
+      res.writeHead(404, { "Content-Length": Buffer.byteLength(body) });
+      res.end(body);
+    });
+
+    readinessServer.listen(port, "0.0.0.0", () => {
+      console.log(`[agent-runtime] Readiness mode listening on port ${port}; financial execution is disabled.`);
+    });
+    for (const signal of ["SIGINT", "SIGTERM"]) {
+      process.on(signal, () => readinessServer.close(() => process.exit(0)));
+    }
+    return;
+  }
+
   const rpcUrl = required("SOLANA_RPC_URL");
   const geminiApiKey = required("GEMINI_API_KEY");
   const bearerToken = required("AGENT_API_BEARER_TOKEN");
@@ -163,9 +210,10 @@ async function main() {
     required("QUORANTA_VENDOR_DIRECTORY_JSON")
   );
 
-  const procurementApiUrl =
-    process.env.PROCUREMENT_API_URL?.trim() ||
-    "http://127.0.0.1:8787";
+  const configuredProcurementApiUrl = process.env.PROCUREMENT_API_URL?.trim() || "http://127.0.0.1:8787";
+  const procurementApiUrl = configuredProcurementApiUrl.includes("://")
+    ? configuredProcurementApiUrl
+    : `http://${configuredProcurementApiUrl}`;
 
   const geminiModelName =
     process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
@@ -214,7 +262,7 @@ async function main() {
     rateLimitMax: Number(process.env.AGENT_RATE_LIMIT_MAX || 5)
   });
 
-  const port = Number(process.env.AGENT_PORT || 8789);
+  const port = Number(process.env.PORT || process.env.AGENT_PORT || 8789);
 
   if (!Number.isInteger(port) || port < 1 || port > 65535) {
     throw new Error("AGENT_PORT must be a valid TCP port.");

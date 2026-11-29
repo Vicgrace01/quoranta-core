@@ -2,18 +2,18 @@
 node_modules/
 .pnpm-store/
 
-# Next.js
+# JavaScript / Expo
 .next/
 out/
 .vercel/
-
-# Build output
 dist/
 build/
-target/
 coverage/
+.expo/
+.turbo/
 
 # Rust / Solana
+target/
 .anchor/
 test-ledger/
 .localnet/
@@ -38,14 +38,10 @@ secrets/
 Thumbs.db
 *.log
 
-# Temporary
+# Temporary and local-only files
 .tmp/
 .temp/
-.cache//target/
-/.anchor/
-/node_modules/
-
-# Local AI/editor configuration and patch backups
+.cache/
 **/.claude/
 **/.vscode/settings.json
 **/*.bak-*
