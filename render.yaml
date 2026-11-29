@@ -2,7 +2,7 @@ services:
   - type: web
     name: quoranta-web
     runtime: node
-    plan: starter
+    plan: free
     region: oregon
     buildCommand: corepack enable && corepack prepare pnpm@12.3.4 --activate && pnpm install --frozen-lockfile && pnpm --filter @quoranta/mobile exec expo export --platform web
     startCommand: node apps/mobile/server.mjs
@@ -20,14 +20,14 @@ services:
         value: DEVNET
       - key: PROCUREMENT_API_URL
         fromService:
-          type: web
           name: quoranta-procurement-api
-          property: hostport
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
 
   - type: web
     name: quoranta-procurement-api
     runtime: node
-    plan: starter
+    plan: free
     region: oregon
     buildCommand: corepack enable && corepack prepare pnpm@12.3.4 --activate && pnpm install --frozen-lockfile
     startCommand: node tools/procurement-api/server.mjs
@@ -77,9 +77,9 @@ services:
         sync: false
       - key: PROCUREMENT_API_URL
         fromService:
-          type: web
           name: quoranta-procurement-api
-          property: hostport
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
 
 envVarGroups:
   - name: quoranta-shared

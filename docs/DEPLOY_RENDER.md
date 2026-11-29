@@ -8,7 +8,7 @@ The root `render.yaml` defines:
 - `quoranta-procurement-api`: Firecrawl, Supabase evidence storage and semantic procurement memory.
 - `quoranta-agent-runtime`: deployed in readiness-only mode. It returns healthy status but rejects agent execution until a verified public Solana deployment and dedicated signer files are configured.
 
-The web and procurement services use the Starter plan in Oregon so they stay available and can communicate over Render's private network. The agent readiness service uses the Free plan; upgrade it and add a persistent disk before enabling execution.
+All three services use Render's Free compute plan. Free services spin down after 15 minutes without traffic and typically take about a minute to wake. The web and agent services reach the procurement API through its public HTTPS URL because Free web services cannot receive private-network traffic. Procurement endpoints remain bearer-authenticated.
 
 ## Blueprint setup
 
@@ -73,13 +73,13 @@ The Expo web app exposes same-origin routes:
 - `POST /api/procurement/search`
 - `POST /api/procurement/evaluate`
 
-These routes forward requests to the private-network-referenced Procurement API and attach the server-side bearer token. The browser never receives `PROCUREMENT_API_BEARER_TOKEN`. The gateway includes an origin check, request-size limit and per-client in-memory rate limit.
+These routes forward requests to the procurement API's public HTTPS URL, configured server-side through PROCUREMENT_API_URL and attach the server-side bearer token. The browser never receives `PROCUREMENT_API_BEARER_TOKEN`. The gateway includes an origin check, request-size limit and per-client in-memory rate limit.
 
 Native builds should set `EXPO_PUBLIC_QUORANTA_WEB_URL` to the deployed Quoranta web URL and then be rebuilt. Do not put any bearer/API secret in an `EXPO_PUBLIC_` variable.
 
 ## Cost and persistence
 
-The first Blueprint deploys two Starter services ($7/month each at the selected plan) and one Free readiness service. Render pricing can change; review the cost summary in the Blueprint before creating it. The agent service must be upgraded to Starter and given a disk before autonomous execution is enabled, so its audit file persists across deploys/restarts.
+All three services are configured as Free ($0 compute). Free services share 750 instance hours per workspace per calendar month. They sleep after 15 minutes of inactivity, can take about a minute to wake, and have ephemeral storage with no persistent disks. Do not enable autonomous execution on the Free agent service: its audit file is not persistent. Keep durable procurement evidence in Supabase.
 
 The procurement cache uses Supabase for durable cross-instance evidence/cache storage. Render's local filesystem is not relied on for durable procurement evidence.
 
