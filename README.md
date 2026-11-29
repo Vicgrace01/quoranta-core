@@ -14,7 +14,7 @@ It connects agent intelligence, procurement evidence, owner-defined financial po
 
 **Agents can make decisions. They should not receive unrestricted financial authority.**
 
-[Architecture](docs/ARCHITECTURE.md) · [Development](docs/DEVELOPMENT.md) · [Testing](docs/TESTING.md) · [Implementation Status](docs/STATUS.md) · [Demo Video Guide](docs/DEMO_VIDEO.md)
+[Architecture](docs/ARCHITECTURE.md) · [Development](docs/DEVELOPMENT.md) · [Testing](docs/TESTING.md) · [Implementation Status](docs/STATUS.md) · [Demo Video Guide](docs/DEMO_VIDEO.md) · [Watch Demo on YouTube](https://youtube.com/shorts/aO43p_Vq4vY)
 
 </div>
 
